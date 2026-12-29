@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img">
+<title>Một Trạm</title>
+<rect width="512" height="512" fill="#fff"/>
+<g transform="translate(80 79) scale(5.5)">
+<path d="M10 56V22l8-8 14 14" fill="none" stroke="#0A4FA8" stroke-width="8"/>
+<path d="M56.5 56V20.964L46 10.464 30.232 26.232M51.5 56V23.036L46 17.536 33.768 29.768" fill="none" stroke="#B80F1C" stroke-width="3"/>
+<circle cx="32" cy="28" r="7" fill="#fff" stroke="#000" stroke-width="4"/>
+</g>
+</svg>
