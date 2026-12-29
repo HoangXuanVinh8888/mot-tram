@@ -15,6 +15,7 @@ Web học tiếng Anh và tiếng Trung cho người lười, cần lộ trình 
 | `npm run check:all` | Thêm phân quyền database, build, kiểm thử trình duyệt |
 | `npm run db:migrate` | Chạy migration mới |
 | `npm run db:seed` | Nạp từ vựng, tên đồ vật, đề thi từ `content/` |
+| `node scripts/check-exams.mjs` | Kiểm khuôn đề thi trước khi nạp |
 | `npm run db:moderator -- add <email>` | Thêm người kiểm duyệt cộng đồng |
 | `npm run db:backup` / `db:restore -- <file>` | Sao lưu, khôi phục |
 | `npm run web:up` / `web:open` / `web:close` / `web:down` | Web công khai: chạy riêng, mở ra Internet, đóng, tắt |

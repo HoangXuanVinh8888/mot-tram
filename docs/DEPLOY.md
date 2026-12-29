@@ -24,10 +24,10 @@ Chưa làm bước này thì chỉ bạn đăng ký được, vì thư nằm ở
    SMTP_HOST=smtp.gmail.com
    SMTP_PORT=587
    SMTP_USER=ten-gmail@gmail.com
-   SMTP_PASS=mat khau ung dung 16 chu
+   SMTP_PASS=<dán 16 chữ cái Google vừa cho vào đây>
    SMTP_FROM=ten-gmail@gmail.com
    ```
-4. Chạy lại `npm run web:open`.
+4. Chạy lại `npm run web:open`. Lệnh này thử đăng nhập Gmail và báo ngay nếu mật khẩu sai.
 
 Không gửi mật khẩu ứng dụng cho ai, kể cả dán vào chat với AI. File này không bao giờ lên GitHub. Gmail giới hạn số thư mỗi ngày, đủ cho giai đoạn đầu.
 

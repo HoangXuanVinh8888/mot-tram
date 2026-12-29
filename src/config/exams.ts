@@ -41,3 +41,13 @@ export const IELTS_RAW_MAX = 40
 
 /** HSK 1 passes at 120 of 200 points and HSK 2 at 180 of 300. Source: chinesetest.cn/HSK/1 and /HSK/2. */
 export const HSK_PASS_PERCENT = 60
+
+/** Free sample papers from the exam owners. We link to them because their questions may not be copied here. */
+export const OFFICIAL_SAMPLES: { kind: ExamKind; title: string; url: string; note: string }[] = [
+  { kind: 'toeic', title: 'TOEIC Listening & Reading', url: 'https://www.ets.org/toeic/test-takers/listening-reading/prepare/sample-test.html', note: 'Trang đề mẫu của ETS, tải PDF' },
+  { kind: 'ielts', title: 'IELTS Academic', url: 'https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test', note: 'Câu hỏi mẫu của IELTS, có đáp án' },
+  { kind: 'hsk', title: 'HSK 1', url: 'https://www.csuohio.edu/sites/default/files/HSK1.pdf', note: 'Đề mẫu PDF, trường Cleveland State lưu' },
+  { kind: 'hsk', title: 'HSK 2', url: 'https://www.csuohio.edu/sites/default/files/HSK2.pdf', note: 'Đề mẫu PDF, trường Cleveland State lưu' },
+  { kind: 'hsk', title: 'HSK 3', url: 'https://www.csuohio.edu/sites/default/files/HSK3.pdf', note: 'Đề mẫu PDF, trường Cleveland State lưu' },
+  { kind: 'hsk', title: 'HSK 4', url: 'https://www.csuohio.edu/sites/default/files/HSK4.pdf', note: 'Đề mẫu PDF, trường Cleveland State lưu' },
+]

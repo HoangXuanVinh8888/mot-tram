@@ -4,6 +4,8 @@
 import { spawnSync } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
+import { connect } from 'node:net'
+import { connect as secure } from 'node:tls'
 import { fileURLToPath } from 'node:url'
 
 process.env.STACK = 'public'
@@ -32,7 +34,49 @@ function ensureEnv() {
   return env
 }
 const save = (env) => writeFileSync(stackEnv, NOTE + Object.entries(env).map(([name, value]) => `${name}=${value}\n`).join(''))
-const sendsMail = (env) => Boolean(env.SMTP_HOST && env.SMTP_PORT && env.SMTP_USER && env.SMTP_PASS && env.SMTP_FROM)
+const MAIL = ['SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASS', 'SMTP_FROM']
+
+/** Signs in to the mail server without sending anything. Resolves to 'ok', 'refused' or 'unreachable'. */
+function tryMail(env) {
+  return new Promise((done) => {
+    let socket = connect(Number(env.SMTP_PORT), env.SMTP_HOST)
+    const finish = (result) => {
+      clearTimeout(timer)
+      socket.destroy()
+      done(result)
+    }
+    const timer = setTimeout(() => finish('unreachable'), 15_000)
+    const steps = ['EHLO chemistry', 'STARTTLS', null, `AUTH PLAIN ${Buffer.from(`\0${env.SMTP_USER}\0${env.SMTP_PASS}`).toString('base64')}`]
+    let buffer = ''
+    const listen = () => {
+      socket.on('error', () => finish('unreachable'))
+      socket.on('data', (data) => {
+        buffer += data
+        if (!/^\d{3} .*\r\n$/m.test(buffer)) return
+        const code = buffer.slice(0, 3)
+        buffer = ''
+        if (code === '235') return finish('ok')
+        if (code[0] === '5') return finish('refused')
+        if (code[0] === '4') return finish('unreachable')
+        const step = steps.shift()
+        if (step === undefined) return finish('refused')
+        if (step) return socket.write(`${step}\r\n`)
+        // The server agreed to encrypt: only now may the password travel.
+        socket.removeAllListeners()
+        socket = secure({ socket, servername: env.SMTP_HOST }, () => socket.write('EHLO chemistry\r\n'))
+        listen()
+      })
+    }
+    listen()
+  })
+}
+
+/** Uses the real mail server only when it accepts the password; otherwise letters stay in the mailbox on this computer. */
+async function checkMail(env) {
+  const result = MAIL.every((name) => env[name]) ? await tryMail(env) : 'empty'
+  if (result === 'refused' || result === 'empty') for (const name of MAIL) process.env[name] = ''
+  return result
+}
 
 function writeServe(open) {
   mkdirSync(`${root}deploy/serve`, { recursive: true })
@@ -87,6 +131,7 @@ async function up({ keepOpen = false } = {}) {
   }
   env.APP_ORIGIN = `https://${me.name}`
   save(env)
+  const mail = await checkMail(env)
 
   console.log('Đang dựng web. Lần đầu mất vài phút.')
   compose(['up', '-d', '--wait', 'db', 'auth', 'rest', 'mail', 'gateway'], { inherit: true })
@@ -94,12 +139,14 @@ async function up({ keepOpen = false } = {}) {
   const seeded = spawnSync(process.execPath, [`${root}scripts/seed.mjs`], { cwd: root, stdio: 'inherit' })
   if (seeded.status !== 0) throw new Error('Chưa nạp được bài học.')
   compose(['up', '-d', '--build', '--wait', 'app'], { inherit: true })
-  return { env, me }
+  return { env, me, mail }
 }
 
-function report({ env, me }, open) {
+function report({ env, me, mail }, open) {
   console.log(`\n${open ? 'Web đã mở cho mọi người' : 'Web đang chạy, chỉ thiết bị trong mạng Tailscale của bạn vào được'}: ${env.APP_ORIGIN}`)
-  if (!sendsMail(env)) console.log('CHƯA gửi được thư thật: chỉ bạn xem được thư xác nhận, tại http://localhost:54334. Người khác chưa đăng ký được. Xem docs/DEPLOY.md.')
+  if (mail === 'refused') console.log('MÁY CHỦ THƯ TỪ CHỐI SMTP_USER hoặc SMTP_PASS trong deploy/.env. Với Gmail, SMTP_PASS là mật khẩu ứng dụng 16 chữ cái, không phải mật khẩu Gmail.')
+  if (mail === 'unreachable') console.log('Chưa nối được tới máy chủ thư để thử. Thư thật có thể chưa gửi được.')
+  if (mail === 'empty' || mail === 'refused') console.log('CHƯA gửi được thư thật: chỉ bạn xem được thư xác nhận, tại http://localhost:54334. Người khác chưa đăng ký được. Xem docs/DEPLOY.md.')
   if (me.keyExpiry && !me.keyExpiry.startsWith('0001')) console.log(`Tailscale đòi đăng nhập lại sau ngày ${me.keyExpiry.slice(0, 10)}. Muốn khỏi hết hạn: tắt "key expiry" cho máy ${me.name.split('.')[0]}.`)
 }
 

@@ -29,6 +29,26 @@ const STAMP = new RegExp(`^\\[?(${CLOCK})\\]?(?=\\s|$)\\s*(.*)$`)
 /** YouTube repeats each time in words for screen readers, and copying brings it along. */
 const SPOKEN_TIME = /^(?:\d+\s*(?:hours?|minutes?|seconds?|giờ|phút|giây|小时|分钟|秒(?:钟)?)[,\s]*)+$/i
 
+const HOURS = String.raw`(?:1\s*hour(?!s)|\d+\s*(?:hours|giờ|小时))`
+const MINUTES = String.raw`(?:1\s*minute(?!s)|\d+\s*(?:minutes|phút|分钟))`
+const SECONDS = String.raw`(?:1\s*second|\d+\s*(?:seconds|giây|秒钟|秒))`
+/** Some browsers copy the time, the time in words and the caption with nothing between them: "0:1313 giâyHello". */
+const GLUED = new RegExp(`^((?:\\d{1,2}:)?\\d{1,2}:\\d{2})\\s*((?:${HOURS}[,\\s]*)?(?:${MINUTES}[,\\s]*)?(?:${SECONDS})?)[,\\s]*(.*)$`, 'i')
+/** Chapter titles sit between captions and are not spoken. */
+const CHAPTER = /^(?:phân cảnh|chương|chapter|章节|第)\s*\d+\s*章?\s*[:：]/i
+
+/** The time and the words of a row, when the time in words says the same as the clock. */
+function glued(row: string): { start: number; text: string } | null {
+  const match = row.match(GLUED)
+  if (!match?.[2]) return null
+  const start = seconds(match[1]!)
+  const spoken = [...match[2].matchAll(/(\d+)\s*(hour|giờ|小时|minute|phút|分钟)?/gi)].reduce(
+    (total, [, count, unit]) => total + Number(count) * (!unit ? 1 : /hour|giờ|小时/i.test(unit) ? 3600 : 60),
+    0,
+  )
+  return spoken === start ? { start, text: match[3]! } : null
+}
+
 function seconds(clock: string): number {
   return clock.replace(',', '.').split(':').reduce((total, part) => total * 60 + Number(part), 0)
 }
@@ -65,6 +85,12 @@ export function parseTranscript(input: string): Parsed {
       // The number above each time in an .srt file.
       if (/^\d+$/.test(row) && RANGE.test(rows[i + 1] ?? '')) return
     } else {
+      if (CHAPTER.test(row)) return
+      const joined = glued(row)
+      if (joined) {
+        found.push({ start: joined.start, end: null, text: joined.text ? [joined.text] : [] })
+        return
+      }
       const stamp = row.match(STAMP)
       if (stamp) {
         found.push({ start: seconds(stamp[1]!), end: null, text: stamp[2] ? [stamp[2]] : [] })

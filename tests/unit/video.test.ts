@@ -43,6 +43,39 @@ describe('parseTranscript', () => {
     const result = parseTranscript('0:01\n1秒钟\n你好\n0:03\n再见')
     expect(result.ok && result.lines.map((line) => line.text)).toEqual(['你好', '再见'])
   })
+  it('reads a transcript whose times are glued to the words', () => {
+    const copied = [
+      'Phân cảnh 1: Giới thiệu',
+      '0:000 giâyXin chào',
+      'Phân cảnh 2: 1️⃣.Gặp Gỡ Bạn Mới',
+      '0:1313 giâyHello. Are you a new student? Yes, I am.',
+      '0:3535 giâytown. Are you from around here?',
+      '1:011 phút, 1 giây5 people came',
+      '2:002 phútNice to meet you',
+      '1:02:031 giờ, 2 phút, 3 giâyBye',
+    ].join('\n')
+    const result = parseTranscript(copied)
+    expect(result.ok && result.lines.map((line) => [line.start, line.text])).toEqual([
+      [0, 'Xin chào'],
+      [13, 'Hello. Are you a new student? Yes, I am.'],
+      [35, 'town. Are you from around here?'],
+      [61, '5 people came'],
+      [120, 'Nice to meet you'],
+      [3723, 'Bye'],
+    ])
+  })
+  it('reads glued times in English and Chinese', () => {
+    const texts = (input: string) => {
+      const result = parseTranscript(input)
+      return result.ok && result.lines.map((line) => line.text)
+    }
+    expect(texts('0:011 secondso it begins\n0:1111 secondssee you\n1:021 minute, 2 secondsyes')).toEqual(['so it begins', 'see you', 'yes'])
+    expect(texts('0:1313秒钟你好\n1:021分钟2秒钟再见')).toEqual(['你好', '再见'])
+  })
+  it('keeps a caption that itself starts with a time in words', () => {
+    const result = parseTranscript('0:07 5 seconds later')
+    expect(result.ok && result.lines[0]!.text).toBe('5 seconds later')
+  })
   it('says what is wrong', () => {
     expect(parseTranscript('  \n ')).toEqual({ ok: false, reason: 'empty' })
     expect(parseTranscript('Just some text\nwithout times')).toEqual({ ok: false, reason: 'no_times' })
