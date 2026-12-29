@@ -9,7 +9,7 @@ Token nằm trong `src/app/globals.css`. Chữ hiển thị nằm trong `src/i18
 
 - Tên: `APP_NAME` trong `src/config/app.ts`. Luôn đi kèm chữ "tiếng Anh, tiếng Trung" ở chỗ người lạ thấy lần đầu, để không ai tưởng là web môn Hóa.
 - Logo: bình tam giác màu cam, chất lỏng bên trong là quyển sách mở màu xanh dương, nút bình là mũ tốt nghiệp xanh lá. Chữ "Chemistry" cam, nét rất đậm.
-- Nhân vật: chính cái bình đó có mắt và miệng, SVG tự vẽ, có vài nét mặt (chào, vui, ngủ, buồn). Chỉ xuất hiện ở trang giới thiệu, đăng nhập, thẻ chính của trang chủ, màn trống, màn hoàn thành, lời gợi ý đầu trang Luyện tập và Luyện đề.
+- Nhân vật: chính cái bình đó có mắt và miệng, SVG tự vẽ, có vài nét mặt (chào, vui, ngủ, buồn). Chỉ xuất hiện ở trang giới thiệu, đăng nhập, thẻ chính của trang chủ, màn trống, màn hoàn thành, lời gợi ý đầu trang Luyện tập và Luyện đề, và cỡ nhỏ (48px) bên câu báo đúng, sai của phiên học và Nghe chép: vui khi đúng, an ủi khi sai, luôn kèm dấu tích hoặc dấu gạch chéo ở góc.
 
 ## Phòng thí nghiệm (điểm nhấn)
 
@@ -76,6 +76,14 @@ Màu của logo và nhân vật cố định, không đổi theo nền: cam #FF7
 - Dùng được ở 320px và khi phóng to 200%.
 - Liên kết mã nguồn (giấy phép AGPL bắt buộc có): ở chân trang giới thiệu và trang Tài khoản. Không đặt ở màn đăng nhập.
 
+## Âm báo
+
+Ba tiếng ngắn tự tổng hợp bằng Web Audio trong `src/components/audio/sounds.ts`, không có file âm thanh: đúng (ba nốt đi lên), sai (hai nốt đi xuống, nhẹ, không bao giờ là tiếng còi), xong một lượt (kèn nhỏ). Gọi `playSound` ở nơi kết quả vừa về, không gọi trong effect, để không kêu hai lần hay kêu lại khi tải lại trang.
+
+- Âm chỉ nhắc lại điều màn hình đã nói bằng chữ, biểu tượng và màu. Không có âm trong Luyện đề và thẻ tự chấm.
+- Mặc định bật. Tắt, bật ở trang Tài khoản hoặc nút loa trên thanh đầu phiên học; lưu ở máy (`localStorage`, khóa `sound`).
+- Câu báo đúng bắt đầu bằng "Đúng rồi", câu báo sai có "Tiếc quá". Mỗi loại có vài câu, chọn theo số thứ tự câu hỏi. Không trách người học.
+
 ## Chữ Hán
 
 Chữ Hán trên flashcard và khi luyện viết luôn nằm trong ô tập viết: ô vuông viền liền, hai đường gạch đứt chia giữa.
@@ -86,3 +94,8 @@ Chữ Hán trên flashcard và khi luyện viết luôn nằm trong ô tập vi�
 - Một nút đi tiếp. Chưa lật mà đi tiếp nghĩa là đã biết: từ mới đó không bị hỏi lại trong phiên.
 - Ngôi sao ở góc nghĩa là chưa nhớ: từ lặp lại cuối phiên, tối đa 2 lần, và được ôn sớm hơn.
 - Thẻ không có nút "Nghe chậm": có iPhone đọc hai tốc độ như nhau.
+
+## Video YouTube
+
+- Nghe chép thì tắt phụ đề của YouTube, vì đó là đáp án. Không được che trình phát (YouTube cấm); video có chữ in sẵn trong hình thì gỡ hẳn trình phát ra và để máy đọc.
+- Lệnh tắt phụ đề không có trong tài liệu YouTube nên có thể ngừng chạy. Kiểm thử tự động dùng trình phát giả: sửa phần này thì thử lại với video thật.

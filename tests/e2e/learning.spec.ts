@@ -248,20 +248,20 @@ test('every activity can be answered, and a right choice is accepted', async ({ 
   await page.goto(`/hoc/${id}`)
   const next = page.getByRole('button', { name: 'Tiếp', exact: true })
   await page.getByRole('button', { name: 'quả táo' }).click()
-  await expect(page.getByRole('heading', { name: /Đúng rồi/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /^Đúng rồi/ })).toBeVisible()
   await looksRight(page, 'right')
   await expect(next).toBeFocused()
   await page.keyboard.press('Enter')
 
   await looksRight(page, 'reverse')
   await page.getByRole('button', { name: 'book' }).click()
-  await expect(page.getByRole('heading', { name: /Chưa đúng/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /^Tiếc quá/ })).toBeVisible()
   await next.click()
 
   await page.locator('#answer').fill('An Apple')
   await looksRight(page, 'typing')
   await page.keyboard.press('Enter')
-  await expect(page.getByRole('heading', { name: /Đúng rồi/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /^Đúng rồi/ })).toBeVisible()
   await next.click()
 
   await page.getByRole('button', { name: 'Hiện chữ để làm tiếp' }).click()
@@ -269,6 +269,66 @@ test('every activity can be answered, and a right choice is accepted', async ({ 
   await page.getByRole('button', { name: 'quả táo' }).click()
   await next.click()
   await expect(page.getByRole('main')).toContainText('Đúng 3 trên 4 câu')
+})
+
+test('a result makes one sound, a reload none, and none when sounds are off', async ({ page }) => {
+  // Every sound leaves through one node of its own: count those.
+  await page.addInitScript(() => {
+    const counter = window as unknown as { sounds: number }
+    counter.sounds = 0
+    const connect = AudioNode.prototype.connect as (this: AudioNode, ...args: unknown[]) => unknown
+    AudioNode.prototype.connect = function (this: AudioNode, ...args: unknown[]) {
+      if (args[0] === this.context.destination) counter.sounds++
+      return connect.apply(this, args)
+    } as typeof AudioNode.prototype.connect
+  })
+  const email = await newLearner(page)
+  await giveDeck(email, 'en')
+  const face = (term: string, meaning: string) => ({ term, reading: '', meaning })
+  const options = [face('apple', 'quả táo'), face('book', 'quyển sách'), face('chair', 'cái ghế'), face('door', 'cái cửa')]
+  const word = await sql(`select id from words where owner_id = ${userId(email)} and term = 'apple';`)
+  const item = { activity: 'choice', isNew: false, intro: false, word: { wordId: word, ...options[0], example: '', exampleReading: '', exampleVi: '', emoji: '', photo: false }, options, answer: 0 }
+  const id = randomUUID()
+  await sql(`insert into study_sessions (id, user_id, language_code, minutes, plan, local_day) values ('${id}', ${userId(email)}, 'en', 2, '${JSON.stringify({ level: 'A1', items: [item, item, item, item] })}', current_date);`)
+  const sounds = () => page.evaluate(() => (window as unknown as { sounds: number }).sounds)
+  const next = page.getByRole('button', { name: 'Tiếp', exact: true })
+  const toggle = page.getByRole('button', { name: 'Âm báo đúng sai' })
+
+  await page.goto(`/hoc/${id}`)
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: 'quả táo' }).click()
+  await expect(page.getByRole('heading', { name: /^Đúng rồi/ })).toBeVisible()
+  await expect.poll(sounds).toBe(1)
+  await next.click()
+  await page.getByRole('button', { name: 'cái ghế' }).click()
+  await expect(page.getByRole('heading', { name: /^Tiếc quá/ })).toBeVisible()
+  await expect.poll(sounds).toBe(2)
+
+  // Coming back to the page is not a new result.
+  await page.reload()
+  await toggle.click()
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+  await page.getByRole('button', { name: 'quả táo' }).click()
+  await expect(page.getByRole('heading', { name: /^Đúng rồi/ })).toBeVisible()
+  await page.waitForTimeout(300)
+  expect(await sounds()).toBe(0)
+  await next.click()
+  // The choice is remembered.
+  await page.reload()
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+
+  // Switching it on plays a sample; the last answer and the end of the round each sound once.
+  await toggle.click()
+  await expect.poll(sounds).toBe(1)
+  await page.getByRole('button', { name: 'quả táo' }).click()
+  await expect(page.getByRole('heading', { name: /^Đúng rồi/ })).toBeVisible()
+  await expect.poll(sounds).toBe(2)
+  await next.click()
+  await expect(page.getByRole('heading', { name: 'Xong phiên hôm nay' })).toBeVisible()
+  await expect.poll(sounds).toBe(3)
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Xong phiên hôm nay' })).toBeVisible()
+  expect(await sounds()).toBe(0)
 })
 
 test('the matching game checks pairs on the server', async ({ page }) => {

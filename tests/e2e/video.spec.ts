@@ -37,6 +37,8 @@ async function fakeYoutube(context: BrowserContext, refuses = false) {
       body: `<!doctype html><title>player</title><script>
         let time = 0, rate = 1, timer = null
         window.__log = []
+        window.__captions = false
+        let loaded = 0
         const send = (message) => parent.postMessage(JSON.stringify({ ...message, id: 1, channel: 'widget' }), '*')
         addEventListener('message', (event) => {
           let data
@@ -50,7 +52,12 @@ async function fakeYoutube(context: BrowserContext, refuses = false) {
           window.__log.push(data.func === 'seekTo' ? 'seekTo ' + data.args[0] : data.func === 'setPlaybackRate' ? 'rate ' + data.args[0] : data.func)
           if (data.func === 'seekTo') time = data.args[0]
           if (data.func === 'setPlaybackRate') rate = data.args[0]
+          // Like the real one: captions come back with every play, and a request made too early is lost.
+          if (data.func === 'unloadModule' && data.args[0] === 'captions' && loaded && Date.now() - loaded > 50) window.__captions = false
           if (data.func === 'playVideo') {
+            loaded = Date.now()
+            window.__captions = true
+            send({ event: 'apiInfoDelivery', info: { namespaces: ['captions'] } })
             clearInterval(timer)
             send({ event: 'infoDelivery', info: { playerState: 1, currentTime: time } })
             timer = setInterval(() => { time += 0.5 * rate; send({ event: 'infoDelivery', info: { currentTime: time } }) }, 100)
@@ -69,7 +76,13 @@ const playerLog = (page: Page) =>
   page
     .frames()
     .find((frame) => frame.url().startsWith('https://www.youtube-nocookie.com/'))!
-    .evaluate(() => (window as unknown as { __log: string[] }).__log)
+    .evaluate(() => (window as unknown as { __log: string[] }).__log.filter((entry) => entry !== 'unloadModule'))
+/** Whether the stand-in player would be showing its captions now. */
+const captionsShown = (page: Page) =>
+  page
+    .frames()
+    .find((frame) => frame.url().startsWith('https://www.youtube-nocookie.com/'))!
+    .evaluate(() => (window as unknown as { __captions: boolean }).__captions)
 
 async function fakeVoices(page: Page) {
   await page.addInitScript(() => {
@@ -143,12 +156,15 @@ test('make a lesson from a video, type what is heard, speak along, delete it', a
   await listen.click()
   // The line runs from 0:01 until the next caption at 0:04, with a little air on both sides, then the player is paused.
   await expect.poll(() => playerLog(page)).toEqual(['addEventListener', 'addEventListener', 'rate 1', 'seekTo 0.85', 'playVideo', 'pauseVideo', expect.stringMatching(/^stopped at 4\.[2-9]$/)])
+  // YouTube's own captions would give the answer away.
+  expect(await captionsShown(page)).toBe(false)
   await page.getByRole('button', { name: 'Chậm 0,75' }).click()
   await expect.poll(() => playerLog(page)).toContain('rate 0.75')
+  await expect.poll(() => captionsShown(page)).toBe(false)
 
   await page.getByLabel('Câu bạn nghe được').fill('my keyboard broken')
   await page.getByRole('button', { name: 'Kiểm tra' }).click()
-  await expect(page.getByRole('heading', { name: /Gần được rồi/ })).toBeFocused()
+  await expect(page.getByRole('heading', { name: /Tiếc quá/ })).toBeFocused()
   await expect(main).toContainText('thiếu')
   await expect(main).toContainText('My keyboard is broken.')
   expect(await count(email, 'attempts')).toBe(1)
@@ -159,7 +175,7 @@ test('make a lesson from a video, type what is heard, speak along, delete it', a
   await expect(main).not.toContainText('I need a new one today.')
   await page.getByLabel('Câu bạn nghe được').fill('i need a new one today')
   await page.getByRole('button', { name: 'Kiểm tra' }).click()
-  await expect(page.getByRole('heading', { name: 'Đúng cả câu!' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Đúng rồi, đúng cả câu!' })).toBeVisible()
   await page.getByRole('button', { name: 'Câu tiếp theo' }).click()
   await expect(main).toContainText('Bạn đã đi hết video này.')
   const { psql } = await db()
@@ -200,6 +216,27 @@ test('make a lesson from a video, type what is heard, speak along, delete it', a
   expect(await count(email, 'video_lessons')).toBe(0)
 })
 
+test('a video with words in its picture can be hidden for dictation, and stays hidden', async ({ page, context }) => {
+  await fakeYoutube(context)
+  await fakeVoices(page)
+  await newLearner(page)
+  await create(page, 'Chữ trong hình')
+  await page.getByRole('button', { name: 'Ẩn video, nghe máy đọc' }).click()
+  await expect(page.locator('iframe')).toHaveCount(0)
+  await looksRight(page, 'video-hidden')
+  await page.reload()
+  await expect(page.getByText('Đã ẩn video')).toBeVisible()
+  await expect(page.locator('iframe')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Nghe', exact: true }).click()
+  expect(await page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken)).toEqual(['My keyboard is broken.'])
+  // Speaking shows the words anyway, so the video is back there.
+  await page.getByRole('button', { name: 'Nói theo' }).click()
+  await expect(page.locator('iframe')).toHaveCount(1)
+  await page.getByRole('button', { name: 'Nghe chép' }).click()
+  await page.getByRole('button', { name: 'Hiện lại video' }).click()
+  await expect(page.locator('iframe')).toHaveCount(1)
+})
+
 test('a video that refuses to be embedded still leaves a way to practise', async ({ page, context }) => {
   await fakeYoutube(context, true)
   await fakeVoices(page)
@@ -212,7 +249,7 @@ test('a video that refuses to be embedded still leaves a way to practise', async
   expect(await playerLog(page)).not.toContain('playVideo')
   await page.getByLabel('Câu bạn nghe được').fill('My keyboard is broken')
   await page.getByRole('button', { name: 'Kiểm tra' }).click()
-  await expect(page.getByRole('heading', { name: 'Đúng cả câu!' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Đúng rồi, đúng cả câu!' })).toBeVisible()
   await looksRight(page, 'video-blocked')
 })
 

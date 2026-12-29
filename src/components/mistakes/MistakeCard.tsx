@@ -2,6 +2,7 @@
 
 import { BookA, Check, ClipboardList, Eye, Headphones, type LucideIcon, PenLine, RotateCcw, Undo2, X } from 'lucide-react'
 import { useState, useTransition, type FormEvent } from 'react'
+import { playSound } from '@/components/audio/sounds'
 import { ListenButton } from '@/components/exams/ListenButton'
 import { Alert } from '@/components/ui/Alert'
 import { useHydrated, useOnline } from '@/components/ui/useBrowser'
@@ -42,6 +43,7 @@ export function MistakeCard({ item, open, onToggle }: Props) {
     run(async () => {
       const reply = await retryMistake(item.id, answer)
       if (!reply.ok) return false
+      playSound(reply.correct ? 'right' : 'wrong')
       setVerdict(reply.correct ? 'correct' : 'wrong')
       if (reply.correct) {
         setResolved(true)

@@ -102,15 +102,44 @@ export function Position({ text, at, of, tone = 'brand' }: { text: string; at: n
   )
 }
 
+/**
+ * The flask reacts to a result: glad or consoling. The tick or cross on its corner keeps the icon,
+ * so right and wrong are still said by colour, icon and words.
+ */
+export function ResultFace({ ok, size = 48 }: { ok: boolean; size?: number }) {
+  const Icon = ok ? Check : X
+  return (
+    <span aria-hidden="true" className={`relative shrink-0 ${ok ? 'result-cheer' : 'result-console'}`}>
+      <Mascot mood={ok ? 'happy' : 'sad'} size={size} still />
+      <span className={`absolute -right-1 -bottom-0.5 grid size-[22px] place-items-center rounded-full text-on-solid ring-2 ring-surface ${ok ? 'bg-ok' : 'bg-danger'}`}>
+        <Icon size={14} strokeWidth={3.5} />
+      </span>
+    </span>
+  )
+}
+
+type FeedbackProps = {
+  ok: boolean
+  title: string
+  headingRef?: Ref<HTMLHeadingElement>
+  /** Show the flask's face instead of the plain icon. */
+  face?: boolean
+  children?: ReactNode
+}
+
 /** Right or wrong, said three ways: colour, icon and words. */
-export function Feedback({ ok, title, headingRef, children }: { ok: boolean; title: string; headingRef?: Ref<HTMLHeadingElement>; children?: ReactNode }) {
+export function Feedback({ ok, title, headingRef, face = false, children }: FeedbackProps) {
   const Icon = ok ? Check : X
   return (
     <section className={`animate-pop rounded-card border-2 p-4 sm:p-5 ${ok ? 'border-ok bg-ok-soft' : 'border-danger bg-danger-soft'}`}>
       <div className="flex items-center gap-3">
-        <span aria-hidden="true" className={`grid size-10 shrink-0 place-items-center rounded-full text-on-solid ${ok ? 'bg-ok' : 'bg-danger'}`}>
-          <Icon size={24} strokeWidth={3} />
-        </span>
+        {face ? (
+          <ResultFace ok={ok} />
+        ) : (
+          <span aria-hidden="true" className={`grid size-10 shrink-0 place-items-center rounded-full text-on-solid ${ok ? 'bg-ok' : 'bg-danger'}`}>
+            <Icon size={24} strokeWidth={3} />
+          </span>
+        )}
         <h2 ref={headingRef} tabIndex={-1} className={`rounded-md ${ok ? 'text-ok' : 'text-danger'}`}>
           {title}
         </h2>

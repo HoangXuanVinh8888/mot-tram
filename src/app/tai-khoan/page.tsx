@@ -1,12 +1,14 @@
 import { ChartNoAxesColumn, ChevronRight, CodeXml, type LucideIcon, Scale, Target } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from '@/components/ui/Link'
+import { SoundSwitch } from '@/components/audio/SoundToggle'
 import { ProfileForm } from '@/components/forms/ProfileForm'
 import { SignOutForm } from '@/components/forms/SignOutForm'
 import { AppShell } from '@/components/ui/AppShell'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { APP_LICENSE, SOURCE_URL } from '@/config/app'
 import { accountText as t } from '@/i18n/account'
+import { soundText } from '@/i18n/sound'
 import { vi } from '@/i18n/vi'
 import { requireUser } from '@/server/auth/session'
 
@@ -89,6 +91,16 @@ export default async function AccountPage() {
             <p className="font-medium">{t.themeBody}</p>
           </div>
           <ThemeToggle className="btn btn-sm btn-auto" />
+        </section>
+
+        <section className="card flex flex-wrap items-center justify-between gap-x-4 gap-y-3" aria-labelledby="sound-title">
+          <div className="min-w-0">
+            <h2 id="sound-title" className="text-base font-semibold text-muted">
+              {soundText.title}
+            </h2>
+            <p className="font-medium">{soundText.body}</p>
+          </div>
+          <SoundSwitch />
         </section>
 
         <section className="card flex flex-wrap items-center justify-between gap-x-4 gap-y-3" aria-labelledby="session-title">

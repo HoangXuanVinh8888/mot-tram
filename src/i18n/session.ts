@@ -26,8 +26,14 @@ export const sessionText = {
   typeHintZh: 'Gõ chữ Hán hoặc pinyin, không cần dấu thanh.',
   check: 'Kiểm tra',
   dontKnow: 'Không biết',
-  right: 'Đúng rồi',
-  wrong: 'Chưa đúng. Không sao, từ này sẽ quay lại.',
+  right: ['Đúng rồi!', 'Đúng rồi, giỏi lắm!', 'Đúng rồi, chuẩn luôn!', 'Đúng rồi, nhớ tốt đấy!', 'Đúng rồi, cứ thế nhé!'],
+  /** The headline, then a kind word in smaller letters. */
+  wrong: [
+    ['Tiếc quá, chưa đúng.', 'Không sao, từ này sẽ quay lại.'],
+    ['Tiếc quá, trượt mất rồi.', 'Lát nữa gặp lại từ này nhé.'],
+    ['Tiếc quá, chưa đúng.', 'Sai một lần, nhớ lâu hơn.'],
+    ['Tiếc quá, nhầm một chút.', 'Nhìn lại đáp án bên dưới nhé.'],
+  ],
   answerWas: 'Đáp án',
   points: (n: number) => `+${n} điểm`,
   next: 'Tiếp',

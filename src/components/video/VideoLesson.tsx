@@ -1,9 +1,10 @@
 'use client'
 
-import { Check, ChevronLeft, ChevronRight, Eye, EyeOff, Headphones, Mic, RotateCcw, SkipForward, SquareArrowOutUpRight, Trash2, Turtle, Volume2 } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, Captions, Eye, EyeOff, Headphones, Mic, RotateCcw, SkipForward, SquareArrowOutUpRight, Trash2, Turtle, Volume2 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Feedback, MascotCard, Position, Segmented } from '@/components/audio/kit'
+import { playSound } from '@/components/audio/sounds'
 import { useSpeech } from '@/components/audio/useSpeech'
 import { Diff } from '@/components/dictation/Diff'
 import { Recorder } from '@/components/speaking/Recorder'
@@ -23,6 +24,16 @@ const MODES = [
 ] as const
 const SLOW = 0.75
 
+/** Remembered per lesson on this device: some videos have the words painted into the picture. */
+const hiddenKey = (id: string) => `video-hidden:${id}`
+function wasHidden(id: string): boolean {
+  try {
+    return localStorage.getItem(hiddenKey(id)) === 'yes'
+  } catch {
+    return false
+  }
+}
+
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`
 
 export function VideoLesson({ lesson }: { lesson: Lesson }) {
@@ -33,8 +44,12 @@ export function VideoLesson({ lesson }: { lesson: Lesson }) {
   const hydrated = useHydrated()
   const speech = useSpeech(language)
   const frame = useRef<HTMLIFrameElement>(null)
-  const player = usePlayer(frame, hydrated)
   const [mode, setMode] = useState<Mode>('dictation')
+  const [hideChoice, setHideChoice] = useState<boolean | null>(null)
+  // Only when the device can read the lines instead. The player is taken away, not covered: YouTube forbids covering it.
+  const canHide = mode === 'dictation' && speech.available === true
+  const hidden = canHide && (hideChoice ?? (hydrated && wasHidden(lesson.id)))
+  const player = usePlayer(frame, hydrated && !hidden, mode === 'dictation')
   const [index, setIndex] = useState(0)
   const [typed, setTyped] = useState('')
   const [results, setResults] = useState<Record<number, Result>>({})
@@ -47,9 +62,9 @@ export function VideoLesson({ lesson }: { lesson: Lesson }) {
 
   const line = lines[index]
   const result = results[index]
-  const video = online && player.state === 'ready'
+  const video = online && !hidden && player.state === 'ready'
   // The device's own voice stands in when the video cannot play.
-  const voice = !video && (!online || player.state !== 'loading') && speech.available === true
+  const voice = !video && (hidden || !online || player.state !== 'loading') && speech.available === true
   const canListen = video || voice
 
   useEffect(() => {
@@ -59,6 +74,17 @@ export function VideoLesson({ lesson }: { lesson: Lesson }) {
   function silence() {
     player.pause()
     speech.stop()
+  }
+
+  function hide(yes: boolean) {
+    silence()
+    setHideChoice(yes)
+    try {
+      if (yes) localStorage.setItem(hiddenKey(lesson.id), 'yes')
+      else localStorage.removeItem(hiddenKey(lesson.id))
+    } catch {
+      // Private windows may refuse; the choice then lasts until the page is closed.
+    }
   }
 
   function listen(at: number, rate: number, done?: () => void) {
@@ -85,6 +111,9 @@ export function VideoLesson({ lesson }: { lesson: Lesson }) {
       const checked = await checkVideoLine(lesson.id, index, answer)
       if (checked.ok) {
         silence()
+        // Asking for the answer is not a mistake: no sound.
+        if (checked.correct) playSound('right')
+        else if (answer.trim()) playSound('wrong')
         setResults((all) => ({ ...all, [index]: { ...checked, typed: answer.trim() } }))
       } else setFailed(true)
     } catch {
@@ -133,27 +162,53 @@ export function VideoLesson({ lesson }: { lesson: Lesson }) {
   return (
     <div className="grid items-start gap-x-6 gap-y-4 xl:grid-cols-2 xl:grid-rows-[auto_1fr]">
       <div className="flex min-w-0 flex-col gap-4">
-        <div className="relative aspect-video overflow-hidden rounded-card border border-line bg-raised">
-          {hydrated && online && (
-            <iframe
-              ref={frame}
-              title={t.player}
-              src={`${PLAYER_ORIGIN}/embed/${lesson.videoId}?enablejsapi=1&playsinline=1&rel=0&origin=${encodeURIComponent(window.location.origin)}`}
-              // YouTube refuses to play when it cannot see which site embeds it.
-              referrerPolicy="strict-origin-when-cross-origin"
-              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-              allowFullScreen
-              className="absolute inset-0 h-full w-full"
-            />
-          )}
-          {(!hydrated || (online && player.state === 'loading')) && (
-            <p role="status" className="skeleton pointer-events-none absolute inset-0 grid place-items-center !rounded-none font-semibold text-muted">
-              {t.loadingPlayer}
+        {hidden ? (
+          <div className="card flex flex-col items-center gap-3 py-8 text-center">
+            <Headphones aria-hidden="true" size={40} className="text-muted" />
+            <p role="status" className="font-semibold text-balance">
+              {t.videoHidden}
             </p>
-          )}
-        </div>
+            <button type="button" className="btn btn-sm btn-auto" onClick={() => hide(false)}>
+              <Eye aria-hidden="true" size={18} />
+              {t.showVideo}
+            </button>
+          </div>
+        ) : (
+          <div className="relative aspect-video overflow-hidden rounded-card border border-line bg-raised">
+            {hydrated && online && (
+              <iframe
+                ref={frame}
+                title={t.player}
+                src={`${PLAYER_ORIGIN}/embed/${lesson.videoId}?enablejsapi=1&playsinline=1&rel=0&origin=${encodeURIComponent(window.location.origin)}`}
+                // YouTube refuses to play when it cannot see which site embeds it.
+                referrerPolicy="strict-origin-when-cross-origin"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowFullScreen
+                className="absolute inset-0 h-full w-full"
+              />
+            )}
+            {(!hydrated || (online && player.state === 'loading')) && (
+              <p role="status" className="skeleton pointer-events-none absolute inset-0 grid place-items-center !rounded-none font-semibold text-muted">
+                {t.loadingPlayer}
+              </p>
+            )}
+          </div>
+        )}
 
-        {hydrated && (!online || player.state === 'slow' || player.state === 'blocked') && (
+        {canHide && !hidden && (
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+            <p className="flex min-w-0 items-start gap-2 text-sm text-muted">
+              <Captions aria-hidden="true" size={18} className="mt-0.5 shrink-0" />
+              {t.wordsInPicture}
+            </p>
+            <button type="button" className="btn btn-sm btn-auto" onClick={() => hide(true)}>
+              <EyeOff aria-hidden="true" size={18} />
+              {t.hideVideo}
+            </button>
+          </div>
+        )}
+
+        {hydrated && !hidden && (!online || player.state === 'slow' || player.state === 'blocked') && (
           <Alert tone={online ? 'info' : 'offline'}>
             <p className="font-semibold">{!online ? t.offlinePlayer : player.state === 'blocked' ? t.blocked : t.slowPlayer}</p>
             <p>{speech.available === false ? t.noVoice : t.useVoice}</p>
@@ -192,7 +247,7 @@ export function VideoLesson({ lesson }: { lesson: Lesson }) {
           <div className="card flex flex-col gap-4 sm:p-6">
             <Position text={t.position(index + 1, lines.length)} at={index} of={lines.length} tone={language} />
             {listenButtons(index)}
-            {voice && <p className="text-sm text-muted">{t.voicePlaying}</p>}
+            {voice && !hidden && <p className="text-sm text-muted">{t.voicePlaying}</p>}
 
             {!result ? (
               <form onSubmit={submit} className="flex flex-col gap-3">
@@ -227,7 +282,7 @@ export function VideoLesson({ lesson }: { lesson: Lesson }) {
               </form>
             ) : (
               <>
-                <Feedback ok={result.correct} title={result.correct ? t.correct : result.typed ? t.wrong : t.shown} headingRef={resultHeading}>
+                <Feedback face ok={result.correct} title={result.correct ? t.correct : result.typed ? t.wrong : t.shown} headingRef={resultHeading}>
                   {!result.correct && result.typed && (
                     <>
                       <p className="[overflow-wrap:anywhere]">
@@ -243,7 +298,14 @@ export function VideoLesson({ lesson }: { lesson: Lesson }) {
                   </p>
                 </Feedback>
                 {problems}
-                <button type="button" className="btn btn-main" onClick={() => go(index + 1)}>
+                <button
+                  type="button"
+                  className="btn btn-main"
+                  onClick={() => {
+                    if (index === lines.length - 1) playSound('done')
+                    go(index + 1)
+                  }}
+                >
                   {t.next}
                   <ChevronRight aria-hidden="true" size={22} />
                 </button>

@@ -3,6 +3,7 @@
 import HanziWriter, { type CharacterJson } from 'hanzi-writer'
 import { Check, ChevronLeft, ChevronRight, Play, RotateCcw, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { playSound } from '@/components/audio/sounds'
 import { Mascot } from '@/components/brand/Mascot'
 import { Alert } from '@/components/ui/Alert'
 import { hanziText as t } from '@/i18n/hanzi'
@@ -130,6 +131,7 @@ function Board({ character, data, mode, onMemory }: { character: string; data: C
         onCorrectStroke: (stroke) => setNote({ text: t.progress(stroke.strokesRemaining), tone: 'ok' }),
         onComplete: (summary) => {
           addSuccess(character)
+          playSound('right')
           setNote({ text: t.complete(summary.totalMistakes), tone: 'done' })
           setDone(successesOf(character))
         },

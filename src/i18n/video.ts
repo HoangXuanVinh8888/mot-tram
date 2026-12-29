@@ -59,8 +59,8 @@ export const videoText = {
   checking: 'Đang xem…',
   skip: 'Bỏ qua câu này',
   giveUp: 'Chưa nghe ra, cho xem đáp án',
-  correct: 'Đúng cả câu!',
-  wrong: 'Gần được rồi. Xem chỗ khác nhau bên dưới.',
+  correct: 'Đúng rồi, đúng cả câu!',
+  wrong: 'Tiếc quá, gần được rồi. Xem chỗ khác nhau bên dưới.',
   shown: 'Đáp án đây. Nghe lại một lần cho quen tai.',
   yours: 'Bạn gõ:',
   diff: 'So từng từ',
@@ -78,6 +78,11 @@ export const videoText = {
   reveal: 'Hiện chữ',
   hiddenLine: 'Chưa mở',
   checkedMark: 'đã làm',
+
+  wordsInPicture: 'Phụ đề đã tắt. Trong hình vẫn có chữ?',
+  hideVideo: 'Ẩn video, nghe máy đọc',
+  videoHidden: 'Đã ẩn video để bạn không thấy trước đáp án. Máy sẽ đọc từng câu.',
+  showVideo: 'Hiện lại video',
 
   loadingPlayer: 'Đang mở video…',
   slowPlayer: 'Video chưa mở được. Có thể mạng chậm hoặc YouTube đang bị chặn.',

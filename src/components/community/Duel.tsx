@@ -3,6 +3,7 @@
 import { ArrowRight, Check, Play, Swords, Timer, X } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useState } from 'react'
+import { playSound } from '@/components/audio/sounds'
 import { DUEL } from '@/config/community'
 import { communityText as t } from '@/i18n/community'
 import { answerQuestion, createDuel, dealQuestion, type Dealt, type Scored } from '@/server/community/duel-actions'
@@ -111,7 +112,10 @@ export function DuelPlay({ id, language, started }: { id: string; language: 'en'
     (index: number, choice: number | null) =>
       run(
         () => answerQuestion(id, index, choice),
-        (scored) => setResult({ ...scored, choice }),
+        (scored) => {
+          playSound(scored.correct ? 'right' : 'wrong')
+          setResult({ ...scored, choice })
+        },
       ),
     [id, run],
   )

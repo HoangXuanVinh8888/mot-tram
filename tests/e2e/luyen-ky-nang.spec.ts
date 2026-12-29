@@ -78,7 +78,7 @@ test('dictation hides the sentence, compares it and remembers mistakes', async (
 
   await page.getByLabel('Câu bạn nghe được').fill(`  ${sentence.toUpperCase().replace(/[.!?,]/g, '')} `)
   await page.getByRole('button', { name: 'Kiểm tra' }).click()
-  await expect(page.getByRole('heading', { name: 'Đúng cả câu!' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /^Đúng rồi/ })).toBeVisible()
   await expect(main).toContainText('+5 điểm')
   expect(await count(email, 'attempts')).toBe(1)
 
@@ -87,7 +87,7 @@ test('dictation hides the sentence, compares it and remembers mistakes', async (
   await page.getByLabel('Gõ pinyin (dễ hơn)').check()
   await page.getByLabel('Câu bạn nghe được').fill('zzz wrong')
   await page.getByRole('button', { name: 'Kiểm tra' }).click()
-  await expect(page.getByRole('heading', { name: /Gần được rồi/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /^Tiếc quá/ })).toBeVisible()
   await expect(main).toContainText('thiếu')
   expect(await count(email, 'mistakes')).toBe(1)
   await looksRight(page, 'dictation')
@@ -104,7 +104,7 @@ test('without a voice there is still a way to do dictation', async ({ page }) =>
   await expect(page.locator('main')).not.toContainText(sentence)
   await page.getByLabel('Câu bạn nghe được').fill(sentence)
   await page.getByRole('button', { name: 'Kiểm tra' }).click()
-  await expect(page.getByRole('heading', { name: 'Đúng cả câu!' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /^Đúng rồi/ })).toBeVisible()
   await expect(page.locator('main')).not.toContainText('điểm')
 })
 

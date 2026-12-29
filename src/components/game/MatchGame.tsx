@@ -5,6 +5,7 @@ import Link from '@/components/ui/Link'
 import { unstable_rethrow } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { MascotCard } from '@/components/audio/kit'
+import { playSound } from '@/components/audio/sounds'
 import { Alert } from '@/components/ui/Alert'
 import { useHydrated, useOnline } from '@/components/ui/useBrowser'
 import type { LanguageCode } from '@/config/learning'
@@ -73,9 +74,14 @@ export function MatchGame({ language }: { language: LanguageCode }) {
       const result = await guessPair(round.token, term, meaning)
       setPick(NONE)
       if (!result) return setProblem('expired')
-      if (!result.correct) return setMessage({ text: t.wrong, ok: false })
+      if (!result.correct) {
+        playSound('wrong')
+        return setMessage({ text: t.wrong, ok: false })
+      }
       setMessage({ text: t.right(result.points), ok: true })
       const matchedTerms = [...round.matchedTerms, term]
+      // The last pair ends the round: one sound for that, not two.
+      playSound(matchedTerms.length === round.terms.length ? 'done' : 'right')
       setRound({
         ...round,
         matchedTerms,

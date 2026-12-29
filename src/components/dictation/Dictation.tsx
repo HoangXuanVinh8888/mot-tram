@@ -3,11 +3,13 @@
 import { ChevronRight, Eye, RotateCcw, Star, Turtle, Volume2 } from 'lucide-react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Feedback, MascotCard, Position } from '@/components/audio/kit'
+import { playSound } from '@/components/audio/sounds'
 import { useSpeech } from '@/components/audio/useSpeech'
 import { Alert } from '@/components/ui/Alert'
 import { useOnline } from '@/components/ui/useBrowser'
 import type { LanguageCode } from '@/config/learning'
 import { dictationText as t } from '@/i18n/dictation'
+import { pick } from '@/i18n/sound'
 import { Diff } from './Diff'
 import { checkDictation, nextRound, type Checked } from '@/server/dictation/actions'
 import type { Sentence } from '@/server/dictation/sentences'
@@ -61,6 +63,8 @@ export function Dictation({ language, first }: { language: LanguageCode; first: 
       if (checked.ok) {
         speech.stop()
         seen.current.push(current.wordId)
+        // Asking for the answer is not a try: no sound for that.
+        if (answer.trim()) playSound(checked.correct ? 'right' : 'wrong')
         setResult(checked)
       } else setFailed(true)
     } catch {
@@ -82,6 +86,7 @@ export function Dictation({ language, first }: { language: LanguageCode; first: 
 
   function next() {
     reset()
+    if (index + 1 >= round.length) playSound('done')
     setIndex(index + 1)
   }
 
@@ -215,7 +220,7 @@ export function Dictation({ language, first }: { language: LanguageCode; first: 
 
       {result && (
         <>
-          <Feedback ok={result.correct} title={result.correct ? t.correct : t.wrong} headingRef={resultHeading}>
+          <Feedback face ok={result.correct} title={result.correct || typed.trim() ? pick(result.correct ? t.right : t.wrong, index) : t.shown} headingRef={resultHeading}>
             {result.points > 0 && (
               <p className="chip chip-gold mb-3">
                 <Star aria-hidden="true" size={16} fill="currentColor" />

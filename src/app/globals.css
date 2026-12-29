@@ -494,6 +494,30 @@
   transform-origin: 0% 100%;
   animation: wave 2.4s ease-in-out infinite;
 }
+/* The flask on a result: one small hop when right, one slow nod when wrong. Reduced motion turns both off. */
+.result-cheer {
+  animation: cheer 520ms cubic-bezier(0.3, 1.4, 0.5, 1) 120ms both;
+}
+.result-console {
+  transform-origin: 50% 90%;
+  animation: console 900ms ease-in-out 120ms both;
+}
+@keyframes cheer {
+  35% {
+    transform: translateY(-7px) rotate(-6deg);
+  }
+  70% {
+    transform: translateY(0) rotate(4deg);
+  }
+}
+@keyframes console {
+  30% {
+    transform: rotate(-7deg);
+  }
+  65% {
+    transform: rotate(5deg);
+  }
+}
 @keyframes blink {
   0%,
   46%,

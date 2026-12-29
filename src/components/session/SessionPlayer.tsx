@@ -1,15 +1,19 @@
 'use client'
 
-import { CircleCheck, CircleX, Clock, Star, X } from 'lucide-react'
+import { CircleCheck, Clock, Star, X } from 'lucide-react'
 import Link from '@/components/ui/Link'
 import { unstable_rethrow } from 'next/navigation'
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react'
+import { ResultFace } from '@/components/audio/kit'
+import { SoundToggle } from '@/components/audio/SoundToggle'
+import { playSound } from '@/components/audio/sounds'
 import { useSpeech } from '@/components/audio/useSpeech'
 import { Mascot } from '@/components/brand/Mascot'
 import { LanguageMark } from '@/components/plan/LanguageMark'
 import { Alert } from '@/components/ui/Alert'
 import { useHydrated, useOnline } from '@/components/ui/useBrowser'
 import { sessionText as t } from '@/i18n/session'
+import { pick } from '@/i18n/sound'
 import type { Answer, Feedback, ItemView, SessionState, WordFace } from '@/modules/learning/view'
 import { sendAnswer } from '@/server/sessions/actions'
 import { Flashcard } from './Flashcard'
@@ -60,7 +64,11 @@ export function SessionPlayer({ initial }: { initial: SessionState }) {
       if ('error' in result) setProblem(result.error)
       else {
         // A flashcard was judged by the person, so there is nothing to correct: go straight on.
-        setFeedback(result.feedback && result.feedback.activity !== 'flashcard' ? result.feedback : null)
+        const shown = result.feedback && result.feedback.activity !== 'flashcard' ? result.feedback : null
+        // Here, where the result arrives, so it sounds once and never again when the screen is drawn anew.
+        if (shown) playSound(shown.correct ? 'right' : 'wrong')
+        else if (!result.state.item) playSound('done')
+        setFeedback(shown)
         setGained(result.feedback?.activity === 'flashcard' ? result.feedback.points : null)
         setState(result.state)
       }
@@ -81,7 +89,13 @@ export function SessionPlayer({ initial }: { initial: SessionState }) {
   )
   const locked = busy || !online || !hydrated
 
-  if (feedback) return <Result feedback={feedback} state={state} onNext={() => setFeedback(null)} />
+  if (feedback) {
+    const onNext = () => {
+      if (!item) playSound('done')
+      setFeedback(null)
+    }
+    return <Result feedback={feedback} state={state} onNext={onNext} />
+  }
   if (!item) return <Done state={state} />
 
   return (
@@ -115,6 +129,7 @@ function Top({ state, at, gained }: { state: SessionState; at: number; gained?: 
           <Star aria-hidden="true" size={14} fill="currentColor" />
           {gained ? t.points(gained) : ''}
         </p>
+        <SoundToggle className="-mr-2 -ml-1" />
       </div>
       <p className="flex items-center justify-center gap-2 text-sm font-medium text-muted">
         <LanguageMark language={state.language} />
@@ -283,15 +298,17 @@ function Back({ word, language }: { word: WordFace; language: SessionState['lang
 function Result({ feedback, state, onNext }: { feedback: Feedback; state: SessionState; onNext: () => void }) {
   const next = useFocusOnMount<HTMLButtonElement>()
   const { word, correct, points } = feedback
-  const Icon = correct ? CircleCheck : CircleX
   const at = state.item ? state.item.index : state.total
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-4">
       <Top state={state} at={at} />
-      <div className="card flex flex-col gap-5 !px-4 !py-6 sm:!p-8">
-        <div role="status" className={`flex animate-pop items-center gap-3 rounded-btn border p-4 ${correct ? 'border-ok/40 bg-ok-soft' : 'border-danger/40 bg-danger-soft'}`}>
-          <Icon aria-hidden="true" size={36} className={`shrink-0 ${correct ? 'text-ok' : 'text-danger'}`} />
-          <h1 className="grow text-xl">{correct ? t.right : t.wrong}</h1>
+      <div className="card flex flex-col gap-4 !px-4 !py-5 sm:gap-5 sm:!p-8">
+        <div role="status" className={`flex animate-pop items-center gap-3 rounded-btn border px-4 py-3 ${correct ? 'border-ok/40 bg-ok-soft' : 'border-danger/40 bg-danger-soft'}`}>
+          <ResultFace ok={correct} />
+          <h1 className="grow text-xl">
+            {correct ? pick(t.right, at) : pick(t.wrong, at)[0]}
+            {!correct && <span className="block text-base font-medium">{pick(t.wrong, at)[1]}</span>}
+          </h1>
           {points > 0 && (
             <p className="chip chip-gold shrink-0">
               <Star aria-hidden="true" size={14} fill="currentColor" />
