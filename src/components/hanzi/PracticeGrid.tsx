@@ -6,7 +6,7 @@ export function GridLines() {
       preserveAspectRatio="none"
       aria-hidden="true"
       focusable="false"
-      className="pointer-events-none absolute inset-0 h-full w-full text-rail"
+      className="pointer-events-none absolute inset-0 h-full w-full text-line-strong"
     >
       <path d="M0 50H100M50 0V100" stroke="currentColor" strokeWidth="1" strokeDasharray="4 3" vectorEffect="non-scaling-stroke" fill="none" />
     </svg>

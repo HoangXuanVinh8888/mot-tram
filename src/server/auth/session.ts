@@ -1,7 +1,8 @@
 import 'server-only'
 import { cache } from 'react'
-import { cookies } from 'next/headers'
+import { cookies, headers } from 'next/headers'
 import { redirect } from 'next/navigation'
+import { clientIp } from '@/server/client-ip'
 import { createSupabase } from '@/server/supabase'
 import { isUnavailable } from './errors'
 
@@ -21,7 +22,7 @@ export async function getSupabase() {
         // Pages cannot write cookies; proxy.ts has already refreshed them for this request.
       }
     },
-  })
+  }, clientIp(await headers()))
 }
 
 /**

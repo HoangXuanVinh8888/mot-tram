@@ -22,12 +22,12 @@ export function HanziGrid({ text, size = 'md', className = '' }: Props) {
       <span className="sr-only" lang="zh-Hans">
         {text}
       </span>
-      {/* The 3px padding keeps the overlapped borders inside the box. */}
-      <div aria-hidden="true" lang="zh-Hans" className="flex flex-wrap pt-[3px] pl-[3px]">
+      {/* The 2px padding keeps the overlapped borders inside the box. */}
+      <div aria-hidden="true" lang="zh-Hans" className="flex flex-wrap pt-[2px] pl-[2px]">
         {characters.map((character, index) => (
           <span
             key={index}
-            className={`relative -mt-[3px] -ml-[3px] grid shrink-0 place-items-center border-[3px] border-ink bg-white leading-none ${SIZE[size]}`}
+            className={`relative -mt-[2px] -ml-[2px] grid shrink-0 place-items-center border-2 border-line-strong bg-surface leading-none ${SIZE[size]}`}
             style={{ fontFamily: "'Noto Sans SC', sans-serif" }}
           >
             <GridLines />

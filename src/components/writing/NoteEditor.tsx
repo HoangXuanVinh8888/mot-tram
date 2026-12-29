@@ -121,7 +121,7 @@ function Editor(props: EditorProps) {
 
   const foreign = kind === 'note' ? undefined : language === 'en' ? 'en' : 'zh-Hans'
   const length = writingLength(fields.body, language)
-  const chip = 'min-h-11 rounded border-[3px] border-ink bg-white px-3 py-1 text-left cursor-pointer hover:bg-ink hover:text-white'
+  const chip = 'min-h-11 cursor-pointer rounded-btn border border-edge bg-surface px-3 py-1 text-left transition-colors hover:bg-raised'
 
   return (
     <div className="flex flex-col gap-4">
@@ -151,7 +151,7 @@ function Editor(props: EditorProps) {
           <label className="flex flex-col gap-1.5 font-semibold">
             {labels.prompt}
             <textarea
-              className="rounded border-[3px] border-ink bg-white p-3 font-normal"
+              className="card p-4 font-normal"
               rows={3}
               maxLength={1000}
               value={fields.prompt}
@@ -173,7 +173,7 @@ function Editor(props: EditorProps) {
         ].map(
           ({ heading, list }) =>
             list && (
-              <details key={heading} className="rounded border-[3px] border-ink bg-white px-3">
+              <details key={heading} className="rounded-btn border border-edge bg-surface px-3">
                 <summary className="flex min-h-11 cursor-pointer items-center font-semibold">{heading}</summary>
                 <ul className="flex flex-col gap-2 pb-3">
                   {list.map(([text, meaning]) => (
@@ -198,7 +198,7 @@ function Editor(props: EditorProps) {
           <textarea
             id="note-body"
             lang={foreign}
-            className="rounded border-[3px] border-ink bg-white p-3 text-lg"
+            className="card p-4 text-lg"
             rows={10}
             maxLength={10000}
             value={fields.body}
@@ -226,7 +226,7 @@ function Editor(props: EditorProps) {
           <legend className="text-xl font-bold">{t.checklist}</legend>
           {props.checklist.map((item) => (
             <label key={item} className="flex min-h-11 cursor-pointer items-center gap-3">
-              <input type="checkbox" className="h-5 w-5 shrink-0 accent-black" />
+              <input type="checkbox" className="h-5 w-5 shrink-0 accent-brand" />
               {item}
             </label>
           ))}
@@ -251,7 +251,7 @@ function Editor(props: EditorProps) {
             </button>
           </div>
         ) : (
-          <button type="button" className="link self-start text-red" onClick={() => setConfirming(true)}>
+          <button type="button" className="link self-start text-danger" onClick={() => setConfirming(true)}>
             {t.remove}
           </button>
         ))}

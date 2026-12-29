@@ -104,7 +104,7 @@ export function PlanForm({ initial, exists }: { initial: Plan; exists: boolean }
               type="button"
               aria-pressed={plan.habit === habit}
               onClick={() => set({ habit: plan.habit === habit ? '' : habit })}
-              className="min-h-11 cursor-pointer rounded border-[3px] border-ink bg-white px-3 font-semibold aria-pressed:bg-ink aria-pressed:text-white"
+              className="btn btn-auto btn-sm"
             >
               {habit}
             </button>

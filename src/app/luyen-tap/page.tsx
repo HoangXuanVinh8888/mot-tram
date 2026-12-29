@@ -12,10 +12,10 @@ export default async function PracticePage() {
     <AppShell>
       <h1>{practiceText.title}</h1>
       <p className="mb-6 text-muted">{practiceText.lead}</p>
-      <ul className="border-t-[3px] border-ink">
+      <ul className="border-t border-line">
         {practiceText.items.map((item) => (
-          <li key={item.href} className="border-b-[3px] border-ink">
-            <Link href={item.href} className="block px-2 py-4 hover:bg-white">
+          <li key={item.href} className="border-b border-line">
+            <Link href={item.href} className="block px-2 py-4 transition-colors hover:bg-raised">
               <strong className="block text-xl">{item.title}</strong>
               <span className="text-muted">{item.body}</span>
             </Link>

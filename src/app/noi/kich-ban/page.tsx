@@ -29,7 +29,7 @@ export default async function ScriptsPage({ searchParams }: PageProps<'/noi/kich
       <ul className="mt-2 mb-8 flex flex-col gap-2">
         {choices.map((topic) => (
           <li key={topic.id}>
-            <Link href={`/noi/kich-ban/moi?ngon=${language}&chu-de=${topic.id}`} className="block min-h-11 rounded border-[3px] border-ink bg-white p-3 hover:bg-ground">
+            <Link href={`/noi/kich-ban/moi?ngon=${language}&chu-de=${topic.id}`} className="card card-link min-h-11 p-4">
               <strong className="block">{topic.title}</strong>
               {topic.situation && <span className="text-muted">{topic.situation}</span>}
             </Link>

@@ -22,7 +22,7 @@ export default async function ExamPage({ params }: { params: Promise<{ slug: str
 
   return (
     <AppShell wide={!!running}>
-      <div className="[font-family:Overpass,'Noto_Sans_SC',system-ui,sans-serif]">
+      <div className="font-sans">
       <h1>{exam.title}</h1>
       <p className="text-muted">
         {t.kinds[exam.kind]}, {t.meta(exam.minutes, exam.questions)}

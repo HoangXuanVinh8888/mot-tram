@@ -60,7 +60,7 @@ export function MemberForm({ current }: { current?: Values }) {
           {AVATARS.map((avatar) => (
             <label
               key={avatar}
-              className="flex size-12 cursor-pointer items-center justify-center rounded border-[3px] border-rail bg-white text-2xl has-checked:border-ink has-checked:shadow-[inset_0_-6px_0_#000] has-focus-visible:outline-4 has-focus-visible:outline-ink"
+              className="flex size-12 cursor-pointer items-center justify-center rounded-btn border-2 border-line bg-surface text-2xl transition-colors hover:bg-raised has-checked:border-brand has-checked:bg-brand-soft has-focus-visible:outline-[3px] has-focus-visible:outline-offset-2 has-focus-visible:outline-en"
             >
               <input
                 type="radio"

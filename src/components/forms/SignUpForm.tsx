@@ -69,9 +69,12 @@ export function SignUpForm() {
         />
         <SubmitButton label={vi.signUp.submit} pending={pending} online={online} />
       </form>
-      <Link href="/dang-nhap" className="link self-start">
+      <p className="flex flex-wrap items-center gap-x-2 border-t border-line pt-3 text-muted">
         {vi.signUp.haveAccount}
-      </Link>
+        <Link href="/dang-nhap" className="link">
+          {vi.signUp.signIn}
+        </Link>
+      </p>
     </div>
   )
 }

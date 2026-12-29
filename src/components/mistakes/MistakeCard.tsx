@@ -64,7 +64,7 @@ export function MistakeCard({ item }: { item: MistakeItem }) {
     })
 
   return (
-    <li className="flex flex-col gap-3 border-b-[3px] border-ink py-4">
+    <li className="flex flex-col gap-3 border-b border-line py-4">
       <p className="text-sm text-muted">
         {t.languages[item.language]}, {t.sources[item.source]}, {t.times(item.times)}
         {resolved && <strong className="ml-2 text-ink">✓ {t.resolved}</strong>}
@@ -74,7 +74,7 @@ export function MistakeCard({ item }: { item: MistakeItem }) {
       {open && !resolved && (
         <div className="flex flex-col gap-3">
           {item.passage?.skill === 'reading' && (
-            <p className="max-h-64 overflow-y-auto rounded border-[3px] border-ink bg-white p-3 whitespace-pre-line" lang={lang} tabIndex={0}>
+            <p className="max-h-64 overflow-y-auto card p-4 whitespace-pre-line" lang={lang} tabIndex={0}>
               {item.passage.body}
             </p>
           )}
@@ -85,8 +85,8 @@ export function MistakeCard({ item }: { item: MistakeItem }) {
               <fieldset className="flex flex-col gap-2">
                 <legend className="mb-2 font-semibold">{t.answer}</legend>
                 {item.choices.map((choice) => (
-                  <label key={choice} className="flex min-h-11 cursor-pointer items-center gap-3 rounded border-[3px] border-ink bg-white px-3 py-2">
-                    <input type="radio" name={item.id} className="h-5 w-5 shrink-0 accent-black" checked={answer === choice} onChange={() => setAnswer(choice)} />
+                  <label key={choice} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-btn border border-edge bg-surface px-3 py-2">
+                    <input type="radio" name={item.id} className="h-5 w-5 shrink-0 accent-brand" checked={answer === choice} onChange={() => setAnswer(choice)} />
                     <span lang={lang}>{choice}</span>
                   </label>
                 ))}

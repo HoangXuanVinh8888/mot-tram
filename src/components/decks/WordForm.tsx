@@ -41,7 +41,7 @@ export function WordForm({ deckId, language, word, onClose }: Props) {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="flex flex-col gap-3 rounded border-[3px] border-ink bg-white p-3">
+    <form onSubmit={submit} noValidate className="flex flex-col gap-3 card p-4">
       {WORD_FIELDS.map((field, i) => (
         <Input
           key={field}

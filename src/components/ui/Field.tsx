@@ -1,5 +1,6 @@
 'use client'
 
+import { Eye, EyeOff } from 'lucide-react'
 import { useState, type InputHTMLAttributes, type ReactNode } from 'react'
 import { vi, type FieldName } from '@/i18n/vi'
 import type { FieldErrorCode } from '@/modules/account/form-state'
@@ -21,17 +22,17 @@ export function Field({ name, label, error, hint, type = 'text', ...input }: Pro
 
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={name} className="font-semibold">
+      <label htmlFor={name} className="font-medium">
         {label}
       </label>
-      <div className="flex gap-2">
+      <div className="relative">
         <input
           {...input}
           id={name}
           name={name}
           type={isPassword && shown ? 'text' : type}
           // Edge draws its own reveal button; hide it once ours is there.
-          className={`input ${isPassword && hydrated ? '[&::-ms-reveal]:hidden' : ''}`}
+          className={`input ${isPassword && hydrated ? 'pr-13 [&::-ms-reveal]:hidden' : ''}`}
           aria-invalid={error ? true : undefined}
           aria-describedby={[errorId, hintId].filter(Boolean).join(' ') || undefined}
           autoCapitalize={name === 'displayName' ? 'words' : 'none'}
@@ -45,14 +46,15 @@ export function Field({ name, label, error, hint, type = 'text', ...input }: Pro
             aria-pressed={shown}
             aria-label={vi.showPasswordLabel}
             aria-controls={name}
-            className="min-h-[52px] min-w-16 shrink-0 cursor-pointer rounded border-[3px] border-ink bg-white px-2 font-semibold hover:bg-ink hover:text-white"
+            title={shown ? vi.hidePassword : vi.showPassword}
+            className="absolute inset-y-1 right-1 flex w-11 cursor-pointer items-center justify-center rounded-[10px] text-muted transition-colors hover:bg-raised hover:text-ink"
           >
-            {shown ? vi.hidePassword : vi.showPassword}
+            {shown ? <EyeOff aria-hidden="true" size={20} /> : <Eye aria-hidden="true" size={20} />}
           </button>
         )}
       </div>
       {error && (
-        <p id={errorId} className="font-semibold text-red">
+        <p id={errorId} className="font-medium text-danger">
           {vi.fieldErrors[name][error]}
         </p>
       )}

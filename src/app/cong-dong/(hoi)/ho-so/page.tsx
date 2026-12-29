@@ -13,7 +13,7 @@ export default async function CommunityProfilePage() {
       <h1 className="mb-3">{t.join.editTitle}</h1>
       <p className="mb-4">{t.join.visible}</p>
       <MemberForm current={{ handle: me.handle, avatar: me.avatar, bio: me.bio }} />
-      <hr className="my-6 border-t-[3px] border-ink" />
+      <hr className="my-6 border-t border-line" />
       <LeaveCommunity />
     </CommunityShell>
   )

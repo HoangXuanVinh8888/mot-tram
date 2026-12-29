@@ -1,5 +1,5 @@
 import { vi } from '@/i18n/vi'
-import { AppShell } from './AppShell'
+import { AppFrame } from './AppFrame'
 import { Column } from './PageShell'
 
 /**
@@ -7,23 +7,28 @@ import { Column } from './PageShell'
  * the noscript rule reveals that content and hides this screen. It sits in `@layer theme` because
  * Tailwind hides `[hidden]` with `!important` in a later layer, and the earlier layer wins.
  * `guest` leaves out the navigation, for pages that open without signing in.
+ * It never reads data: the name in the sidebar is a placeholder until the page arrives.
  */
-export function Loading({ guest = false }: { guest?: boolean }) {
-  const Frame = guest ? Column : AppShell
+export function Loading({ guest = false, wide = false }: { guest?: boolean; wide?: boolean }) {
+  const body = (
+    <>
+      <p role="status" className="sr-only">
+        {vi.account.loading}
+      </p>
+      <div aria-hidden="true" className="flex flex-col gap-4">
+        <div className="skeleton h-9 w-1/2" />
+        <div className="skeleton h-5 w-4/5" />
+        <div className="skeleton h-40 !rounded-card" />
+        <div className="skeleton h-14" />
+      </div>
+    </>
+  )
   return (
     <>
       <noscript>
         <style>{'@layer theme{[data-loading]{display:none}div[hidden][id^="S:"]{display:block!important}}'}</style>
       </noscript>
-      <div data-loading="">
-        <Frame>
-          <p role="status" className="font-semibold">
-            {vi.account.loading}
-          </p>
-          <div aria-hidden="true" className="mt-4 h-[52px] animate-pulse rounded bg-rail" />
-          <div aria-hidden="true" className="mt-4 h-14 animate-pulse rounded bg-rail" />
-        </Frame>
-      </div>
+      <div data-loading="">{guest ? <Column>{body}</Column> : <AppFrame width={wide ? 'wide' : 'narrow'}>{body}</AppFrame>}</div>
     </>
   )
 }

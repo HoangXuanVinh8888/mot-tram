@@ -70,8 +70,8 @@ export function ConfirmCard({ guesses, labels, languages, online, focusOnMount, 
           setQuery('')
           heading.current?.focus()
         }}
-        className={`min-h-11 cursor-pointer rounded border-[3px] border-ink px-3 font-semibold ${
-          chosen?.index === label.index ? 'bg-ink text-white' : 'bg-white hover:underline'
+        className={`min-h-11 cursor-pointer rounded-btn border border-edge px-3 font-semibold ${
+          chosen?.index === label.index ? 'border-brand bg-brand-soft text-brand-ink' : 'bg-surface hover:bg-raised'
         }`}
       >
         {label.vi}

@@ -71,8 +71,11 @@ async function finishSession(page: Page, shot?: string) {
   throw new Error('session never ended')
 }
 
-test('guests sign in first, newcomers make a plan first', async ({ page }) => {
+test('guests see the landing page and sign in for the rest, newcomers make a plan first', async ({ page }) => {
   await page.goto('/')
+  await expect(page).toHaveURL(/:\d+\/$/)
+  await expect(page.getByRole('main').getByRole('link', { name: 'Tạo tài khoản miễn phí' }).first()).toHaveAttribute('href', '/dang-ky')
+  await page.goto('/tien-do')
   await expect(page).toHaveURL(/\/dang-nhap$/)
   await newLearner(page, { level: false })
   await page.goto('/')

@@ -64,17 +64,16 @@ export const vi = {
   shell: {
     source: 'Mã nguồn',
     home: 'về trang đầu',
-  },
-  map: {
-    slogan: 'Tiếng Anh và tiếng Trung, đi từng trạm một.',
-    english: 'Tiếng Anh: nét liền, ga tròn',
-    chinese: 'Tiếng Trung: nét đôi, ga vuông',
+    tagline: 'Học tiếng Anh và tiếng Trung, mỗi ngày vài phút.',
+    signIn: 'Đăng nhập',
   },
   signUp: {
     title: 'Tạo tài khoản',
     lead: 'Chỉ cần tên và email. Mật khẩu chọn sau, khi bạn mở thư xác nhận.',
+    say: 'Chào bạn! Mình là bình Chemistry. Tạo tài khoản xong là học được ngay.',
     submit: 'Tạo tài khoản',
-    haveAccount: 'Đã có tài khoản? Đăng nhập',
+    haveAccount: 'Đã có tài khoản?',
+    signIn: 'Đăng nhập',
     checkTitle: 'Kiểm tra email',
     checkBody: (email: string) =>
       `Mở thư gửi tới ${email} và bấm liên kết để chọn mật khẩu. Không thấy thì xem mục thư rác. Nếu email này đã có tài khoản, hãy đăng nhập.`,
@@ -83,10 +82,12 @@ export const vi = {
   },
   signIn: {
     title: 'Đăng nhập',
-    lead: 'Chào bạn quay lại.',
+    lead: 'Nhập email và mật khẩu của bạn.',
+    say: 'Chào bạn quay lại! Hôm nay mình học vài phút nhé.',
     submit: 'Đăng nhập',
     forgot: 'Quên mật khẩu',
     signUp: 'Tạo tài khoản mới',
+    noAccount: 'Chưa có tài khoản?',
   },
   resend: {
     submit: 'Gửi lại thư xác nhận',
@@ -137,6 +138,8 @@ export const vi = {
     save: 'Lưu tên',
     saved: 'Đã lưu',
     signOut: 'Đăng xuất',
+    sourceNote: (license: string) => `Phần mềm tự do, giấy phép ${license}.`,
+    licenses: 'Giấy phép',
     signOutFailed: 'Chưa đăng xuất được vì không kết nối được máy chủ. Thử lại sau một chút.',
     loading: 'Đang tải',
   },
@@ -160,10 +163,11 @@ export const vi = {
     sourceTitle: 'Mã nguồn',
     sourceLink: 'Mở kho mã nguồn',
     sourceMissing: 'Kho mã nguồn công khai chưa có. Khi có, liên kết sẽ nằm ở đây.',
-    fontsTitle: 'Font chữ',
+    fontsTitle: 'Font chữ và biểu tượng',
     fonts: [
-      'Overpass, giấy phép SIL Open Font License 1.1 (OFL-1.1).',
+      'Lexend, giấy phép SIL Open Font License 1.1 (OFL-1.1).',
       'Noto Sans SC, giấy phép SIL Open Font License 1.1 (OFL-1.1).',
+      'Biểu tượng Lucide, giấy phép ISC.',
     ],
   },
   notFound: {

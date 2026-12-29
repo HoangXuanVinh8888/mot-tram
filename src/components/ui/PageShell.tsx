@@ -1,36 +1,36 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { Logo } from '@/components/brand/Logo'
-import { APP_NAME, SOURCE_URL } from '@/config/app'
+import { LogoLockup } from '@/components/brand/Logo'
 import { vi } from '@/i18n/vi'
+import { ThemeToggle } from './ThemeToggle'
 
-/** Top bar, content, footer. Every page uses it. */
-export function PageShell({ children, nav }: { children: ReactNode; nav?: ReactNode }) {
+/** Pages that open without signing in: a quiet top bar and the content. `actions` sit left of the theme button. */
+export function PageShell({ children, actions }: { children: ReactNode; actions?: ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="border-b-[3px] border-ink bg-white px-4">
-        <Link href="/" className="inline-flex min-h-14 items-center gap-2 text-xl font-bold">
-          <Logo />
-          {APP_NAME}
+      <header className="mx-auto flex h-16 w-full max-w-[72rem] shrink-0 items-center justify-between gap-2 px-4 sm:px-6">
+        <Link href="/" className="flex min-h-11 items-center rounded-xl">
+          <LogoLockup size={34} />
           <span className="sr-only">, {vi.shell.home}</span>
         </Link>
+        <div className="flex items-center gap-1">
+          {actions}
+          <ThemeToggle className="flex size-11 cursor-pointer items-center justify-center rounded-xl text-muted transition-colors hover:bg-raised hover:text-ink" />
+        </div>
       </header>
-      {nav}
       {children}
-      <footer className={`border-t-[3px] border-ink bg-white px-4 ${nav ? 'max-lg:mb-14' : ''}`}>
-        <a href={SOURCE_URL ?? '/giay-phep'} className="link">
-          {vi.shell.source}
-        </a>
-      </footer>
     </div>
   )
 }
 
-/** A single narrow column for pages without the map. */
-export function Column({ children }: { children: ReactNode }) {
+/** A single narrow card in the middle, for short guest pages. `top` goes above the card, for a picture. */
+export function Column({ children, top }: { children: ReactNode; top?: ReactNode }) {
   return (
     <PageShell>
-      <main className="mx-auto w-full max-w-[30rem] flex-1 px-4 py-8">{children}</main>
+      <main className="mx-auto flex w-full max-w-[30rem] flex-1 flex-col px-4 pt-4 pb-12 sm:pt-10">
+        {top && <div className="mb-2 flex justify-center">{top}</div>}
+        <div className="card p-5 sm:p-8">{children}</div>
+      </main>
     </PageShell>
   )
 }

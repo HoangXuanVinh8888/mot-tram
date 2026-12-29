@@ -19,6 +19,7 @@ insert into decks (id, slug, language_code, title) values ('00000000-0000-0000-0
 insert into words (id, owner_id, language_code, term, meaning_vi) values ('00000000-0000-0000-0002-00000000000b', '00000000-0000-0000-0000-00000000000b', 'en', 'secret', 'bí mật');
 insert into words (id, key, language_code, term, meaning_vi) values ('00000000-0000-0000-0002-000000000001', 'test:shared', 'en', 'server', 'máy chủ');
 insert into notes (user_id, kind, language_code, title) values ('00000000-0000-0000-0000-00000000000b', 'note', 'en', 'Nhật ký của B');
+insert into video_lessons (id, user_id, language_code, video_id, title, lines) values ('00000000-0000-0000-0006-00000000000b', '00000000-0000-0000-0000-00000000000b', 'en', 'abcdefghijk', 'Video của B', '[{"start":0,"end":1,"text":"hi"}]');
 insert into study_sessions (id, user_id, language_code, minutes, plan, local_day) values ('00000000-0000-0000-0003-00000000000b', '00000000-0000-0000-0000-00000000000b', 'en', 2, '[]', current_date);
 insert into attempts (user_id, session_id, item_index, language_code, activity, skill, correct, points, local_day)
   values ('00000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0003-00000000000b', 0, 'en', 'flashcard', 'vocab', true, 10, current_date);
@@ -35,6 +36,12 @@ reset role; select pg_temp.act_as('a');
 select results_eq($$ select title from decks where title in ('Bộ của B', 'Bộ chung') $$, array['Bộ chung'], 'A sees shared decks, not B''s');
 select is_empty($$ select 1 from words where term = 'secret' $$, 'A cannot read B''s words');
 select is_empty('select 1 from notes', 'A cannot read B''s notes');
+select is_empty('select 1 from video_lessons', 'A cannot read B''s video lessons');
+select is_empty('delete from video_lessons returning id', 'A cannot delete B''s video lessons');
+select throws_ok($$ update video_lessons set title = 'x' $$, '42501', null, 'video lessons are not editable');
+select throws_ok($$ insert into video_lessons (user_id, language_code, video_id, title, lines) values ('00000000-0000-0000-0000-00000000000b', 'en', 'abcdefghijk', 'x', '[1]') $$, '42501', null, 'A cannot add video lessons as B');
+select throws_ok($$ insert into video_lessons (user_id, language_code, video_id, title, lines) values (auth.uid(), 'en', '"><script>', 'x', '[1]') $$, '23514', null, 'a video is only ever an 11 character id');
+select lives_ok($$ insert into video_lessons (user_id, language_code, video_id, title, lines) values (auth.uid(), 'en', 'abcdefghijk', 'x', '[1]') $$, 'A adds their own video lesson');
 select is_empty('select 1 from attempts', 'A cannot read B''s answers');
 select is_empty('select 1 from study_sessions', 'A cannot read B''s sessions');
 select is_empty('select 1 from review_cards', 'A cannot read B''s schedule');

@@ -12,8 +12,9 @@ Dự án `mot-tram` dùng giấy phép AGPL-3.0-only (xem `LICENSE`). Kiểm tra
 | @supabase/supabase-js | 2.121.0 | MIT | Client gọi Supabase |
 | @supabase/ssr | 0.12.7 | MIT | Session Supabase trong Next.js |
 | server-only | 0.0.1 | MIT | Chặn import code server vào client |
-| @fontsource/overpass | 6.0.1 | OFL-1.1 | Font chữ Latin |
+| @fontsource-variable/lexend | 6.0.1 | OFL-1.1 | Font chữ Latin và tiếng Việt (Lexend, bản variable) |
 | @fontsource/noto-sans-sc | 6.0.0 | OFL-1.1 | Font chữ Hán |
+| lucide-react | 1.96.0 | ISC | Biểu tượng giao diện |
 | ts-fsrs | 6.0.1 | MIT | Tính lịch ôn |
 | onnxruntime-web | 1.31.1 | MIT | Chạy model nhận đồ vật trong trình duyệt |
 | hanzi-writer | 3.7.3 | MIT | Vẽ và chấm nét chữ Hán |

@@ -119,9 +119,9 @@ export default async function ProgressPage() {
             {data.soon.length > 0 && (
               <>
                 <h3 className="mt-4 font-bold">{t.soon}</h3>
-                <ul className="border-t-[3px] border-ink">
+                <ul className="border-t border-line">
                   {data.soon.map((word) => (
-                    <li key={word.id} className="border-b-[3px] border-ink py-2 [overflow-wrap:anywhere]">
+                    <li key={word.id} className="border-b border-line py-2 [overflow-wrap:anywhere]">
                       <strong lang={word.language === 'zh' ? 'zh-Hans' : 'en'}>{word.term}</strong>: {word.meaning}
                       <span className="block text-sm text-muted">{dayLabel(word.day)}</span>
                     </li>

@@ -20,17 +20,17 @@ export function SubNav({ counts }: { counts: Counts }) {
   const path = usePathname()
   return (
     <nav aria-label={t.nav.label} className="mb-6">
-      <ul className="flex flex-wrap gap-x-4">
+      <ul className="flex flex-wrap gap-1">
         {ITEMS.map((item) => {
           const current = path === item.href || (item.href !== '/cong-dong' && path.startsWith(`${item.href}/`))
           const count = 'count' in item ? counts[item.count] : 0
           return (
             <li key={item.href}>
-              <Link href={item.href} aria-current={current ? 'page' : undefined} className={`link gap-1 ${current ? '!decoration-4' : ''}`}>
+              <Link href={item.href} aria-current={current ? 'page' : undefined} className={`flex min-h-11 items-center gap-1.5 rounded-full px-4 font-medium transition-colors ${current ? 'bg-brand-soft font-semibold text-brand-ink' : 'text-muted hover:bg-raised hover:text-ink'}`}>
                 {item.label}
                 {count > 0 && (
                   <>
-                    <span aria-hidden="true" className="rounded bg-ink px-1.5 text-sm text-white">
+                    <span aria-hidden="true" className="rounded-full bg-brand px-2 text-sm font-semibold text-on-brand">
                       {count > 99 ? '99+' : count}
                     </span>
                     <span className="sr-only">{t.nav.unread(count)}</span>

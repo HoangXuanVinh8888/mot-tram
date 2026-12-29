@@ -1,12 +1,24 @@
 import type { ReactNode } from 'react'
-import { MainNav } from './MainNav'
-import { PageShell } from './PageShell'
+import { getUser } from '@/server/auth/session'
+import { AppFrame, type Width } from './AppFrame'
 
-/** Every signed-in page. `wide` is for lists and boards; reading and forms stay narrow. */
-export function AppShell({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
+type Props = {
+  children: ReactNode
+  /** `wide` is for lists and boards; reading and forms stay narrow. */
+  wide?: boolean
+  /** Overrides `wide`: 'narrow' (42rem), 'wide' (64rem) or 'full' (80rem). */
+  width?: Width
+}
+
+/**
+ * Every signed-in page. It reads the name for the sidebar itself; `getUser` is cached per request,
+ * so a page that already called `requireUser()` causes no second query.
+ */
+export async function AppShell({ children, wide = false, width }: Props) {
+  const user = await getUser()
   return (
-    <PageShell nav={<MainNav />}>
-      <main className={`mx-auto w-full flex-1 px-4 py-8 ${wide ? 'max-w-[60rem]' : 'max-w-[40rem]'}`}>{children}</main>
-    </PageShell>
+    <AppFrame width={width ?? (wide ? 'wide' : 'narrow')} userName={user?.displayName ?? null}>
+      {children}
+    </AppFrame>
   )
 }

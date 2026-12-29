@@ -55,10 +55,10 @@ services:
       GOTRUE_SMTP_HOST: mail
       GOTRUE_SMTP_PORT: "1025"
       GOTRUE_SMTP_ADMIN_EMAIL: noreply@mot-tram.invalid
-      GOTRUE_SMTP_SENDER_NAME: Một Trạm
+      GOTRUE_SMTP_SENDER_NAME: Chemistry
       GOTRUE_SMTP_MAX_FREQUENCY: 1s
-      GOTRUE_MAILER_SUBJECTS_CONFIRMATION: Xác nhận email cho Một Trạm
-      GOTRUE_MAILER_SUBJECTS_RECOVERY: Đặt lại mật khẩu Một Trạm
+      GOTRUE_MAILER_SUBJECTS_CONFIRMATION: Xác nhận email cho Chemistry
+      GOTRUE_MAILER_SUBJECTS_RECOVERY: Đặt lại mật khẩu Chemistry
       GOTRUE_MAILER_TEMPLATES_CONFIRMATION: http://gateway:8080/confirmation.html
       GOTRUE_MAILER_TEMPLATES_RECOVERY: http://gateway:8080/recovery.html
       # The Next.js server is the only client here, so everyone shares these limits. Lower them when hosted.

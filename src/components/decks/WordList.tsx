@@ -15,7 +15,7 @@ type Word = DeckPage['words'][number]
 type Props = { deckId: string; language: LanguageCode; owned: boolean; words: Word[] }
 
 const SHAPE = { new: '○', learning: '◐', known: '●' } as const
-const small = 'min-h-11 cursor-pointer rounded border-[3px] border-ink bg-white px-3 font-semibold hover:bg-ink hover:text-white disabled:cursor-not-allowed disabled:border-rail disabled:bg-rail disabled:text-ink'
+const small = 'btn btn-auto btn-sm'
 
 export function WordList({ deckId, language, owned, words }: Props) {
   const { speak, available } = useSpeech(language)
@@ -34,15 +34,15 @@ export function WordList({ deckId, language, owned, words }: Props) {
           {t.noVoice}
         </p>
       )}
-      <ul className="border-t-[3px] border-ink">
+      <ul className="border-t border-line">
         {words.map((word) => {
           const status = statusOf(word.state)
           return (
-            <li key={word.id} className="border-b-[3px] border-ink py-3">
+            <li key={word.id} className="border-b border-line py-3">
               <div className="flex items-start gap-3">
                 {word.photo ? (
                   // eslint-disable-next-line @next/next/no-img-element -- private photo, not for the image optimiser
-                  <img src={`/anh/${word.id}`} alt={t.photoAlt(word.term)} width={56} height={56} loading="lazy" className="size-14 shrink-0 rounded object-cover" />
+                  <img src={`/anh/${word.id}`} alt={t.photoAlt(word.term)} width={56} height={56} loading="lazy" className="size-14 shrink-0 rounded-btn object-cover" />
                 ) : (
                   word.emoji && (
                     <span aria-hidden="true" className="w-10 shrink-0 text-center text-3xl">
@@ -92,7 +92,7 @@ export function WordList({ deckId, language, owned, words }: Props) {
                 </div>
               )}
               {open?.id === word.id && open.mode === 'remove' && (
-                <div role="group" aria-label={t.removeYes} className="mt-3 flex flex-col gap-3 rounded border-[3px] border-red bg-white p-3">
+                <div role="group" aria-label={t.removeYes} className="mt-3 flex flex-col gap-3 card border-danger p-4">
                   <p className="font-semibold">{t.removeConfirm(word.term)}</p>
                   <Problem online={online} message={error ? t.errors[error] : null} />
                   <button type="button" className="btn" disabled={!ready} onClick={() => run(() => removeWord(deckId, word.id), () => setOpen(null))}>

@@ -27,7 +27,7 @@ export function ProfileForm({ displayName }: { displayName: string }) {
         onChange={() => setEdited(state)}
       />
       <SubmitButton label={vi.account.save} pending={pending} online={online} />
-      <p role="status" className="min-h-6 font-bold">
+      <p role="status" className="min-h-6 font-medium text-ok">
         {saved ? vi.account.saved : ''}
       </p>
     </form>

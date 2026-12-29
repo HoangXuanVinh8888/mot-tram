@@ -30,7 +30,7 @@ export default async function MessagesPage() {
                 <span className="text-sm text-muted">{formatWhen(createdAt, user.timezone)}</span>
               </span>
               <span className="line-clamp-1 [overflow-wrap:anywhere]">{last}</span>
-              {unread > 0 && <span className="inline-block rounded bg-ink px-2 text-sm font-semibold text-white">{t.chat.unread(unread)}</span>}
+              {unread > 0 && <span className="inline-block rounded-btn bg-brand px-2 text-sm font-semibold text-on-brand">{t.chat.unread(unread)}</span>}
             </Link>
           </li>
         ))}

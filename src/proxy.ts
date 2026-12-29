@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server'
+import { clientIp } from '@/server/client-ip'
 import { createSupabase } from '@/server/supabase'
 
 /** Refreshes an expiring session. Access control lives in requireUser(), not here. */
@@ -12,7 +13,7 @@ export async function proxy(request: NextRequest) {
       for (const { name, value, options } of list) response.cookies.set(name, value, options)
       response.headers.set('Cache-Control', 'private, no-store')
     },
-  })
+  }, clientIp(request.headers))
   await supabase.auth.getClaims()
   return response
 }

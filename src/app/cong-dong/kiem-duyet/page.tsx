@@ -31,7 +31,7 @@ export default async function ModerationPage() {
             <p className="text-sm [overflow-wrap:anywhere]">
               {t.mod.author}: {report.author}
             </p>
-            <blockquote className={`border-l-[3px] border-ink pl-3 ${userText}`} aria-label={t.mod.content}>
+            <blockquote className={`border-l border-line pl-3 ${userText}`} aria-label={t.mod.content}>
               {report.content ?? t.mod.missing}
             </blockquote>
             {report.hidden && <p className="font-semibold">{t.mod.hidden}</p>}

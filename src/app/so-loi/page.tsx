@@ -30,7 +30,7 @@ function Filter({ label, options }: { label: string; options: { text: string; hr
             <Link
               href={option.href}
               aria-current={option.current ? 'true' : undefined}
-              className={`flex min-h-11 items-center rounded border-[3px] border-ink px-3 font-semibold ${option.current ? 'bg-ink text-white' : 'bg-white'}`}
+              className={`flex min-h-11 items-center rounded-btn border border-edge px-3 font-semibold ${option.current ? 'border-brand bg-brand-soft text-brand-ink' : 'bg-surface hover:bg-raised'}`}
             >
               {option.text}
             </Link>
@@ -53,7 +53,7 @@ export default async function NotebookPage({ searchParams }: { searchParams: Sea
 
   return (
     <AppShell>
-      <div className="[font-family:Overpass,'Noto_Sans_SC',system-ui,sans-serif]">
+      <div className="font-sans">
       <h1>{t.title}</h1>
       <p className="mb-4 text-muted">{t.lead}</p>
       <Filter
@@ -90,7 +90,7 @@ export default async function NotebookPage({ searchParams }: { searchParams: Sea
           </Link>
         </div>
       ) : (
-        <ul className="mt-2 border-t-[3px] border-ink">
+        <ul className="mt-2 border-t border-line">
           {items.map((item) => (
             <MistakeCard key={item.id} item={item} />
           ))}

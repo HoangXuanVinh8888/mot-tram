@@ -36,7 +36,7 @@ export function HanziPractice({ characters }: { characters: string[] }) {
               lang="zh-Hans"
               aria-pressed={item === character}
               onClick={() => setCharacter(item)}
-              className={`h-12 w-12 cursor-pointer rounded border-[3px] border-ink text-2xl ${item === character ? 'bg-ink text-white' : 'bg-white'}`}
+              className={`h-12 w-12 cursor-pointer rounded-btn border border-edge text-2xl ${item === character ? 'border-brand bg-brand-soft text-brand-ink' : 'bg-surface hover:bg-raised'}`}
             >
               {item}
             </button>
@@ -61,7 +61,7 @@ export function HanziPractice({ characters }: { characters: string[] }) {
             type="button"
             aria-pressed={mode === value}
             onClick={() => setMode(value)}
-            className={`min-h-11 flex-1 cursor-pointer rounded border-[3px] border-ink px-1 font-semibold ${mode === value ? 'bg-ink text-white' : 'bg-white'}`}
+            className={`min-h-11 flex-1 cursor-pointer rounded-btn border border-edge px-1 font-semibold ${mode === value ? 'border-brand bg-brand-soft text-brand-ink' : 'bg-surface hover:bg-raised'}`}
           >
             {t.modes[value]}
           </button>
@@ -96,7 +96,7 @@ export function HanziPractice({ characters }: { characters: string[] }) {
           </button>
         </div>
         {wrong && (
-          <p id="hanzi-error" role="alert" className="font-semibold text-red">
+          <p id="hanzi-error" role="alert" className="font-semibold text-danger">
             {t.typeError}
           </p>
         )}

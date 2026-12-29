@@ -24,7 +24,7 @@ function Group({ title, people, empty, actions, link }: GroupProps) {
       ) : (
         <ul className="flex flex-col gap-2">
           {people.map((person) => (
-            <li key={person.id} className="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-rail pb-2">
+            <li key={person.id} className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2">
               <PersonLine person={person} link={link} />
               <div className="flex flex-wrap gap-2">{actions(person)}</div>
             </li>

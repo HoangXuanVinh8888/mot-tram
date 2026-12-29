@@ -32,7 +32,7 @@ export default async function GamePage({ searchParams }: PageProps<'/choi'>) {
               <Link
                 href={`/choi?ngonngu=${l.code}`}
                 aria-current={l.code === language ? 'true' : undefined}
-                className={`flex min-h-11 items-center justify-center rounded border-[3px] border-ink font-semibold ${l.code === language ? 'bg-ink text-white' : 'bg-white'}`}
+                className={`flex min-h-11 items-center justify-center rounded-btn border border-edge font-semibold ${l.code === language ? 'border-brand bg-brand-soft text-brand-ink' : 'bg-surface hover:bg-raised'}`}
               >
                 {sessionText.languages[l.code]}
               </Link>

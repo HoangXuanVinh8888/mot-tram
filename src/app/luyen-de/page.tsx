@@ -27,12 +27,12 @@ export default async function ExamsPage() {
         EXAM_KINDS.filter((kind) => exams.some((exam) => exam.kind === kind)).map((kind) => (
           <section key={kind} className="mb-8">
             <h2 className="mb-2">{t.kinds[kind]}</h2>
-            <ul className="border-t-[3px] border-ink">
+            <ul className="border-t border-line">
               {exams
                 .filter((exam) => exam.kind === kind)
                 .map((exam) => (
-                  <li key={exam.id} className="border-b-[3px] border-ink">
-                    <Link href={`/luyen-de/${exam.slug}`} className="block px-2 py-4 hover:bg-white">
+                  <li key={exam.id} className="border-b border-line">
+                    <Link href={`/luyen-de/${exam.slug}`} className="block px-2 py-4 transition-colors hover:bg-raised">
                       <strong className="block text-xl">{exam.title}</strong>
                       <span className="block text-muted">{t.meta(exam.minutes, exam.questions)}</span>
                       {!exam.reviewed && <span className="block font-semibold">{t.unreviewed}</span>}

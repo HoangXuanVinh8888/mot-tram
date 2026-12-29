@@ -28,7 +28,7 @@ export type RunnerProps = {
 
 export function ExamRunner(props: RunnerProps) {
   // Answers kept in this browser can only be read once it is running.
-  return useHydrated() ? <Running key={props.attemptId} {...props} /> : <div aria-hidden="true" className="h-40 rounded bg-rail" />
+  return useHydrated() ? <Running key={props.attemptId} {...props} /> : <div aria-hidden="true" className="h-40 rounded-btn bg-raised" />
 }
 
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
@@ -119,7 +119,7 @@ function Running({ slug, language, attemptId, mode, questions, passages, answers
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="sticky top-0 z-[5] flex flex-wrap items-center justify-between gap-x-4 rounded border-[3px] border-ink bg-white px-3 py-2">
+      <div className="sticky top-0 z-[5] flex flex-wrap items-center justify-between gap-x-4 rounded-btn border border-edge bg-surface px-3 py-2">
         <p className="text-xl font-bold tabular-nums">
           {left === null ? t.noLimit : (
             <>
@@ -142,7 +142,7 @@ function Running({ slug, language, attemptId, mode, questions, passages, answers
           <article
             tabIndex={0}
             aria-label={passage.title || question.part}
-            className="max-h-[45vh] overflow-y-auto rounded border-[3px] border-ink bg-white p-3 lg:max-h-[70vh]"
+            className="max-h-[45vh] overflow-y-auto card p-4 lg:max-h-[70vh]"
           >
             {passage.title && (
               <h2 className="mb-2" lang={lang}>
@@ -181,12 +181,12 @@ function Running({ slug, language, attemptId, mode, questions, passages, answers
               {question.choices.map((choice) => (
                 <label
                   key={choice}
-                  className="flex min-h-11 cursor-pointer items-center gap-3 rounded border-[3px] border-ink bg-white px-3 py-2 has-checked:bg-ink has-checked:text-white"
+                  className="flex min-h-11 cursor-pointer items-center gap-3 rounded-btn border border-edge bg-surface px-3 py-2 has-checked:border-brand has-checked:bg-brand-soft has-checked:text-brand-ink"
                 >
                   <input
                     type="radio"
                     name={question.id}
-                    className="h-5 w-5 shrink-0 accent-black"
+                    className="h-5 w-5 shrink-0 accent-brand"
                     checked={answers[question.id] === choice}
                     onChange={() => answer(question.id, choice)}
                   />
@@ -236,8 +236,8 @@ function Running({ slug, language, attemptId, mode, questions, passages, answers
                   aria-label={t.navItem(number + 1, filled)}
                   aria-current={number === index ? 'step' : undefined}
                   onClick={() => go(number)}
-                  className={`h-11 w-11 cursor-pointer rounded border-[3px] border-ink font-bold ${
-                    filled ? 'bg-ink text-white' : 'border-dashed bg-white'
+                  className={`h-11 w-11 cursor-pointer rounded-btn border border-edge font-bold ${
+                    filled ? 'border-brand bg-brand-soft text-brand-ink' : 'border-dashed bg-surface hover:bg-raised'
                   } ${number === index ? 'underline decoration-[3px] underline-offset-4' : ''}`}
                 >
                   {number + 1}
@@ -259,7 +259,7 @@ function Running({ slug, language, attemptId, mode, questions, passages, answers
           </button>
         </>
       ) : (
-        <div role="group" aria-labelledby="confirm-title" className="flex flex-col gap-3 rounded border-[3px] border-ink bg-white p-3">
+        <div role="group" aria-labelledby="confirm-title" className="flex flex-col gap-3 card p-4">
           <h2 id="confirm-title">{asking === 'submit' ? t.confirmTitle : t.abandonConfirm}</h2>
           {asking === 'submit' && <p>{t.confirmBody(questions.length - done)}</p>}
           <button

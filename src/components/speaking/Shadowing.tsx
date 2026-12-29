@@ -15,7 +15,7 @@ export function Shadowing({ language, sentences }: { language: 'en' | 'zh'; sent
   return (
     <div>
       <p className="font-semibold text-muted">{t.position((index % sentences.length) + 1, sentences.length)}</p>
-      <p lang={language === 'en' ? 'en' : 'zh-Hans'} className="my-3 rounded border-[3px] border-ink bg-white p-3 text-2xl">
+      <p lang={language === 'en' ? 'en' : 'zh-Hans'} className="my-3 card p-4 text-2xl">
         {sentence}
       </p>
       <div className="flex gap-2">

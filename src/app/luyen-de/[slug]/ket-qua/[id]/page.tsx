@@ -23,11 +23,11 @@ export default async function ResultPage({ params }: { params: Promise<{ slug: s
 
   return (
     <AppShell>
-      <div className="[font-family:Overpass,'Noto_Sans_SC',system-ui,sans-serif]">
+      <div className="font-sans">
       <h1>{t.resultTitle(exam.title)}</h1>
       {!exam.reviewed && <p className="font-semibold">{t.unreviewed}</p>}
 
-      <section className="my-6 rounded border-[3px] border-ink bg-white p-4">
+      <section className="my-6 card p-4">
         <p className="text-xl font-bold">{t.correctCount(result.correct, result.total)}</p>
         <h2 className="mt-3">{t.estimated}</h2>
         <ul>
@@ -45,7 +45,7 @@ export default async function ResultPage({ params }: { params: Promise<{ slug: s
       <table className="mb-6 w-full border-collapse text-left">
         <caption className="mb-2 text-left text-xl font-bold">{t.byPart}</caption>
         <thead>
-          <tr className="border-b-[3px] border-ink">
+          <tr className="border-b border-line">
             <th scope="col">{t.part}</th>
             <th scope="col" className="text-right">
               {t.right}
@@ -54,7 +54,7 @@ export default async function ResultPage({ params }: { params: Promise<{ slug: s
         </thead>
         <tbody>
           {[...result.parts, ...result.skills.map((one) => ({ ...one, name: t.skill(one.name) }))].map((one) => (
-            <tr key={one.name} className="border-b border-rail">
+            <tr key={one.name} className="border-b border-line">
               <th scope="row" className="py-2 font-semibold">
                 {one.name}
               </th>
@@ -67,16 +67,16 @@ export default async function ResultPage({ params }: { params: Promise<{ slug: s
       </table>
 
       <h2 className="mb-2">{t.review}</h2>
-      <ol className="border-t-[3px] border-ink">
+      <ol className="border-t border-line">
         {questions.map((question, index) => {
           const given = result.answers[question.id]
           const correct = result.marks[question.id]
           const passage = passages.find((one) => one.id === question.passageId && !shown.has(one.id))
           if (passage) shown.add(passage.id)
           return (
-            <li key={question.id} className="border-b-[3px] border-ink py-4">
+            <li key={question.id} className="border-b border-line py-4">
               {passage && (
-                <div className="mb-3 flex flex-col gap-2 rounded border-[3px] border-ink bg-white p-3">
+                <div className="mb-3 flex flex-col gap-2 card p-4">
                   <h3 className="font-bold">{passage.skill === 'listening' ? t.script : passage.title || question.part}</h3>
                   <p className="whitespace-pre-line" lang={lang}>
                     {passage.body}

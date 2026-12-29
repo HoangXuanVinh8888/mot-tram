@@ -10,7 +10,7 @@ export function Input({ id, label, problem, ...input }: Props) {
       </label>
       <input {...input} id={id} className="input" aria-invalid={problem ? true : undefined} aria-describedby={problem ? `${id}-error` : undefined} />
       {problem && (
-        <p id={`${id}-error`} className="font-semibold text-red">
+        <p id={`${id}-error`} className="font-semibold text-danger">
           {problem}
         </p>
       )}

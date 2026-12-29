@@ -29,7 +29,7 @@ export function WordPicture({ picture }: { picture: Picture }) {
   if (picture.photo) {
     // The photo is private and served by our own route, so the image optimiser must not fetch it.
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={`/anh/${picture.wordId}`} alt={sessionText.pictureOf} className="mx-auto max-h-48 rounded border-[3px] border-ink" />
+    return <img src={`/anh/${picture.wordId}`} alt={sessionText.pictureOf} className="mx-auto max-h-48 rounded-btn border border-edge" />
   }
   if (!picture.emoji) return null
   return (

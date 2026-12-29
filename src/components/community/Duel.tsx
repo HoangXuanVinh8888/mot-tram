@@ -61,7 +61,7 @@ function Term({ term, reading, language }: { term: string; reading: string; lang
     <div className="flex flex-col items-start gap-1">
       <div lang="zh-Hans" className="flex flex-wrap" style={{ fontFamily: "'Noto Sans SC', sans-serif" }}>
         {[...term].map((char, i) => (
-          <span key={i} className="relative flex size-24 items-center justify-center border-[3px] border-ink bg-white text-[3.5rem]">
+          <span key={i} className="relative flex size-24 items-center justify-center border-2 border-line-strong bg-surface text-[3.5rem]">
             <span aria-hidden="true" className="absolute inset-x-0 top-1/2 border-t border-dashed border-muted" />
             <span aria-hidden="true" className="absolute inset-y-0 left-1/2 border-l border-dashed border-muted" />
             <span className="relative">{char}</span>

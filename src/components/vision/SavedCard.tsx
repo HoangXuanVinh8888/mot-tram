@@ -12,10 +12,10 @@ function Word({ card }: { card: Card }) {
   const chinese = card.language === 'zh'
   const name = t.languages[card.language]
   return (
-    // English: one blue line, round station. Chinese: red double line, square station.
-    <li className={`flex flex-col items-start gap-2 pl-4 ${chinese ? 'border-l-[9px] border-double border-red' : 'border-l-[6px] border-blue'}`}>
+    // A coloured edge says which language: blue for English, green for Chinese.
+    <li className={`flex flex-col items-start gap-2 pl-4 border-l-4 ${chinese ? 'border-zh' : 'border-en'}`}>
       <p className="flex items-center gap-2 text-sm font-semibold">
-        <span aria-hidden="true" className={`size-3 border-[3px] ${chinese ? 'border-red' : 'rounded-full border-blue'}`} />
+        <span aria-hidden="true" className={`size-3 rounded-full ${chinese ? 'bg-zh' : 'bg-en'}`} />
         {name}
       </p>
       {chinese ? (
@@ -48,7 +48,7 @@ export function SavedCard({ meaning, cards }: { meaning: string; cards: Card[] }
         {t.savedTitle(meaning)}
       </h2>
       {/* eslint-disable-next-line @next/next/no-img-element -- private bytes, the optimiser must not copy them */}
-      <img src={`/anh/${cards[0]!.wordId}`} alt={t.savedAlt(meaning)} className="max-h-40 self-start border-[3px] border-ink bg-white" />
+      <img src={`/anh/${cards[0]!.wordId}`} alt={t.savedAlt(meaning)} className="max-h-40 self-start border border-line bg-surface" />
       <ul className="flex flex-col gap-6">
         {cards.map((card) => (
           <Word key={card.wordId} card={card} />

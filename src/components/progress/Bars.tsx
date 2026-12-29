@@ -11,8 +11,8 @@ export function Bars({ rows, max, label }: { rows: Row[]; max?: number; label: s
             <span>{row.label}</span>
             <strong>{row.text}</strong>
           </div>
-          <div aria-hidden="true" className="h-3 rounded border-2 border-ink bg-white">
-            <div className="h-full bg-ink" style={{ width: `${Math.min(100, (row.value / top) * 100)}%` }} />
+          <div aria-hidden="true" className="h-3 overflow-hidden rounded-full bg-raised">
+            <div className="h-full rounded-full bg-brand" style={{ width: `${Math.min(100, (row.value / top) * 100)}%` }} />
           </div>
         </li>
       ))}

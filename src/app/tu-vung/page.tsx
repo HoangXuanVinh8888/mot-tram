@@ -19,10 +19,10 @@ const RESULTS = 50
 
 function DeckList({ decks }: { decks: DeckSummary[] }) {
   return (
-    <ul className="border-t-[3px] border-ink">
+    <ul className="border-t border-line">
       {decks.map((deck) => (
-        <li key={deck.id} className="border-b-[3px] border-ink">
-          <Link href={`/tu-vung/${deck.id}`} className="flex items-start gap-3 px-2 py-3 hover:bg-white">
+        <li key={deck.id} className="border-b border-line">
+          <Link href={`/tu-vung/${deck.id}`} className="flex items-start gap-3 px-2 py-3 transition-colors hover:bg-raised">
             <span className="pt-1">
               <LanguageMark language={deck.language} />
             </span>
@@ -115,11 +115,11 @@ export default async function WordsPage({ searchParams }: { searchParams: Promis
             {t.clearSearch}
           </Link>
           {!found.length && <p>{t.noResults}</p>}
-          <ul className="border-t-[3px] border-ink">
+          <ul className="border-t border-line">
             {shown.map((word) => {
               const deck = homes.get(word.id)
               return (
-                <li key={word.id} className="border-b-[3px] border-ink py-3 [overflow-wrap:anywhere]">
+                <li key={word.id} className="border-b border-line py-3 [overflow-wrap:anywhere]">
                   <p>
                     <strong lang={word.language === 'zh' ? 'zh-Hans' : 'en'} className="text-xl">
                       {word.term}

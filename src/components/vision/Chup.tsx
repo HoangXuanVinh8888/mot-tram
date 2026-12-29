@@ -120,7 +120,7 @@ export function Chup({ labels, languages }: { labels: ObjectLabel[]; languages: 
         <>
           <div className="relative self-center">
             {/* eslint-disable-next-line @next/next/no-img-element -- a blob that exists only on this device */}
-            <img src={photo.url} alt={t.photoAlt} className="block max-h-[70vh] max-w-full border-[3px] border-ink bg-white" />
+            <img src={photo.url} alt={t.photoAlt} className="block max-h-[70vh] max-w-full border border-line bg-surface" />
             {/* Pointer shortcuts only: the list below is the way in for keyboards and screen readers. */}
             <div aria-hidden="true" className="absolute inset-[3px]">
               {objects
@@ -134,7 +134,7 @@ export function Chup({ labels, languages }: { labels: ObjectLabel[]; languages: 
                     tabIndex={-1}
                     onClick={() => setPicked(number)}
                     className={`absolute flex min-h-11 min-w-11 cursor-pointer items-start justify-start border-[3px] outline-2 outline-white ${
-                      selected === number ? 'border-ink' : 'border-dashed border-ink'
+                      selected === number ? 'border-brand' : 'border-dashed border-black'
                     }`}
                     style={{
                       left: `${(box.x / photo.canvas.width) * 100}%`,
@@ -143,7 +143,7 @@ export function Chup({ labels, languages }: { labels: ObjectLabel[]; languages: 
                       height: `${(box.height / photo.canvas.height) * 100}%`,
                     }}
                   >
-                    <span className={`grid size-7 place-items-center border-2 border-ink font-bold ${selected === number ? 'bg-yellow' : 'bg-white'}`}>
+                    <span className={`grid size-7 place-items-center font-bold ${selected === number ? 'bg-brand text-on-brand' : 'bg-white text-black'}`}>
                       {number + 1}
                     </span>
                   </button>
@@ -154,7 +154,7 @@ export function Chup({ labels, languages }: { labels: ObjectLabel[]; languages: 
           {state.step === 'loading' && (
             <div role="status">
               <p className="mb-2 font-semibold">{t.downloading(megabytes(state.bytes), megabytes(VISION.downloadBytes))}</p>
-              <progress className="h-4 w-full accent-ink" max={VISION.downloadBytes} value={Math.min(state.bytes, VISION.downloadBytes)} />
+              <progress className="h-4 w-full accent-brand" max={VISION.downloadBytes} value={Math.min(state.bytes, VISION.downloadBytes)} />
             </div>
           )}
           {state.step === 'running' && <p role="status" className="font-semibold">{t.detecting}</p>}
@@ -173,14 +173,14 @@ export function Chup({ labels, languages }: { labels: ObjectLabel[]; languages: 
             </p>
           )}
           {objects.length > 0 && (
-            <ol aria-label={t.listTitle} className="border-t-[3px] border-ink">
+            <ol aria-label={t.listTitle} className="border-t border-line">
               {[...objects.keys(), WHOLE].map((number) => (
-                <li key={number} className="border-b-[3px] border-ink">
+                <li key={number} className="border-b border-line">
                   <button
                     type="button"
                     aria-pressed={selected === number}
                     onClick={() => setPicked(number)}
-                    className={`flex min-h-12 w-full cursor-pointer items-center gap-3 px-2 text-left ${selected === number ? 'bg-ink text-white' : 'hover:underline'}`}
+                    className={`flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-lg px-2 text-left transition-colors ${selected === number ? 'bg-brand-soft text-brand-ink' : 'hover:bg-raised'}`}
                   >
                     {number === WHOLE ? (
                       t.wholePhoto

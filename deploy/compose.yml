@@ -1,0 +1,81 @@
+# The public website. Layered on supabase/local/compose.yml by scripts/web.mjs, under its own project name,
+# so it has its own database and never shares data with local testing. Nothing here opens a port to the network:
+# visitors only come in through the tailscale container, and that container can only reach `app`.
+name: chemistry-public
+
+services:
+  db:
+    restart: unless-stopped
+    ports: !reset []
+  auth:
+    restart: unless-stopped
+    environment:
+      GOTRUE_SMTP_HOST: ${SMTP_HOST:-mail}
+      GOTRUE_SMTP_PORT: ${SMTP_PORT:-1025}
+      GOTRUE_SMTP_USER: ${SMTP_USER:-}
+      GOTRUE_SMTP_PASS: ${SMTP_PASS:-}
+      GOTRUE_SMTP_ADMIN_EMAIL: ${SMTP_FROM:-noreply@chemistry.invalid}
+      GOTRUE_SMTP_MAX_FREQUENCY: 60s
+      # Per visitor and 5 minutes: the app passes on the visitor's address in this header.
+      GOTRUE_RATE_LIMIT_HEADER: X-Client-IP
+      GOTRUE_RATE_LIMIT_VERIFY: "30"
+      GOTRUE_RATE_LIMIT_OTP: "30"
+      GOTRUE_RATE_LIMIT_TOKEN_REFRESH: "60"
+      # All visitors together, per hour.
+      GOTRUE_RATE_LIMIT_EMAIL_SENT: "60"
+  rest:
+    restart: unless-stopped
+  mail:
+    restart: unless-stopped
+    ports: !override ["127.0.0.1:54334:8025"]
+  gateway:
+    restart: unless-stopped
+    ports: !reset []
+
+  app:
+    build:
+      context: ../..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      gateway: { condition: service_started }
+      auth: { condition: service_healthy }
+    environment:
+      SUPABASE_URL: http://gateway:8000
+      SUPABASE_PUBLISHABLE_KEY: ${SUPABASE_PUBLISHABLE_KEY:?}
+      SUPABASE_SECRET_KEY: ${SUPABASE_SECRET_KEY:?}
+      APP_ORIGIN: ${APP_ORIGIN:?}
+      TRUST_PROXY: "1"
+    networks: [default, entrance]
+    read_only: true
+    tmpfs: ["/tmp", "/app/.next/cache:uid=1000,gid=1000"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/dang-nhap').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  tailscale:
+    image: tailscale/tailscale:v1.106.6
+    restart: unless-stopped
+    environment:
+      TS_HOSTNAME: ${TS_HOSTNAME:-chemistry}
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_SERVE_CONFIG: /config/serve.json
+      TS_USERSPACE: "true"
+      TS_AUTH_ONCE: "true"
+      TS_BOOT_TIMEOUT: 15m
+    volumes:
+      - tailscale-state:/var/lib/tailscale
+      - ../../deploy/serve:/config:ro
+    networks: [entrance]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+networks:
+  entrance:
+
+volumes:
+  tailscale-state:

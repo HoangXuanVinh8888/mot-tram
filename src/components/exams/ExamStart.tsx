@@ -42,11 +42,11 @@ export function ExamStart({ slug, minutes }: { slug: string; minutes: number }) 
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-2 font-semibold">{t.chooseMode}</legend>
         {options.map((option) => (
-          <label key={option.value} className="flex min-h-11 cursor-pointer items-start gap-3 rounded border-[3px] border-ink bg-white p-3">
+          <label key={option.value} className="flex min-h-11 cursor-pointer items-start gap-3 card p-4">
             <input
               type="radio"
               name="mode"
-              className="mt-1 h-5 w-5 accent-black"
+              className="mt-1 h-5 w-5 accent-brand"
               checked={mode === option.value}
               onChange={() => setMode(option.value)}
             />

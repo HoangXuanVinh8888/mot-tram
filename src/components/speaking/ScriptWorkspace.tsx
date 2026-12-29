@@ -19,7 +19,7 @@ export function ScriptWorkspace(props: EditorProps) {
             type="button"
             aria-pressed={tab === value}
             onClick={() => setTab(value)}
-            className={`min-h-11 flex-1 cursor-pointer rounded border-[3px] border-ink px-2 font-semibold ${tab === value ? 'bg-ink text-white' : 'bg-white'}`}
+            className={`min-h-11 flex-1 cursor-pointer rounded-btn border border-edge px-2 font-semibold ${tab === value ? 'border-brand bg-brand-soft text-brand-ink' : 'bg-surface hover:bg-raised'}`}
           >
             {t[value]}
           </button>

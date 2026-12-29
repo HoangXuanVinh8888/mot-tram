@@ -1,9 +1,2 @@
-import '@fontsource/overpass/latin-400.css'
-import '@fontsource/overpass/latin-600.css'
-import '@fontsource/overpass/latin-700.css'
-import '@fontsource/overpass/latin-ext-400.css'
-import '@fontsource/overpass/latin-ext-600.css'
-import '@fontsource/overpass/latin-ext-700.css'
-import '@fontsource/overpass/vietnamese-400.css'
-import '@fontsource/overpass/vietnamese-600.css'
-import '@fontsource/overpass/vietnamese-700.css'
+// One variable file per script: latin, latin-ext and vietnamese, weights 100 to 900.
+import '@fontsource-variable/lexend/wght.css'

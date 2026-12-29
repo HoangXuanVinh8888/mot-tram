@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ProfileForm } from '@/components/forms/ProfileForm'
 import { SignOutForm } from '@/components/forms/SignOutForm'
 import { AppShell } from '@/components/ui/AppShell'
+import { APP_LICENSE, SOURCE_URL } from '@/config/app'
 import { vi } from '@/i18n/vi'
 import { requireUser } from '@/server/auth/session'
 
@@ -27,8 +28,19 @@ export default async function AccountPage() {
         <dd className="text-sm text-muted">{vi.account.emailNote}</dd>
       </dl>
       <ProfileForm displayName={user.displayName} />
-      <hr className="my-6 border-t-[3px] border-ink" />
+      <hr className="my-6" />
       <SignOutForm />
+      <p className="mt-8 flex flex-wrap items-center gap-x-4 text-sm text-muted">
+        {vi.account.sourceNote(APP_LICENSE)}
+        {SOURCE_URL && (
+          <a href={SOURCE_URL} rel="noreferrer" className="link">
+            {vi.shell.source}
+          </a>
+        )}
+        <Link href="/giay-phep" className="link">
+          {vi.account.licenses}
+        </Link>
+      </p>
     </AppShell>
   )
 }

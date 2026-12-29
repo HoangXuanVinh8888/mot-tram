@@ -39,14 +39,15 @@ export function SignInForm() {
         />
         <SubmitButton label={vi.signIn.submit} pending={pending} online={online} />
       </form>
-      <div className="flex flex-wrap justify-between gap-x-4">
-        <Link href="/quen-mat-khau" className="link">
-          {vi.signIn.forgot}
-        </Link>
+      <Link href="/quen-mat-khau" className="link self-start">
+        {vi.signIn.forgot}
+      </Link>
+      <p className="flex flex-wrap items-center gap-x-2 border-t border-line pt-3 text-muted">
+        {vi.signIn.noAccount}
         <Link href="/dang-ky" className="link">
           {vi.signIn.signUp}
         </Link>
-      </div>
+      </p>
     </div>
   )
 }

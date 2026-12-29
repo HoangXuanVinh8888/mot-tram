@@ -77,8 +77,8 @@ export function SessionPlayer({ initial }: { initial: SessionState }) {
           {gained ? t.points(gained) : ''}
         </p>
       </div>
-      <div aria-hidden="true" className="h-3 border-[3px] border-ink bg-white">
-        <div className="h-full bg-ink" style={{ width: `${(item.index / state.total) * 100}%` }} />
+      <div aria-hidden="true" className="h-3 overflow-hidden rounded-full bg-raised">
+        <div className="h-full rounded-full bg-brand transition-[width] duration-300" style={{ width: `${(item.index / state.total) * 100}%` }} />
       </div>
       {item.index === 0 && state.reason && <p className="text-muted">{state.reason}</p>}
       <Question key={item.index} item={item} sessionId={state.id} locked={locked} answer={answer} onProblem={setProblem} />
@@ -131,7 +131,7 @@ function Question({ item, sessionId, locked, answer, onProblem }: QuestionProps)
 
   return (
     <div className="flex flex-col gap-4">
-      {item.isNew && <p className="self-start rounded border-[3px] border-ink bg-white px-2 font-semibold">{t.newWord}</p>}
+      {item.isNew && <p className="chip chip-brand self-start">{t.newWord}</p>}
       <h1 ref={heading} tabIndex={-1} className="text-center">
         {title}
       </h1>
@@ -187,7 +187,7 @@ function Question({ item, sessionId, locked, answer, onProblem }: QuestionProps)
           {item.options.map((option, i) => (
             <li key={option.term}>
               <button type="button" className="btn h-full flex-col gap-0 [overflow-wrap:anywhere]" disabled={locked} onClick={() => answer({ choice: i })}>
-                <span lang={language === 'zh' ? 'zh-Hans' : 'en'} className={language === 'zh' ? "text-3xl font-normal [font-family:'Noto_Sans_SC']" : ''}>
+                <span lang={language === 'zh' ? 'zh-Hans' : 'en'} className={language === 'zh' ? "text-3xl font-normal font-han" : ''}>
                   {option.term}
                 </span>
                 {language === 'zh' && <span className="text-sm font-normal">{option.reading}</span>}
@@ -257,7 +257,7 @@ function Listen({ item, showText, onShow }: { item: Extract<ItemView, { activity
 
 function Back({ word, language }: { word: WordFace; language: SessionState['language'] }) {
   return (
-    <div role="status" className="flex flex-col gap-2 rounded border-[3px] border-ink bg-white p-4 text-center">
+    <div role="status" className="flex flex-col gap-2 card p-4 text-center">
       <WordPicture picture={word} />
       <p className="text-2xl font-bold">{word.meaning}</p>
       {word.example && (
@@ -307,9 +307,9 @@ function Done({ state }: { state: SessionState }) {
       {summary.next.length > 0 && (
         <section>
           <h2 className="mb-2">{t.nextTitle}</h2>
-          <ul className="border-t-[3px] border-ink">
+          <ul className="border-t border-line">
             {summary.next.map((word) => (
-              <li key={word.term} className="flex flex-wrap justify-between gap-x-4 border-b-[3px] border-ink py-2">
+              <li key={word.term} className="flex flex-wrap justify-between gap-x-4 border-b border-line py-2">
                 <span>
                   <strong lang={state.language === 'zh' ? 'zh-Hans' : 'en'}>{word.term}</strong>: {word.meaning}
                 </span>

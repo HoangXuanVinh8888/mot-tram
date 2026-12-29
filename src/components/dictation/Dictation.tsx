@@ -149,7 +149,7 @@ export function Dictation({ language, first }: { language: LanguageCode; first: 
           {look === 'showing' && (
             <>
               <p role="status">{t.looking}</p>
-              <p lang={LANG[language]} className="rounded border-[3px] border-ink bg-white p-3 text-2xl">
+              <p lang={LANG[language]} className="card p-4 text-2xl">
                 {item.sentence}
               </p>
             </>
@@ -166,7 +166,7 @@ export function Dictation({ language, first }: { language: LanguageCode; first: 
               <div className="flex flex-wrap gap-x-6">
                 {(['text', 'pinyin'] as const).map((value) => (
                   <label key={value} className="flex min-h-11 cursor-pointer items-center gap-2">
-                    <input type="radio" name="mode" className="h-5 w-5 accent-black" checked={mode === value} onChange={() => setMode(value)} />
+                    <input type="radio" name="mode" className="h-5 w-5 accent-brand" checked={mode === value} onChange={() => setMode(value)} />
                     {t.modes[value]}
                   </label>
                 ))}
@@ -215,8 +215,8 @@ export function Dictation({ language, first }: { language: LanguageCode; first: 
                 {result.parts.map((part, i) => (
                   <li
                     key={i}
-                    className={`flex flex-col items-center rounded px-2 ${
-                      part.status === 'ok' ? '' : part.status === 'missing' ? 'border-[3px] border-red' : 'border-[3px] border-dashed border-ink'
+                    className={`flex flex-col items-center rounded-btn px-2 ${
+                      part.status === 'ok' ? '' : part.status === 'missing' ? 'border-2 border-danger bg-danger-soft' : 'border-2 border-dashed border-line-strong'
                     }`}
                   >
                     <span className={part.status === 'extra' ? 'line-through' : ''}>{part.text}</span>

@@ -85,8 +85,8 @@ export function MatchGame({ language }: { language: LanguageCode }) {
   }
 
   const tile = (selected: boolean, matched: boolean) =>
-    `flex h-full min-h-14 w-full flex-col items-center justify-center rounded border-[3px] px-2 py-1 text-center font-semibold [overflow-wrap:anywhere] ${
-      matched ? 'border-rail bg-rail' : selected ? 'cursor-pointer border-ink bg-ink text-white' : 'cursor-pointer border-ink bg-white'
+    `flex h-full min-h-14 w-full flex-col items-center justify-center rounded-btn border-2 px-2 py-1 transition-colors text-center font-semibold [overflow-wrap:anywhere] ${
+      matched ? 'border-transparent bg-raised text-muted' : selected ? 'cursor-pointer border-brand bg-brand-soft text-brand-ink' : 'cursor-pointer border-edge bg-surface hover:bg-raised'
     }`
 
   return (
@@ -100,7 +100,7 @@ export function MatchGame({ language }: { language: LanguageCode }) {
               return (
                 <li key={word.term} className="flex-1">
                   <button type="button" className={tile(pick.term === i, matched)} aria-pressed={pick.term === i} disabled={matched} onClick={() => choose({ term: i })}>
-                    <span lang={language === 'zh' ? 'zh-Hans' : 'en'} className={language === 'zh' ? "text-2xl font-normal [font-family:'Noto_Sans_SC']" : ''}>
+                    <span lang={language === 'zh' ? 'zh-Hans' : 'en'} className={language === 'zh' ? "text-2xl font-normal font-han" : ''}>
                       {word.term}
                     </span>
                     {language === 'zh' && <span className="text-sm font-normal">{word.reading}</span>}

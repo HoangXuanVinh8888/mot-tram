@@ -4,11 +4,20 @@ import HanziWriter, { type CharacterJson } from 'hanzi-writer'
 import { useEffect, useRef, useState } from 'react'
 import { Alert } from '@/components/ui/Alert'
 import { hanziText as t } from '@/i18n/hanzi'
-import { outlineShade, READY_FOR_MEMORY } from '@/modules/hanzi/characters'
+import { OUTLINE_SHADES, READY_FOR_MEMORY } from '@/modules/hanzi/characters'
 import { GridLines } from './PracticeGrid'
 
 export type WriteMode = 'watch' | 'trace' | 'memory'
 type Loaded = CharacterJson | 'loading' | 'missing' | 'failed'
+
+/** HanziWriter needs real colours, not CSS variables: read the theme's tokens when the board is built. */
+const token = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(`--color-${name}`).trim()
+/** The model to trace, fainter at each step, in a grey that works on both themes. */
+const faint = (step: number) => {
+  const [r, g, b] = [1, 3, 5].map((at) => parseInt(token('muted').slice(at, at + 2), 16))
+  return `rgba(${r}, ${g}, ${b}, ${[0.6, 0.42, 0.26][step]})`
+}
+const outlineShade = (successes: number) => faint(Math.min(Math.max(Math.floor(successes) || 0, 0), OUTLINE_SHADES.length - 1))
 
 const SUCCESSES = 'mot-tram:hanzi:'
 const successesOf = (character: string) => {
@@ -49,7 +58,7 @@ export function Writer({ character, mode, onMemory }: { character: string; mode:
 
   if (data === 'loading')
     return (
-      <p role="status" className="grid aspect-square w-full place-items-center rounded bg-rail font-semibold">
+      <p role="status" className="grid aspect-square w-full place-items-center rounded-btn bg-raised font-semibold">
         {t.loading}
       </p>
     )
@@ -105,10 +114,10 @@ function Board({ character, data, mode, onMemory }: { character: string; data: C
       charDataLoader: () => data,
       showCharacter: false,
       showOutline: mode !== 'memory',
-      strokeColor: '#000000',
-      outlineColor: mode === 'trace' ? outlineShade(successesOf(character)) : '#d9dde2',
-      drawingColor: '#b80f1c',
-      highlightColor: '#0a4fa8',
+      strokeColor: token('ink'),
+      outlineColor: mode === 'trace' ? outlineShade(successesOf(character)) : faint(2),
+      drawingColor: token('brand'),
+      highlightColor: token('en'),
       drawingWidth: Math.max(width / 16, 12),
       showHintAfterMisses: 3,
     })
@@ -158,7 +167,7 @@ function Board({ character, data, mode, onMemory }: { character: string; data: C
         data-testid="board"
         aria-label={`${t.write}: ${character}`}
         role="img"
-        className={`relative mx-auto aspect-square w-full max-w-[26rem] overflow-hidden border-[3px] border-ink bg-white select-none ${mode === 'watch' ? '' : 'touch-none'}`}
+        className={`relative mx-auto aspect-square w-full max-w-[26rem] overflow-hidden rounded-btn border-2 border-line-strong bg-surface select-none ${mode === 'watch' ? '' : 'touch-none'}`}
       >
         <GridLines />
         {/* Positioned so it sits above the grid lines. */}
@@ -167,7 +176,7 @@ function Board({ character, data, mode, onMemory }: { character: string; data: C
           <svg data-testid="steps" data-shown={step} viewBox={`0 0 ${size} ${size}`} className="absolute inset-0 h-full w-full">
             <g transform={transform}>
               {data.strokes.map((path, index) => (
-                <path key={index} d={path} fill={index < step - 1 ? '#000' : index === step - 1 ? '#0a4fa8' : '#d9dde2'} />
+                <path key={index} d={path} className={index < step - 1 ? 'fill-ink' : index === step - 1 ? 'fill-en' : 'fill-muted/25'} />
               ))}
             </g>
           </svg>

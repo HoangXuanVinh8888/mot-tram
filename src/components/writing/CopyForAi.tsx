@@ -41,7 +41,7 @@ export function CopyForAi({ build }: { build: () => string }) {
           value={shown}
           rows={10}
           onFocus={(event) => event.target.select()}
-          className="w-full rounded border-[3px] border-ink bg-white p-3"
+          className="w-full card p-4"
         />
       )}
     </div>

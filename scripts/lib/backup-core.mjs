@@ -4,10 +4,10 @@ import { createHash } from 'node:crypto'
 import { closeSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { compose, psql } from '../db.mjs'
+import { compose, composeBase, isPublic, psql } from '../db.mjs'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
-export const backupDir = `${root}backups`
+export const backupDir = `${root}backups${isPublic ? '/cong-khai' : ''}`
 const KEEP = 8
 const NAME = /^mot-tram-\d{8}T\d{9}Z\.dump$/
 // A superuser is needed to read auth, keep object owners and switch triggers off for one transaction.
@@ -114,7 +114,7 @@ function openSession() {
   }
 }
 
-const composeArgs = (args) => ['compose', '--env-file', `${root}supabase/local/.env`, '-f', 'supabase/local/compose.yml', ...args]
+const composeArgs = (args) => [...composeBase, ...args]
 
 function streamToFile(args, file) {
   const fd = openSync(file, 'wx')
@@ -178,7 +178,7 @@ export async function backup({ protect } = {}) {
   } finally {
     await session.close()
   }
-  console.log(`Đã sao lưu: backups/${name} (${statSync(file).size} byte)`)
+  console.log(`Đã sao lưu: ${isPublic ? 'backups/cong-khai' : 'backups'}/${name} (${statSync(file).size} byte)`)
   console.log('CẢNH BÁO: file này chứa mã băm mật khẩu và email của người dùng. Giữ kín, không gửi hay đưa lên git.')
   prune(protect)
   return file
@@ -257,5 +257,5 @@ commit;`)
     throw new Error(`Khôi phục THẤT BẠI, dữ liệu cũ được giữ nguyên.\n${error.message.split('\n').filter((l) => /ERROR/.test(l)).join('\n')}`)
   }
   verify(manifest, 'postgres')
-  console.log(`Đã thay dữ liệu đang chạy. Mọi người cần đăng nhập lại. Bản trước khi thay: backups/${basename(safety)}`)
+  console.log(`Đã thay dữ liệu đang chạy. Mọi người cần đăng nhập lại. Bản trước khi thay: ${isPublic ? 'backups/cong-khai' : 'backups'}/${basename(safety)}`)
 }

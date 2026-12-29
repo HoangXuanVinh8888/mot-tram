@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 import { BROKEN_ORIGIN } from '../../playwright.config'
 import { confirm, newEmail, register, submit } from './helpers'
 
-const PUBLIC_PAGES = ['/dang-ky', '/dang-nhap', '/quen-mat-khau', '/dat-lai-mat-khau', '/xac-nhan?loai=email&ma=x', '/xac-nhan', '/giay-phep', '/khong-co']
+const PUBLIC_PAGES = ['/', '/dang-ky', '/dang-nhap', '/quen-mat-khau', '/dat-lai-mat-khau', '/xac-nhan?loai=email&ma=x', '/xac-nhan', '/giay-phep', '/khong-co']
 
 test('every field error appears and focus goes to the first one', async ({ page }) => {
   await page.goto('/dang-ky')

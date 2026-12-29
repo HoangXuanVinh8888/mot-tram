@@ -12,6 +12,7 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  output: process.env.BUILD_STANDALONE ? 'standalone' : undefined,
   headers: async () => [{ source: '/:path*', headers: securityHeaders }],
 }
 

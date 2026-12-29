@@ -72,7 +72,7 @@ export function ImportForm({ deckId, existing }: { deckId: string; existing: str
         </div>
       )}
       {preview?.refused && (
-        <p role="alert" className="font-semibold text-red">
+        <p role="alert" className="font-semibold text-danger">
           {t.refused[preview.refused]}
         </p>
       )}
@@ -83,7 +83,7 @@ export function ImportForm({ deckId, existing }: { deckId: string; existing: str
             {t.previewSummary(preview.words.length, preview.problems.length)}
           </p>
           {preview.problems.length > 0 && (
-            <ul className="max-h-60 overflow-auto rounded border-[3px] border-red bg-white p-3" tabIndex={0}>
+            <ul className="max-h-60 overflow-auto card border-danger p-4" tabIndex={0}>
               {preview.problems.map((problem) => (
                 <li key={problem.line}>
                   <strong>{t.line(problem.line)}:</strong> {describe(problem)}
@@ -93,9 +93,9 @@ export function ImportForm({ deckId, existing }: { deckId: string; existing: str
           )}
           {preview.words.length > 0 && (
             <>
-              <ul aria-label={t.previewTable} className="border-t-[3px] border-ink">
+              <ul aria-label={t.previewTable} className="border-t border-line">
                 {preview.words.slice(0, SHOWN).map(({ line, word }) => (
-                  <li key={line} className="border-b-[3px] border-ink py-2 [overflow-wrap:anywhere]">
+                  <li key={line} className="border-b border-line py-2 [overflow-wrap:anywhere]">
                     <strong>{word.term}</strong> <span className="text-muted">{word.reading}</span>
                     <span className="block">{word.meaning}</span>
                     {word.example && <span className="block text-sm text-muted">{word.example}</span>}

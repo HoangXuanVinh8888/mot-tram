@@ -1,0 +1,9 @@
+# Only what the build needs. Secrets, exam papers and backups must never enter an image.
+*
+!package.json
+!package-lock.json
+!next.config.ts
+!postcss.config.mjs
+!tsconfig.json
+!src
+!public

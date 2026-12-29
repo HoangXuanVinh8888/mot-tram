@@ -25,7 +25,7 @@ export default async function WritingPage({ searchParams }: PageProps<'/viet'>) 
       <ul className="mt-2 mb-8 flex flex-col gap-2">
         {prompts.map((prompt) => (
           <li key={prompt.id}>
-            <Link href={`/viet/moi?ngon=${language}&de=${prompt.id}`} className="block rounded border-[3px] border-ink bg-white p-3 hover:bg-ground">
+            <Link href={`/viet/moi?ngon=${language}&de=${prompt.id}`} className="card card-link p-4">
               <strong className="block">{prompt.title}</strong>
               <span className="text-muted">{prompt.task}</span>
             </Link>

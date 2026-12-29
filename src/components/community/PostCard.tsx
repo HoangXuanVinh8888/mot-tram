@@ -30,7 +30,7 @@ export function PostCard({ post, me, timezone, open }: Props) {
           {post.visibility === 'everyone' ? t.feed.everyone : t.feed.friends}
         </span>
       </header>
-      {post.hidden_at && <p className="font-semibold text-red">{t.feed.hidden}</p>}
+      {post.hidden_at && <p className="font-semibold text-danger">{t.feed.hidden}</p>}
       <p className={userText}>{post.body}</p>
 
       <div className="flex flex-wrap items-start gap-2">
@@ -58,14 +58,14 @@ export function PostCard({ post, me, timezone, open }: Props) {
           {post.comments.length > 0 && (
             <ul className="flex flex-col gap-2">
               {post.comments.map((comment) => (
-                <li key={comment.id} className="border-l-[3px] border-ink pl-3">
+                <li key={comment.id} className="border-l border-line pl-3">
                   <p className="text-sm">
                     <Link href={`/cong-dong/nguoi/${comment.author.handle}`} className="link [overflow-wrap:anywhere]">
                       {comment.author.display_name}
                     </Link>{' '}
                     <span className="text-muted">{formatWhen(comment.created_at, timezone)}</span>
                   </p>
-                  {comment.hidden_at && <p className="text-sm font-semibold text-red">{t.feed.hiddenComment}</p>}
+                  {comment.hidden_at && <p className="text-sm font-semibold text-danger">{t.feed.hiddenComment}</p>}
                   <p className={userText}>{comment.body}</p>
                   <div className="flex flex-wrap gap-2">
                     {comment.author_id === me ? (

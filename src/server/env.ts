@@ -21,4 +21,8 @@ export const env = {
   get usesHttps() {
     return required('APP_ORIGIN').startsWith('https://')
   },
+  /** True only when every request comes through our own proxy (deploy/compose.yml). */
+  get trustProxy() {
+    return process.env.TRUST_PROXY === '1'
+  },
 }

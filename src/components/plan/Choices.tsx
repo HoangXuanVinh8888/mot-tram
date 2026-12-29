@@ -19,7 +19,7 @@ export function Choices<T extends string | number>({ legend, name, value, option
         {options.map((option) => (
           <label
             key={option.value}
-            className={`flex min-h-12 cursor-pointer items-center gap-2 rounded border-[3px] border-ink bg-white px-3 font-semibold has-checked:shadow-[inset_0_-6px_0_#000] ${row ? 'grow justify-center' : ''}`}
+            className={`flex min-h-12 cursor-pointer items-center gap-2 rounded-btn border-2 border-line bg-surface px-3 font-semibold transition-colors hover:bg-raised has-checked:border-brand has-checked:bg-brand-soft has-checked:text-brand-ink ${row ? 'grow justify-center' : ''}`}
           >
             <input
               type="radio"
@@ -27,7 +27,7 @@ export function Choices<T extends string | number>({ legend, name, value, option
               value={option.value}
               checked={value === option.value}
               onChange={() => onChange(option.value)}
-              className="size-5 shrink-0 accent-black"
+              className="size-5 shrink-0 accent-brand"
             />
             {option.label}
           </label>

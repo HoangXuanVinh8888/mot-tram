@@ -109,7 +109,7 @@ export function Chat({ other, name, initial, more, canSend, timezone }: Props) {
         role="log"
         aria-label={t.chat.log}
         tabIndex={0}
-        className="flex max-h-[50dvh] min-h-40 flex-col gap-2 overflow-y-auto rounded border-[3px] border-ink bg-white p-3"
+        className="flex max-h-[50dvh] min-h-40 flex-col gap-2 overflow-y-auto card p-4"
         onScroll={(e) => {
           const el = e.currentTarget
           stickToBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 40
@@ -117,7 +117,7 @@ export function Chat({ other, name, initial, more, canSend, timezone }: Props) {
       >
         {messages.length === 0 && <li>{t.chat.noMessages}</li>}
         {messages.map((m) => (
-          <li key={m.id} className={`max-w-[85%] rounded border-[3px] border-ink px-3 py-1 ${m.mine ? 'self-end bg-ground' : 'self-start'}`}>
+          <li key={m.id} className={`max-w-[85%] rounded-btn border border-edge px-3 py-1 ${m.mine ? 'self-end bg-raised' : 'self-start'}`}>
             <p className="text-sm text-muted [overflow-wrap:anywhere]">
               <span className="font-semibold text-ink">{m.mine ? t.chat.me : name}</span>, {formatWhen(m.createdAt, timezone)}
             </p>

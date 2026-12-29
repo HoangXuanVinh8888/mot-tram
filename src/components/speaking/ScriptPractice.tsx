@@ -35,7 +35,7 @@ export function ScriptPractice({ language, body }: { language: 'en' | 'zh'; body
             key={value}
             type="button"
             aria-pressed={level === value}
-            className={`min-h-11 flex-1 cursor-pointer rounded border-[3px] border-ink px-2 font-semibold ${level === value ? 'bg-ink text-white' : 'bg-white'}`}
+            className={`min-h-11 flex-1 cursor-pointer rounded-btn border border-edge px-2 font-semibold ${level === value ? 'border-brand bg-brand-soft text-brand-ink' : 'bg-surface hover:bg-raised'}`}
             onClick={() => {
               setLevel(value)
               setRevealed(false)
@@ -46,7 +46,7 @@ export function ScriptPractice({ language, body }: { language: 'en' | 'zh'; body
         ))}
       </div>
       <p className="font-semibold text-muted">{t.line(at + 1, lines.length)}</p>
-      <div className="min-h-24 rounded border-[3px] border-ink bg-white p-3 text-2xl [overflow-wrap:anywhere]">
+      <div className="min-h-24 card p-4 text-2xl [overflow-wrap:anywhere]">
         {line.speaker && <strong>{line.speaker} </strong>}
         {shown ? (
           <span data-testid="line" lang={language === 'en' ? 'en' : 'zh-Hans'}>

@@ -16,7 +16,7 @@ export default async function BoardPage() {
       <p className="mb-4">{t.board.lead}</p>
       <ul className="flex flex-col gap-2">
         {rows.map(({ person, points, me }) => (
-          <li key={person.id} className={`${card} flex flex-wrap items-center justify-between gap-2 ${me ? '!border-[6px]' : ''}`}>
+          <li key={person.id} className={`${card} flex flex-wrap items-center justify-between gap-2 ${me ? '!border-brand !bg-brand-soft' : ''}`}>
             <span className="inline-flex min-w-0 items-center gap-1">
               <PersonLine person={person} />
               {me && <span className="font-semibold">{t.board.you}</span>}

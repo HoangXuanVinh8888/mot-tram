@@ -5,7 +5,18 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const localEnv = `${root}supabase/local/.env`
+/** STACK=public points every command here, and backups, at the public website instead of the local database. */
+export const isPublic = process.env.STACK === 'public'
+export const stackEnv = `${root}${isPublic ? 'deploy' : 'supabase/local'}/.env`
+export const composeBase = [
+  'compose',
+  ...(isPublic ? ['-p', 'chemistry-public'] : []),
+  '--env-file',
+  stackEnv,
+  '-f',
+  'supabase/local/compose.yml',
+  ...(isPublic ? ['-f', 'deploy/compose.yml'] : []),
+]
 const appEnv = `${root}.env.local`
 const PORTS = [54321, 54322, 54324]
 
@@ -27,7 +38,7 @@ function must(result) {
 }
 
 export const compose = (args, options) =>
-  must(run('docker', ['compose', '--env-file', localEnv, '-f', 'supabase/local/compose.yml', ...args], options))
+  must(run('docker', [...composeBase, ...args], options))
 
 /** Runs SQL inside the database container as `postgres`, stopping at the first error. */
 export const psql = (sql, { database = 'postgres', flags = [] } = {}) =>
@@ -35,7 +46,7 @@ export const psql = (sql, { database = 'postgres', flags = [] } = {}) =>
     input: sql,
   }).stdout
 
-const parseEnv = (file) =>
+export const parseEnv = (file) =>
   existsSync(file)
     ? Object.fromEntries(
         readFileSync(file, 'utf8')
@@ -46,7 +57,7 @@ const parseEnv = (file) =>
       )
     : {}
 
-function signToken(secret, role) {
+export function signToken(secret, role) {
   const part = (value) => Buffer.from(JSON.stringify(value)).toString('base64url')
   const now = Math.floor(Date.now() / 1000)
   const body = `${part({ alg: 'HS256', typ: 'JWT' })}.${part({ role, iss: 'mot-tram-local', iat: now, exp: now + 10 * 365 * 86400 })}`
@@ -55,10 +66,10 @@ function signToken(secret, role) {
 
 // Random values per computer, instead of the public default keys that Supabase ships for local use.
 function ensureEnv() {
-  if (!existsSync(localEnv)) {
-    writeFileSync(localEnv, `DB_PASSWORD=${randomBytes(24).toString('hex')}\nJWT_SECRET=${randomBytes(32).toString('hex')}\n`)
+  if (!existsSync(stackEnv)) {
+    writeFileSync(stackEnv, `DB_PASSWORD=${randomBytes(24).toString('hex')}\nJWT_SECRET=${randomBytes(32).toString('hex')}\n`)
   }
-  const { JWT_SECRET } = parseEnv(localEnv)
+  const { JWT_SECRET } = parseEnv(stackEnv)
   const current = parseEnv(appEnv)
   const managed = {
     SUPABASE_URL: 'http://127.0.0.1:54321',
@@ -76,7 +87,7 @@ function ensureEnv() {
   process.env.APP_ORIGIN = managed.APP_ORIGIN
 }
 
-function assertLoopbackOnly() {
+export function assertLoopbackOnly() {
   const listing = compose(['ps', '--format', '{{.Name}} {{.Ports}}']).stdout
   const exposed = listing.split('\n').filter((line) => /(0\.0\.0\.0|\[::\]|:::)\S*->/.test(line))
   if (exposed.length > 0) {
@@ -87,7 +98,7 @@ function assertLoopbackOnly() {
 
 export const migrationFiles = () => readdirSync(`${root}supabase/migrations`).filter((f) => f.endsWith('.sql')).sort()
 
-function migrate() {
+export function migrate() {
   psql(`create schema if not exists supabase_migrations;
     create table if not exists supabase_migrations.schema_migrations (version text primary key, statements text[], name text);`)
   const done = new Set(psql('select version from supabase_migrations.schema_migrations;', { flags: ['-At'] }).split(/\r?\n/))
@@ -118,6 +129,7 @@ function test() {
 
 const commands = {
   start() {
+    if (isPublic) throw new Error('Web công khai bật bằng: npm run web:up')
     ensureEnv()
     compose(['up', '-d', '--wait'])
     assertLoopbackOnly()

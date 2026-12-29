@@ -30,7 +30,7 @@ export function CreateDeck({ language }: { language: LanguageCode }) {
     )
 
   return (
-    <form onSubmit={submit} noValidate className="flex flex-col gap-3 rounded border-[3px] border-ink bg-white p-3">
+    <form onSubmit={submit} noValidate className="flex flex-col gap-3 card p-4">
       <Input
         id="deck-title"
         label={t.deckName}
