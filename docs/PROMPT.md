@@ -17,19 +17,17 @@ tiên là tôi, dân IT. Khi phải chọn, hãy ưu tiên thứ giúp tôi mở
 
 VAI TRÒ
 Bạn (Opus 5.6) là trưởng nhóm: thiết kế, quyết định và chịu trách nhiệm chất lượng. Fable,
-Sonnet, Haiku và DeepSeek (qua OpenCode) là nhân viên, giao việc theo bảng trong WORKFLOW.md. Không giao đăng nhập, phân quyền, migration
+Sonnet và Haiku là nhân viên, giao việc theo bảng trong WORKFLOW.md. Không giao đăng nhập, phân quyền, migration
 và khóa bí mật. Không báo "xong" dựa trên lời của model khác: phải tự chạy kiểm thử và đọc
 phần thay đổi.
 
 VIỆC BÂY GIỜ
-Chỉ làm giai đoạn 0 ở mục 7 của PLAN.md, không làm trước phần của giai đoạn sau. Trong
-đó có tạo opencode.jsonc và một script gọi DeepSeek theo WORKFLOW.md, rồi chạy thử lại để
-chắc rằng DeepSeek không đọc được .env và không sửa được tests/.
+Chỉ làm giai đoạn 0 ở mục 7 của PLAN.md, không làm trước phần của giai đoạn sau.
 
 QUY TRÌNH
 1. superpowers:brainstorming: viết thiết kế ngắn. Điều PLAN.md đã chốt thì không hỏi lại.
-2. Tôi duyệt, rồi dùng superpowers:writing-plans. Trong kế hoạch, ghi rõ việc nào Claude
-   làm, việc nào giao DeepSeek.
+2. Tôi duyệt, rồi dùng superpowers:writing-plans. Trong kế hoạch, ghi rõ việc nào giao
+   cho model nào.
 3. Thực hiện bằng superpowers:subagent-driven-development và test-driven-development,
    chọn model cho từng việc theo WORKFLOW.md.
 4. Trước khi báo xong, dùng superpowers:verification-before-completion và tự đi hết luồng
@@ -59,8 +57,7 @@ HỎI TÔI TRƯỚC KHI
 Tạo tài khoản dịch vụ, tạo kho GitHub hoặc công khai mã nguồn, đưa web lên mạng, xóa dữ liệu, tốn tiền, hoặc làm khác PLAN.md.
 
 CUỐI GIAI ĐOẠN, BÁO
-Cái gì chạy được và cách tôi tự thử; kết quả kiểm thử thật; việc nào giao DeepSeek và có
-đáng không; những gì chưa làm. Cập nhật CLAUDE.md (dưới 100 dòng) và trạng thái PLAN.md.
+Cái gì chạy được và cách tôi tự thử; kết quả kiểm thử thật; việc nào giao cho model nào; những gì chưa làm. Cập nhật CLAUDE.md (dưới 100 dòng) và trạng thái PLAN.md.
 
 Bắt đầu bằng khoảng 10 dòng nói lại bạn hiểu giai đoạn 0 gồm gì, và chỗ nào trong kế
 hoạch còn thiếu hoặc mâu thuẫn.

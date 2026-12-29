@@ -37,7 +37,6 @@ Email thử (xác nhận, quên mật khẩu) hiện ở http://localhost:54324.
 - **Mỗi trang riêng tư** tự gọi `requireUser()`. `src/proxy.ts` chỉ làm mới phiên, không phải lớp bảo vệ.
 - **Database** chỉ mở ở 127.0.0.1. Không dùng `supabase start`: lệnh đó mở cổng ra cả mạng.
 - **Mỗi màn hình** có trạng thái đang tải, trống, lỗi, mất mạng và dùng được bằng bàn phím.
-- **DeepSeek** chỉ gọi qua `scripts/deepseek.mjs`; không giao đăng nhập, phân quyền, migration, khóa bí mật. Luôn tự chạy kiểm thử và đọc thay đổi.
 - **Hỏi trước khi** tạo tài khoản dịch vụ, tạo kho GitHub, công khai mã, đưa web lên mạng, xóa dữ liệu, tốn tiền, hoặc làm khác `docs/PLAN.md`.
 
 ## Dễ vấp

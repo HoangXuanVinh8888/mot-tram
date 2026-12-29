@@ -1,6 +1,6 @@
 # Một Trạm: kế hoạch web học tiếng Anh và tiếng Trung cá nhân hóa
 
-Trạng thái: **đã chốt** (29/12/2026). **Giai đoạn 0 đã làm xong** (29/12/2026), còn chờ chủ dự án thử trên điện thoại thật. Quyền của DeepSeek chưa thử lại được, xem [WORKFLOW.md](WORKFLOW.md). Bước tiếp theo: giai đoạn 1, bước (a).
+Trạng thái: **đã chốt** (29/12/2026). Giai đoạn 0 đã xong. Đang làm giai đoạn 1 đến 4.
 
 **Những gì bạn đã chốt:**
 
@@ -9,7 +9,7 @@ Trạng thái: **đã chốt** (29/12/2026). **Giai đoạn 0 đã làm xong** (
 - Có YOLO: chụp đồ vật để học từ, dùng bản nhận 601 loại đồ vật.
 - **Công khai toàn bộ mã nguồn** theo giấy phép AGPL-3.0.
 - Không tốn phí. Tính năng nào cần API trả tiền thì để sau.
-- Claude Opus quyết định và chỉ đạo, DeepSeek qua OpenCode viết code. Chi tiết ở [WORKFLOW.md](WORKFLOW.md).
+- Claude Opus quyết định và chỉ đạo, Fable, Sonnet và Haiku làm các phần việc. Chi tiết ở [WORKFLOW.md](WORKFLOW.md).
 
 ## 1. Vấn đề cần giải quyết
 
@@ -142,13 +142,13 @@ Giới hạn của bản miễn phí:
 
 **Mẹo không tốn tiền:** nút "Sao chép yêu cầu cho AI". Web soạn sẵn yêu cầu gồm kịch bản, trình độ và lỗi hay mắc, bạn dán vào Claude hoặc chatbot đang dùng để được sửa bài và nhập vai.
 
-Lưu ý: gói Claude và model miễn phí trong OpenCode dùng để **làm** web, không dùng làm AI **bên trong** web được. OpenCode ghi rõ [model miễn phí chỉ dùng trong OpenCode](https://opencode.ai/docs/zen/).
+Lưu ý: gói Claude dùng để **làm** web, không dùng làm AI **bên trong** web được.
 
 ## 7. Các giai đoạn
 
 | Giai đoạn | Có gì | Xong khi |
 |---|---|---|
-| **0. Nền móng** | Khung dự án, database, đăng ký/đăng nhập, giao diện nền, kiểm thử, quy trình Claude–DeepSeek | Đăng ký, đăng nhập, đăng xuất chạy được trên điện thoại và máy tính |
+| **0. Nền móng** | Khung dự án, database, đăng ký/đăng nhập, giao diện nền, kiểm thử | Đăng ký, đăng nhập, đăng xuất chạy được trên điện thoại và máy tính |
 | **1. Học mỗi ngày** | Trang chủ, test hoặc chọn mức, lộ trình, bộ từ, khám phá bộ từ, flashcard có ảnh, lịch ôn, thuật toán giữ hứng, một game, mục tiêu, thời gian, tiến độ, hồ sơ, nhập nội dung. Tiếng Anh cho dân IT và HSK 1 | Bạn dùng đạt mục tiêu 3 tuần ở mục 1 |
 | **2. Chụp, nói, viết** | YOLO, nghe chép, nói nhại, kịch bản nói, luyện viết, luyện viết chữ Hán trong **ô ly** (ô điền tự có nét mờ để viết theo, rồi mờ dần) | Chụp bàn làm việc và tạo được thẻ học hai ngôn ngữ |
 | **3. Luyện đề** | TOEIC Nghe–Đọc, IELTS Nghe–Đọc, HSK; sổ lỗi | Có ít nhất một đề đã duyệt cho mỗi loại |
@@ -166,7 +166,7 @@ Giai đoạn 1 khá lớn nên chia ba bước: (a) học bằng flashcard và l
 
 - **Next.js + TypeScript + Tailwind**, một dự án chứa cả giao diện và máy chủ. Ưu tiên điện thoại, cài được lên màn hình chính.
 - **Supabase**: Postgres, đăng nhập, lưu file. Mỗi người chỉ đọc được dữ liệu của mình.
-- **Phần nghiệp vụ** (lịch ôn, xếp phiên, điểm, điểm yếu, chấm đề) là TypeScript thuần trong `src/modules/`. Dễ kiểm thử, và hợp để giao cho DeepSeek.
+- **Phần nghiệp vụ** (lịch ôn, xếp phiên, điểm, điểm yếu, chấm đề) là TypeScript thuần trong `src/modules/`. Dễ kiểm thử.
 - **YOLOv8 bản Open Images** chạy trong trình duyệt bằng ONNX Runtime Web. Cần làm một bản thử nhỏ trên điện thoại trước khi xây thật.
 
 Phương án đã cân nhắc: tách máy chủ riêng bằng NestJS (thêm một dự án phải bảo trì), làm app Flutter trước (khó chia sẻ, phải qua duyệt cửa hàng).
