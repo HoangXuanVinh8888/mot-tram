@@ -15,3 +15,6 @@ playwright-report/
 
 # Đề thi và đáp án không công khai
 content/private/
+
+# Written again by every `next dev`; CLAUDE.md is ours.
+/AGENTS.md

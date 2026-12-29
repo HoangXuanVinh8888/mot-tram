@@ -23,6 +23,7 @@
     "db:test": "node scripts/db.mjs test",
     "db:status": "node scripts/db.mjs status",
     "db:seed": "node scripts/seed.mjs",
+    "db:moderator": "node scripts/moderator.mjs",
     "db:backup": "node scripts/backup.mjs",
     "db:restore": "node scripts/restore.mjs",
     "test:e2e": "playwright test",
