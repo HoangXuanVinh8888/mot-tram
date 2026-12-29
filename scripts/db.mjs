@@ -124,7 +124,7 @@ const commands = {
   status: () => console.log(compose(['ps', '--format', 'table {{.Service}}\t{{.Status}}\t{{.Ports}}']).stdout),
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const command = commands[process.argv[2]]
   if (!command) {
     console.error(`Dùng: node scripts/db.mjs ${Object.keys(commands).join(' | ')}`)
