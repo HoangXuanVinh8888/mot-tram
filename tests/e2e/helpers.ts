@@ -57,3 +57,19 @@ export async function signIn(page: Page, email: string, password = PASSWORD) {
   await page.locator('[name="password"]').fill(password)
   await submit(page, 'password').click()
 }
+
+const db = async () => (await import('../../scripts/db.mjs' as string)) as { psql: (sql: string) => string }
+
+/** A confirmed account that is signed in. With `level`, it also has a plan: English first, Chinese second. */
+export async function newLearner(page: Page, { level = true, name = 'An Nguyễn' } = {}): Promise<string> {
+  const email = newEmail()
+  await register(page, email, name)
+  await confirm(page, email)
+  if (level) {
+    const { psql } = await db()
+    psql(`with u as (select id from auth.users where email = '${email}'),
+      l as (insert into user_languages (user_id, language_code, is_primary, level, share) select id, 'en', true, 'A1', 70 from u union all select id, 'zh', false, 'HSK1', 30 from u)
+      insert into learning_goals (user_id) select id from u;`)
+  }
+  return email
+}

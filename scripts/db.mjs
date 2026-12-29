@@ -46,10 +46,10 @@ const parseEnv = (file) =>
       )
     : {}
 
-function signGuestToken(secret) {
+function signToken(secret, role) {
   const part = (value) => Buffer.from(JSON.stringify(value)).toString('base64url')
   const now = Math.floor(Date.now() / 1000)
-  const body = `${part({ alg: 'HS256', typ: 'JWT' })}.${part({ role: 'anon', iss: 'mot-tram-local', iat: now, exp: now + 10 * 365 * 86400 })}`
+  const body = `${part({ alg: 'HS256', typ: 'JWT' })}.${part({ role, iss: 'mot-tram-local', iat: now, exp: now + 10 * 365 * 86400 })}`
   return `${body}.${createHmac('sha256', secret).update(body).digest('base64url')}`
 }
 
@@ -62,10 +62,11 @@ function ensureEnv() {
   const current = parseEnv(appEnv)
   const managed = {
     SUPABASE_URL: 'http://127.0.0.1:54321',
-    SUPABASE_PUBLISHABLE_KEY: current.SUPABASE_PUBLISHABLE_KEY || signGuestToken(JWT_SECRET),
+    SUPABASE_PUBLISHABLE_KEY: current.SUPABASE_PUBLISHABLE_KEY || signToken(JWT_SECRET, 'anon'),
+    SUPABASE_SECRET_KEY: current.SUPABASE_SECRET_KEY || signToken(JWT_SECRET, 'service_role'),
     APP_ORIGIN: current.APP_ORIGIN || 'http://localhost:3000',
   }
-  // Only these three lines are ours; comments and other variables stay as they are.
+  // Only these lines are ours; comments and other variables stay as they are.
   const lines = existsSync(appEnv) ? readFileSync(appEnv, 'utf8').trimEnd().split(/\r?\n/).filter((line, i) => line || i) : []
   for (const [name, value] of Object.entries(managed)) {
     const at = lines.findIndex((line) => line.startsWith(`${name}=`))
@@ -105,7 +106,7 @@ function test() {
   let failed = false
   for (const file of readdirSync(`${root}supabase/tests`).filter((f) => f.endsWith('.sql'))) {
     const output = psql(readFileSync(`${root}supabase/tests/${file}`, 'utf8'), { flags: ['-At'] })
-    const planned = Number(output.match(/^1\.\.(\d+)/m)?.[1])
+    const planned = Number(output.match(/^1\.\.(\d+)/m)?.[1]) // printed last when a file uses no_plan()
     const passed = output.match(/^ok /gm)?.length ?? 0
     const bad = /^not ok|^# Looks like/m.test(output) || !planned || passed !== planned
     console.log(`${bad ? 'HỎNG' : 'ĐẠT'} ${file}: ${passed}/${planned || '?'}`)

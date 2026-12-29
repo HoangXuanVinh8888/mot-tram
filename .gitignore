@@ -12,3 +12,6 @@ test-results/
 playwright-report/
 .worktrees/
 *.log
+
+# Đề thi và đáp án không công khai
+content/private/

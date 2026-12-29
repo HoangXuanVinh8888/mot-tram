@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation'
 import { createSupabase } from '@/server/supabase'
 import { isUnavailable } from './errors'
 
-export type CurrentUser = { id: string; email: string; displayName: string }
+export type CurrentUser = { id: string; email: string; displayName: string; timezone: string }
 
 /** A link from an email allows a password change for this long. */
 const RECOVERY_WINDOW_SECONDS = 15 * 60
@@ -34,9 +34,14 @@ export const getUser = cache(async (): Promise<CurrentUser | null> => {
   if (error && isUnavailable(error)) throw error
   if (!data.user?.email) return null
 
-  const profile = await supabase.from('profiles').select('display_name').eq('id', data.user.id).single()
+  const profile = await supabase.from('profiles').select('display_name, timezone').eq('id', data.user.id).single()
   if (profile.error) throw profile.error
-  return { id: data.user.id, email: data.user.email, displayName: profile.data.display_name as string }
+  return {
+    id: data.user.id,
+    email: data.user.email,
+    displayName: profile.data.display_name as string,
+    timezone: profile.data.timezone as string,
+  }
 })
 
 export async function requireUser(): Promise<CurrentUser> {

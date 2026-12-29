@@ -5,7 +5,7 @@ import { APP_NAME, SOURCE_URL } from '@/config/app'
 import { vi } from '@/i18n/vi'
 
 /** Top bar, content, footer. Every page uses it. */
-export function PageShell({ children }: { children: ReactNode }) {
+export function PageShell({ children, nav }: { children: ReactNode; nav?: ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="border-b-[3px] border-ink bg-white px-4">
@@ -15,8 +15,9 @@ export function PageShell({ children }: { children: ReactNode }) {
           <span className="sr-only">, {vi.shell.home}</span>
         </Link>
       </header>
+      {nav}
       {children}
-      <footer className="border-t-[3px] border-ink bg-white px-4">
+      <footer className={`border-t-[3px] border-ink bg-white px-4 ${nav ? 'max-lg:mb-14' : ''}`}>
         <a href={SOURCE_URL ?? '/giay-phep'} className="link">
           {vi.shell.source}
         </a>
