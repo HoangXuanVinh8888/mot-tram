@@ -1,0 +1,216 @@
+{
+  "slug": "zh-it-co-ban",
+  "language": "zh",
+  "title": "IT: Tiếng Trung cơ bản",
+  "description": "Từ vựng tiếng Trung về máy tính, mạng và phần mềm cho người làm IT.",
+  "level": "HSK3",
+  "topic": "Công việc IT",
+  "position": 12,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "电脑",
+      "reading": "diànnǎo",
+      "meaning": "máy tính",
+      "example": "我的电脑很快。",
+      "exampleReading": "wǒ de diànnǎo hěn kuài.",
+      "exampleVi": "Máy tính của tôi rất nhanh.",
+      "emoji": "💻"
+    },
+    {
+      "term": "网络",
+      "reading": "wǎngluò",
+      "meaning": "mạng, mạng internet",
+      "example": "网络很慢。",
+      "exampleReading": "wǎngluò hěn màn.",
+      "exampleVi": "Mạng rất chậm."
+    },
+    {
+      "term": "密码",
+      "reading": "mìmǎ",
+      "meaning": "mật khẩu",
+      "example": "我忘了密码。",
+      "exampleReading": "wǒ wàng le mìmǎ.",
+      "exampleVi": "Tôi quên mật khẩu rồi."
+    },
+    {
+      "term": "软件",
+      "reading": "ruǎnjiàn",
+      "meaning": "phần mềm",
+      "example": "这个软件很好。",
+      "exampleReading": "zhège ruǎnjiàn hěn hǎo.",
+      "exampleVi": "Phần mềm này rất tốt."
+    },
+    {
+      "term": "硬件",
+      "reading": "yìngjiàn",
+      "meaning": "phần cứng",
+      "example": "硬件很贵。",
+      "exampleReading": "yìngjiàn hěn guì.",
+      "exampleVi": "Phần cứng rất đắt."
+    },
+    {
+      "term": "键盘",
+      "reading": "jiànpán",
+      "meaning": "bàn phím",
+      "example": "键盘在电脑前面。",
+      "exampleReading": "jiànpán zài diànnǎo qiánmiàn.",
+      "exampleVi": "Bàn phím ở phía trước máy tính.",
+      "emoji": "⌨️"
+    },
+    {
+      "term": "鼠标",
+      "reading": "shǔbiāo",
+      "meaning": "chuột máy tính",
+      "example": "请用鼠标。",
+      "exampleReading": "qǐng yòng shǔbiāo.",
+      "exampleVi": "Hãy dùng chuột.",
+      "emoji": "🖱️"
+    },
+    {
+      "term": "屏幕",
+      "reading": "píngmù",
+      "meaning": "màn hình",
+      "example": "屏幕很大。",
+      "exampleReading": "píngmù hěn dà.",
+      "exampleVi": "Màn hình rất lớn."
+    },
+    {
+      "term": "程序",
+      "reading": "chéngxù",
+      "meaning": "chương trình",
+      "example": "这个程序很好用。",
+      "exampleReading": "zhège chéngxù hěn hǎo yòng.",
+      "exampleVi": "Chương trình này rất dễ dùng."
+    },
+    {
+      "term": "程序员",
+      "reading": "chéngxùyuán",
+      "meaning": "lập trình viên",
+      "example": "他是程序员。",
+      "exampleReading": "tā shì chéngxùyuán.",
+      "exampleVi": "Anh ấy là lập trình viên."
+    },
+    {
+      "term": "网站",
+      "reading": "wǎngzhàn",
+      "meaning": "trang web",
+      "example": "我的网站很好。",
+      "exampleReading": "wǒ de wǎngzhàn hěn hǎo.",
+      "exampleVi": "Trang web của tôi rất tốt."
+    },
+    {
+      "term": "服务器",
+      "reading": "fúwùqì",
+      "meaning": "máy chủ",
+      "example": "服务器在哪里？",
+      "exampleReading": "fúwùqì zài nǎlǐ?",
+      "exampleVi": "Máy chủ ở đâu?"
+    },
+    {
+      "term": "数据",
+      "reading": "shùjù",
+      "meaning": "dữ liệu",
+      "example": "数据很多。",
+      "exampleReading": "shùjù hěn duō.",
+      "exampleVi": "Dữ liệu rất nhiều."
+    },
+    {
+      "term": "硬盘",
+      "reading": "yìngpán",
+      "meaning": "ổ cứng",
+      "example": "硬盘满了。",
+      "exampleReading": "yìngpán mǎn le.",
+      "exampleVi": "Ổ cứng đã đầy."
+    },
+    {
+      "term": "内存",
+      "reading": "nèicún",
+      "meaning": "bộ nhớ RAM",
+      "example": "内存很大。",
+      "exampleReading": "nèicún hěn dà.",
+      "exampleVi": "Bộ nhớ RAM rất lớn."
+    },
+    {
+      "term": "系统",
+      "reading": "xìtǒng",
+      "meaning": "hệ thống, hệ điều hành",
+      "example": "系统很慢。",
+      "exampleReading": "xìtǒng hěn màn.",
+      "exampleVi": "Hệ thống chạy rất chậm."
+    },
+    {
+      "term": "病毒",
+      "reading": "bìngdú",
+      "meaning": "virus",
+      "example": "电脑有病毒。",
+      "exampleReading": "diànnǎo yǒu bìngdú.",
+      "exampleVi": "Máy tính bị nhiễm virus.",
+      "emoji": "🦠"
+    },
+    {
+      "term": "下载",
+      "reading": "xiàzǎi",
+      "meaning": "tải xuống",
+      "example": "我下载软件。",
+      "exampleReading": "wǒ xiàzǎi ruǎnjiàn.",
+      "exampleVi": "Tôi tải phần mềm về."
+    },
+    {
+      "term": "上传",
+      "reading": "shàngchuán",
+      "meaning": "tải lên",
+      "example": "请上传文件。",
+      "exampleReading": "qǐng shàngchuán wénjiàn.",
+      "exampleVi": "Hãy tải tệp lên."
+    },
+    {
+      "term": "安装",
+      "reading": "ānzhuāng",
+      "meaning": "cài đặt",
+      "example": "请安装这个软件。",
+      "exampleReading": "qǐng ānzhuāng zhège ruǎnjiàn.",
+      "exampleVi": "Hãy cài đặt phần mềm này."
+    },
+    {
+      "term": "账号",
+      "reading": "zhànghào",
+      "meaning": "tài khoản",
+      "example": "我的账号是什么？",
+      "exampleReading": "wǒ de zhànghào shì shénme?",
+      "exampleVi": "Tài khoản của tôi là gì?"
+    },
+    {
+      "term": "邮件",
+      "reading": "yóujiàn",
+      "meaning": "thư điện tử, email",
+      "example": "请看邮件。",
+      "exampleReading": "qǐng kàn yóujiàn.",
+      "exampleVi": "Hãy xem email."
+    },
+    {
+      "term": "数据库",
+      "reading": "shùjùkù",
+      "meaning": "cơ sở dữ liệu",
+      "example": "数据库很大。",
+      "exampleReading": "shùjùkù hěn dà.",
+      "exampleVi": "Cơ sở dữ liệu rất lớn."
+    },
+    {
+      "term": "代码",
+      "reading": "dàimǎ",
+      "meaning": "mã nguồn, đoạn mã",
+      "example": "我的代码很长。",
+      "exampleReading": "wǒ de dàimǎ hěn cháng.",
+      "exampleVi": "Đoạn mã của tôi rất dài."
+    },
+    {
+      "term": "备份",
+      "reading": "bèifèn",
+      "meaning": "sao lưu",
+      "example": "请先备份文件。",
+      "exampleReading": "qǐng xiān bèifèn wénjiàn.",
+      "exampleVi": "Hãy sao lưu tệp trước."
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "slug": "en-b1-work",
+  "language": "en",
+  "title": "Công việc",
+  "description": "Từ vựng dùng hằng ngày ở nơi làm việc.",
+  "level": "B1",
+  "topic": "Công việc",
+  "position": 13,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "colleague",
+      "reading": "ˈkɑliɡ",
+      "meaning": "đồng nghiệp",
+      "example": "My colleague helped me finish the report.",
+      "exampleVi": "Đồng nghiệp đã giúp tôi hoàn thành báo cáo."
+    },
+    {
+      "term": "manager",
+      "reading": "ˈmænɪdʒɚ",
+      "meaning": "quản lý",
+      "example": "My manager wants a report on Friday.",
+      "exampleVi": "Quản lý của tôi muốn có báo cáo vào thứ Sáu."
+    },
+    {
+      "term": "project",
+      "reading": "ˈprɑdʒɛkt",
+      "meaning": "dự án",
+      "example": "We start a new project next month.",
+      "exampleVi": "Tháng sau chúng tôi bắt đầu một dự án mới."
+    },
+    {
+      "term": "task",
+      "reading": "tæsk",
+      "meaning": "nhiệm vụ",
+      "example": "Finish this task before lunch.",
+      "exampleVi": "Hoàn thành nhiệm vụ này trước bữa trưa."
+    },
+    {
+      "term": "report",
+      "reading": "rɪˈpɔrt",
+      "meaning": "báo cáo",
+      "example": "I write the monthly sales report.",
+      "exampleVi": "Tôi viết báo cáo doanh số hằng tháng."
+    },
+    {
+      "term": "schedule",
+      "reading": "ˈskɛdʒul",
+      "meaning": "lịch làm việc",
+      "example": "Our schedule changed at the last minute.",
+      "exampleVi": "Lịch làm việc của chúng tôi đổi vào phút chót."
+    },
+    {
+      "term": "budget",
+      "reading": "ˈbʌdʒɪt",
+      "meaning": "ngân sách",
+      "example": "We have a small budget this year.",
+      "exampleVi": "Năm nay chúng tôi có ngân sách nhỏ."
+    },
+    {
+      "term": "client",
+      "reading": "ˈklaɪənt",
+      "meaning": "khách hàng (doanh nghiệp)",
+      "example": "The client loved our new design.",
+      "exampleVi": "Khách hàng rất thích thiết kế mới của chúng tôi."
+    },
+    {
+      "term": "contract",
+      "reading": "ˈkɑntrækt",
+      "meaning": "hợp đồng",
+      "example": "Please read the contract carefully.",
+      "exampleVi": "Vui lòng đọc kỹ hợp đồng."
+    },
+    {
+      "term": "promotion",
+      "reading": "prəˈmoʊʃən",
+      "meaning": "sự thăng chức",
+      "example": "She got a promotion last year.",
+      "exampleVi": "Năm ngoái cô ấy được thăng chức."
+    },
+    {
+      "term": "presentation",
+      "reading": "ˌprɛzənˈteɪʃən",
+      "meaning": "bài thuyết trình",
+      "example": "I will give a presentation tomorrow.",
+      "exampleVi": "Ngày mai tôi sẽ thuyết trình."
+    },
+    {
+      "term": "feedback",
+      "reading": "ˈfidbæk",
+      "meaning": "góp ý, phản hồi",
+      "example": "Thank you for your feedback.",
+      "exampleVi": "Cảm ơn bạn đã góp ý."
+    },
+    {
+      "term": "workload",
+      "reading": "ˈwɝkloʊd",
+      "meaning": "khối lượng công việc",
+      "example": "My workload is heavy this week.",
+      "exampleVi": "Tuần này khối lượng công việc của tôi rất nặng."
+    },
+    {
+      "term": "overtime",
+      "reading": "ˈoʊvɚtaɪm",
+      "meaning": "giờ làm thêm",
+      "example": "We often work overtime before a release.",
+      "exampleVi": "Trước mỗi đợt ra mắt, chúng tôi thường làm thêm giờ."
+    },
+    {
+      "term": "salary",
+      "reading": "ˈsæləri",
+      "meaning": "tiền lương",
+      "example": "The salary is paid on the first day.",
+      "exampleVi": "Tiền lương được trả vào ngày đầu tháng."
+    },
+    {
+      "term": "goal",
+      "reading": "ɡoʊl",
+      "meaning": "mục tiêu",
+      "example": "Our goal is to finish early.",
+      "exampleVi": "Mục tiêu của chúng tôi là hoàn thành sớm."
+    },
+    {
+      "term": "department",
+      "reading": "dɪˈpɑrtmənt",
+      "meaning": "phòng ban",
+      "example": "I work in the marketing department.",
+      "exampleVi": "Tôi làm việc ở phòng marketing."
+    },
+    {
+      "term": "employee",
+      "reading": "ɪmˈplɔɪi",
+      "meaning": "nhân viên",
+      "example": "Every employee gets a free lunch.",
+      "exampleVi": "Mỗi nhân viên đều được ăn trưa miễn phí."
+    },
+    {
+      "term": "training",
+      "reading": "ˈtreɪnɪŋ",
+      "meaning": "khóa đào tạo",
+      "example": "The training starts on Monday morning.",
+      "exampleVi": "Khóa đào tạo bắt đầu vào sáng thứ Hai."
+    },
+    {
+      "term": "skill",
+      "reading": "skɪl",
+      "meaning": "kỹ năng",
+      "example": "Good listening is an important skill.",
+      "exampleVi": "Biết lắng nghe là một kỹ năng quan trọng."
+    },
+    {
+      "term": "approval",
+      "reading": "əˈpruvəl",
+      "meaning": "sự phê duyệt",
+      "example": "We need approval from the director.",
+      "exampleVi": "Chúng tôi cần sự phê duyệt của giám đốc."
+    },
+    {
+      "term": "proposal",
+      "reading": "prəˈpoʊzəl",
+      "meaning": "đề xuất",
+      "example": "I sent a proposal to the director.",
+      "exampleVi": "Tôi đã gửi một đề xuất cho giám đốc."
+    },
+    {
+      "term": "deadline",
+      "reading": "ˈdɛdlaɪn",
+      "meaning": "hạn chót",
+      "example": "The deadline is this Friday at noon.",
+      "exampleVi": "Hạn chót là trưa thứ Sáu này."
+    },
+    {
+      "term": "meeting",
+      "reading": "ˈmitɪŋ",
+      "meaning": "cuộc họp",
+      "example": "The meeting ends at four o'clock.",
+      "exampleVi": "Cuộc họp kết thúc lúc bốn giờ."
+    },
+    {
+      "term": "boss",
+      "reading": "bɔs",
+      "meaning": "sếp",
+      "example": "My boss is very friendly.",
+      "exampleVi": "Sếp của tôi rất thân thiện."
+    }
+  ]
+}

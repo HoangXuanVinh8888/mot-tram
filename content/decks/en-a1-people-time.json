@@ -1,0 +1,187 @@
+{
+  "slug": "en-a1-people-time",
+  "language": "en",
+  "title": "Gia đình và thời gian",
+  "description": "Người thân, ngày giờ và các từ chỉ thời gian đơn giản.",
+  "level": "A1",
+  "topic": "Gia đình & thời gian",
+  "position": 10,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "family",
+      "reading": "ˈfæməli",
+      "meaning": "gia đình",
+      "example": "My family lives in the same city.",
+      "exampleVi": "Gia đình tôi sống cùng thành phố."
+    },
+    {
+      "term": "mother",
+      "reading": "ˈmʌðɚ",
+      "meaning": "mẹ",
+      "example": "My mother is a teacher.",
+      "exampleVi": "Mẹ tôi là giáo viên."
+    },
+    {
+      "term": "father",
+      "reading": "ˈfɑðɚ",
+      "meaning": "bố",
+      "example": "My father works on Sundays.",
+      "exampleVi": "Bố tôi làm việc vào Chủ nhật."
+    },
+    {
+      "term": "brother",
+      "reading": "ˈbrʌðɚ",
+      "meaning": "anh trai, em trai",
+      "example": "My brother is ten years old.",
+      "exampleVi": "Em trai tôi mười tuổi."
+    },
+    {
+      "term": "sister",
+      "reading": "ˈsɪstɚ",
+      "meaning": "chị gái, em gái",
+      "example": "My sister likes to sing.",
+      "exampleVi": "Em gái tôi thích hát."
+    },
+    {
+      "term": "friend",
+      "reading": "frɛnd",
+      "meaning": "bạn bè",
+      "example": "She is my best friend.",
+      "exampleVi": "Cô ấy là bạn thân nhất của tôi."
+    },
+    {
+      "term": "teacher",
+      "reading": "ˈtitʃɚ",
+      "meaning": "giáo viên",
+      "example": "Our teacher speaks slowly and clearly.",
+      "exampleVi": "Cô giáo của chúng tôi nói chậm và rõ ràng."
+    },
+    {
+      "term": "doctor",
+      "reading": "ˈdɑktɚ",
+      "meaning": "bác sĩ",
+      "example": "The doctor is in room five.",
+      "exampleVi": "Bác sĩ đang ở phòng số năm."
+    },
+    {
+      "term": "student",
+      "reading": "ˈstudənt",
+      "meaning": "học sinh, sinh viên",
+      "example": "I am a student at the university.",
+      "exampleVi": "Tôi là sinh viên của trường đại học."
+    },
+    {
+      "term": "baby",
+      "reading": "ˈbeɪbi",
+      "meaning": "em bé",
+      "example": "The baby is sleeping now.",
+      "exampleVi": "Em bé đang ngủ."
+    },
+    {
+      "term": "today",
+      "reading": "təˈdeɪ",
+      "meaning": "hôm nay",
+      "example": "We have a test today.",
+      "exampleVi": "Hôm nay chúng tôi có bài kiểm tra."
+    },
+    {
+      "term": "tomorrow",
+      "reading": "təˈmɑroʊ",
+      "meaning": "ngày mai",
+      "example": "I will call you tomorrow.",
+      "exampleVi": "Ngày mai tôi sẽ gọi cho bạn."
+    },
+    {
+      "term": "morning",
+      "reading": "ˈmɔrnɪŋ",
+      "meaning": "buổi sáng",
+      "example": "I wake up early in the morning.",
+      "exampleVi": "Buổi sáng tôi thức dậy sớm."
+    },
+    {
+      "term": "night",
+      "reading": "naɪt",
+      "meaning": "ban đêm",
+      "example": "The shop closes at night.",
+      "exampleVi": "Cửa hàng đóng cửa vào ban đêm."
+    },
+    {
+      "term": "week",
+      "reading": "wik",
+      "meaning": "tuần",
+      "example": "I go to the gym every week.",
+      "exampleVi": "Tuần nào tôi cũng đến phòng gym."
+    },
+    {
+      "term": "month",
+      "reading": "mʌnθ",
+      "meaning": "tháng",
+      "example": "We travel once a month.",
+      "exampleVi": "Chúng tôi đi du lịch mỗi tháng một lần."
+    },
+    {
+      "term": "year",
+      "reading": "jɪr",
+      "meaning": "năm",
+      "example": "My sister is one year older than me.",
+      "exampleVi": "Chị gái tôi lớn hơn tôi một tuổi."
+    },
+    {
+      "term": "hour",
+      "reading": "ˈaʊɚ",
+      "meaning": "giờ (60 phút)",
+      "example": "The train takes one hour.",
+      "exampleVi": "Tàu đi mất một tiếng."
+    },
+    {
+      "term": "minute",
+      "reading": "ˈmɪnɪt",
+      "meaning": "phút",
+      "example": "Please wait just one minute, thank you.",
+      "exampleVi": "Làm ơn đợi một phút, cảm ơn."
+    },
+    {
+      "term": "time",
+      "reading": "taɪm",
+      "meaning": "thời gian, giờ",
+      "example": "What time is it now, please?",
+      "exampleVi": "Bây giờ là mấy giờ vậy?"
+    },
+    {
+      "term": "Monday",
+      "reading": "ˈmʌndeɪ",
+      "meaning": "thứ Hai",
+      "example": "The meeting is on Monday.",
+      "exampleVi": "Cuộc họp vào thứ Hai."
+    },
+    {
+      "term": "weekend",
+      "reading": "ˈwikɛnd",
+      "meaning": "cuối tuần",
+      "example": "We rest on the weekend.",
+      "exampleVi": "Chúng tôi nghỉ ngơi vào cuối tuần."
+    },
+    {
+      "term": "early",
+      "reading": "ˈɝli",
+      "meaning": "sớm",
+      "example": "Let's start early tomorrow morning.",
+      "exampleVi": "Sáng mai chúng ta bắt đầu sớm nhé."
+    },
+    {
+      "term": "late",
+      "reading": "leɪt",
+      "meaning": "muộn",
+      "example": "Sorry I am late for dinner.",
+      "exampleVi": "Xin lỗi, tôi đến muộn bữa tối."
+    },
+    {
+      "term": "now",
+      "reading": "naʊ",
+      "meaning": "bây giờ",
+      "example": "Please come to my house now.",
+      "exampleVi": "Làm ơn đến nhà tôi bây giờ."
+    }
+  ]
+}

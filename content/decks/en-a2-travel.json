@@ -1,0 +1,194 @@
+{
+  "slug": "en-a2-travel",
+  "language": "en",
+  "title": "Du lịch",
+  "description": "Sân bay, khách sạn, tàu xe và các việc cần làm khi đi du lịch.",
+  "level": "A2",
+  "topic": "Du lịch",
+  "position": 12,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "airport",
+      "reading": "ˈɛrpɔrt",
+      "meaning": "sân bay",
+      "example": "We arrive at the airport at noon.",
+      "exampleVi": "Chúng tôi đến sân bay lúc trưa."
+    },
+    {
+      "term": "passport",
+      "reading": "ˈpæspɔrt",
+      "meaning": "hộ chiếu",
+      "example": "Don't forget your passport at home.",
+      "exampleVi": "Đừng quên hộ chiếu ở nhà nhé."
+    },
+    {
+      "term": "flight",
+      "reading": "flaɪt",
+      "meaning": "chuyến bay",
+      "example": "Our flight leaves at seven tomorrow.",
+      "exampleVi": "Chuyến bay của chúng tôi khởi hành lúc bảy giờ ngày mai.",
+      "emoji": "✈️"
+    },
+    {
+      "term": "hotel",
+      "reading": "hoʊˈtɛl",
+      "meaning": "khách sạn",
+      "example": "The hotel has a pool on the roof.",
+      "exampleVi": "Khách sạn có hồ bơi trên sân thượng.",
+      "emoji": "🏨"
+    },
+    {
+      "term": "luggage",
+      "reading": "ˈlʌɡɪdʒ",
+      "meaning": "hành lý",
+      "example": "My luggage is too heavy.",
+      "exampleVi": "Hành lý của tôi nặng quá.",
+      "emoji": "🧳"
+    },
+    {
+      "term": "suitcase",
+      "reading": "ˈsutkeɪs",
+      "meaning": "vali",
+      "example": "Put your clothes in the suitcase.",
+      "exampleVi": "Cho quần áo của bạn vào vali."
+    },
+    {
+      "term": "boarding pass",
+      "reading": "ˈbɔrdɪŋ pæs",
+      "meaning": "thẻ lên máy bay",
+      "example": "Show your boarding pass at the gate.",
+      "exampleVi": "Hãy xuất trình thẻ lên máy bay ở cổng."
+    },
+    {
+      "term": "check-in",
+      "reading": "ˈtʃɛkɪn",
+      "meaning": "thủ tục lên máy bay hoặc nhận phòng",
+      "example": "Check-in closes one hour before the flight.",
+      "exampleVi": "Quầy làm thủ tục đóng trước giờ bay một tiếng."
+    },
+    {
+      "term": "departure",
+      "reading": "dɪˈpɑrtʃɚ",
+      "meaning": "sự khởi hành, giờ đi",
+      "example": "The departure time is nine o'clock.",
+      "exampleVi": "Giờ khởi hành là chín giờ."
+    },
+    {
+      "term": "arrival",
+      "reading": "əˈraɪvəl",
+      "meaning": "sự đến nơi, giờ đến",
+      "example": "Their arrival is at six.",
+      "exampleVi": "Họ đến nơi lúc sáu giờ."
+    },
+    {
+      "term": "station",
+      "reading": "ˈsteɪʃən",
+      "meaning": "nhà ga",
+      "example": "The train station is near my hotel.",
+      "exampleVi": "Nhà ga tàu nằm gần khách sạn của tôi."
+    },
+    {
+      "term": "taxi",
+      "reading": "ˈtæksi",
+      "meaning": "xe taxi",
+      "example": "Can you call a taxi for us?",
+      "exampleVi": "Bạn có thể gọi taxi cho chúng tôi không?",
+      "emoji": "🚕"
+    },
+    {
+      "term": "map",
+      "reading": "mæp",
+      "meaning": "bản đồ",
+      "example": "Look at the map to find the bank.",
+      "exampleVi": "Hãy xem bản đồ để tìm ngân hàng.",
+      "emoji": "🗺️"
+    },
+    {
+      "term": "tourist",
+      "reading": "ˈtʊrɪst",
+      "meaning": "khách du lịch",
+      "example": "The old town is full of tourists.",
+      "exampleVi": "Khu phố cổ đông khách du lịch."
+    },
+    {
+      "term": "beach",
+      "reading": "bitʃ",
+      "meaning": "bãi biển",
+      "example": "We swim at the beach every day.",
+      "exampleVi": "Ngày nào chúng tôi cũng bơi ở bãi biển.",
+      "emoji": "🏖️"
+    },
+    {
+      "term": "museum",
+      "reading": "mjuˈziəm",
+      "meaning": "bảo tàng",
+      "example": "The museum is free on Sundays.",
+      "exampleVi": "Bảo tàng miễn phí vào Chủ nhật.",
+      "emoji": "🏛️"
+    },
+    {
+      "term": "currency",
+      "reading": "ˈkɝənsi",
+      "meaning": "tiền tệ",
+      "example": "What is the local currency here?",
+      "exampleVi": "Ở đây dùng đồng tiền nào?"
+    },
+    {
+      "term": "exchange",
+      "reading": "ɪksˈtʃeɪndʒ",
+      "meaning": "đổi tiền",
+      "example": "I want to exchange dollars for dong.",
+      "exampleVi": "Tôi muốn đổi đô la lấy đồng."
+    },
+    {
+      "term": "train",
+      "reading": "treɪn",
+      "meaning": "tàu hỏa",
+      "example": "The train to Hue leaves at six.",
+      "exampleVi": "Chuyến tàu đi Huế khởi hành lúc sáu giờ."
+    },
+    {
+      "term": "road",
+      "reading": "roʊd",
+      "meaning": "con đường",
+      "example": "This road goes to the sea.",
+      "exampleVi": "Con đường này dẫn ra biển."
+    },
+    {
+      "term": "direction",
+      "reading": "dɪˈrɛkʃən",
+      "meaning": "hướng đi, chỉ đường",
+      "example": "Ask the staff for directions.",
+      "exampleVi": "Hãy hỏi nhân viên để được chỉ đường."
+    },
+    {
+      "term": "reservation",
+      "reading": "ˌrɛzɚˈveɪʃən",
+      "meaning": "đặt chỗ trước",
+      "example": "I have a reservation for two people.",
+      "exampleVi": "Tôi đã đặt chỗ cho hai người."
+    },
+    {
+      "term": "tour guide",
+      "reading": "ˈtʊr ɡaɪd",
+      "meaning": "hướng dẫn viên du lịch",
+      "example": "Our tour guide speaks good English.",
+      "exampleVi": "Hướng dẫn viên của chúng tôi nói tiếng Anh tốt."
+    },
+    {
+      "term": "bus",
+      "reading": "bʌs",
+      "meaning": "xe buýt",
+      "example": "Take the bus to the old town.",
+      "exampleVi": "Đi xe buýt đến khu phố cổ."
+    },
+    {
+      "term": "room",
+      "reading": "rum",
+      "meaning": "phòng (khách sạn)",
+      "example": "Our room has a view of the sea.",
+      "exampleVi": "Phòng của chúng tôi nhìn ra biển."
+    }
+  ]
+}

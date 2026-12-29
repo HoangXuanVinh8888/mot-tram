@@ -1,0 +1,213 @@
+{
+  "slug": "zh-hsk1-chao-hoi",
+  "language": "zh",
+  "title": "HSK1: Chào hỏi và người",
+  "description": "Những câu chào cơ bản và các từ chỉ người quen thuộc.",
+  "level": "HSK1",
+  "topic": "Chào hỏi, người",
+  "position": 1,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "你好",
+      "reading": "nǐ hǎo",
+      "meaning": "xin chào",
+      "example": "你好，老师！",
+      "exampleReading": "nǐ hǎo, lǎoshī!",
+      "exampleVi": "Xin chào, thầy giáo!",
+      "emoji": "👋"
+    },
+    {
+      "term": "谢谢",
+      "reading": "xièxie",
+      "meaning": "cảm ơn",
+      "example": "谢谢你来。",
+      "exampleReading": "xièxie nǐ lái.",
+      "exampleVi": "Cảm ơn bạn đã đến."
+    },
+    {
+      "term": "再见",
+      "reading": "zàijiàn",
+      "meaning": "tạm biệt",
+      "example": "再见！明天见。",
+      "exampleReading": "zàijiàn! míngtiān jiàn.",
+      "exampleVi": "Tạm biệt! Hẹn mai gặp."
+    },
+    {
+      "term": "对不起",
+      "reading": "duìbuqǐ",
+      "meaning": "xin lỗi",
+      "example": "对不起，我来晚了。",
+      "exampleReading": "duìbuqǐ, wǒ lái wǎn le.",
+      "exampleVi": "Xin lỗi, tôi đến muộn rồi."
+    },
+    {
+      "term": "没关系",
+      "reading": "méiguānxi",
+      "meaning": "không sao",
+      "example": "没关系，我不累。",
+      "exampleReading": "méiguānxi, wǒ bù lèi.",
+      "exampleVi": "Không sao, tôi không mệt."
+    },
+    {
+      "term": "早上好",
+      "reading": "zǎoshang hǎo",
+      "meaning": "chào buổi sáng",
+      "example": "早上好，爸爸。",
+      "exampleReading": "zǎoshang hǎo, bàba.",
+      "exampleVi": "Chào buổi sáng, bố."
+    },
+    {
+      "term": "晚上好",
+      "reading": "wǎnshang hǎo",
+      "meaning": "chào buổi tối",
+      "example": "晚上好，妈妈。",
+      "exampleReading": "wǎnshang hǎo, māma.",
+      "exampleVi": "Chào buổi tối, mẹ."
+    },
+    {
+      "term": "老师",
+      "reading": "lǎoshī",
+      "meaning": "giáo viên",
+      "example": "我的老师很好。",
+      "exampleReading": "wǒ de lǎoshī hěn hǎo.",
+      "exampleVi": "Thầy giáo của tôi rất tốt."
+    },
+    {
+      "term": "学生",
+      "reading": "xuésheng",
+      "meaning": "học sinh, sinh viên",
+      "example": "我是学生。",
+      "exampleReading": "wǒ shì xuésheng.",
+      "exampleVi": "Tôi là học sinh."
+    },
+    {
+      "term": "朋友",
+      "reading": "péngyou",
+      "meaning": "bạn bè",
+      "example": "我的朋友很好。",
+      "exampleReading": "wǒ de péngyou hěn hǎo.",
+      "exampleVi": "Bạn của tôi rất tốt."
+    },
+    {
+      "term": "同学",
+      "reading": "tóngxué",
+      "meaning": "bạn học",
+      "example": "我和同学一起去。",
+      "exampleReading": "wǒ hé tóngxué yīqǐ qù.",
+      "exampleVi": "Tôi cùng bạn học đi."
+    },
+    {
+      "term": "人",
+      "reading": "rén",
+      "meaning": "người",
+      "example": "他是好人。",
+      "exampleReading": "tā shì hǎo rén.",
+      "exampleVi": "Anh ấy là người tốt."
+    },
+    {
+      "term": "女儿",
+      "reading": "nǚ'ér",
+      "meaning": "con gái",
+      "example": "我的女儿在学校。",
+      "exampleReading": "wǒ de nǚ'ér zài xuéxiào.",
+      "exampleVi": "Con gái tôi ở trường."
+    },
+    {
+      "term": "儿子",
+      "reading": "érzi",
+      "meaning": "con trai",
+      "example": "我的儿子很高。",
+      "exampleReading": "wǒ de érzi hěn gāo.",
+      "exampleVi": "Con trai tôi rất cao."
+    },
+    {
+      "term": "我",
+      "reading": "wǒ",
+      "meaning": "tôi",
+      "example": "我是老师。",
+      "exampleReading": "wǒ shì lǎoshī.",
+      "exampleVi": "Tôi là giáo viên."
+    },
+    {
+      "term": "你",
+      "reading": "nǐ",
+      "meaning": "bạn, anh, chị",
+      "example": "你是学生吗？",
+      "exampleReading": "nǐ shì xuésheng ma?",
+      "exampleVi": "Bạn là học sinh à?"
+    },
+    {
+      "term": "他",
+      "reading": "tā",
+      "meaning": "anh ấy, ông ấy",
+      "example": "他是我的朋友。",
+      "exampleReading": "tā shì wǒ de péngyou.",
+      "exampleVi": "Anh ấy là bạn tôi."
+    },
+    {
+      "term": "她",
+      "reading": "tā",
+      "meaning": "cô ấy, bà ấy",
+      "example": "她是我的同学。",
+      "exampleReading": "tā shì wǒ de tóngxué.",
+      "exampleVi": "Cô ấy là bạn học của tôi."
+    },
+    {
+      "term": "我们",
+      "reading": "wǒmen",
+      "meaning": "chúng tôi, chúng ta",
+      "example": "我们是朋友。",
+      "exampleReading": "wǒmen shì péngyou.",
+      "exampleVi": "Chúng tôi là bạn bè."
+    },
+    {
+      "term": "你们",
+      "reading": "nǐmen",
+      "meaning": "các bạn",
+      "example": "你们是老师吗？",
+      "exampleReading": "nǐmen shì lǎoshī ma?",
+      "exampleVi": "Các bạn là giáo viên à?"
+    },
+    {
+      "term": "他们",
+      "reading": "tāmen",
+      "meaning": "họ (nam hoặc hỗn hợp)",
+      "example": "他们在家。",
+      "exampleReading": "tāmen zài jiā.",
+      "exampleVi": "Họ đang ở nhà."
+    },
+    {
+      "term": "名字",
+      "reading": "míngzi",
+      "meaning": "tên",
+      "example": "你叫什么名字？",
+      "exampleReading": "nǐ jiào shénme míngzi?",
+      "exampleVi": "Bạn tên là gì?"
+    },
+    {
+      "term": "请",
+      "reading": "qǐng",
+      "meaning": "mời, xin",
+      "example": "请进来，我们吃饭。",
+      "exampleReading": "qǐng jìn lái, wǒmen chī fàn.",
+      "exampleVi": "Mời vào, chúng ta ăn cơm."
+    },
+    {
+      "term": "再",
+      "reading": "zài",
+      "meaning": "lại, thêm lần nữa",
+      "example": "再来一次。",
+      "exampleReading": "zài lái yī cì.",
+      "exampleVi": "Làm lại một lần nữa."
+    },
+    {
+      "term": "爸爸",
+      "reading": "bàba",
+      "meaning": "bố",
+      "example": "我爸爸是老师。",
+      "exampleReading": "wǒ bàba shì lǎoshī.",
+      "exampleVi": "Bố tôi là giáo viên."
+    }
+  ]
+}

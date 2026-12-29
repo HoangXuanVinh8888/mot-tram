@@ -1,0 +1,187 @@
+{
+  "slug": "en-it-database",
+  "language": "en",
+  "title": "Cơ sở dữ liệu",
+  "description": "Thuật ngữ về bản ghi, truy vấn và sao lưu dữ liệu.",
+  "level": "B1",
+  "topic": "Công việc IT",
+  "position": 5,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "database",
+      "reading": "ˈdeɪtəbeɪs",
+      "meaning": "cơ sở dữ liệu",
+      "example": "Our customer database is backed up every night.",
+      "exampleVi": "Cơ sở dữ liệu khách hàng của chúng tôi được sao lưu mỗi đêm."
+    },
+    {
+      "term": "row",
+      "reading": "roʊ",
+      "meaning": "hàng (một bản ghi trong bảng)",
+      "example": "Each row stores one order.",
+      "exampleVi": "Mỗi hàng lưu một đơn hàng."
+    },
+    {
+      "term": "column",
+      "reading": "ˈkɑləm",
+      "meaning": "cột (trong bảng)",
+      "example": "Rename the column to customer_id.",
+      "exampleVi": "Đổi tên cột thành customer_id."
+    },
+    {
+      "term": "query",
+      "reading": "ˈkwɪri",
+      "meaning": "câu truy vấn",
+      "example": "This query takes too long to run.",
+      "exampleVi": "Câu truy vấn này chạy quá lâu."
+    },
+    {
+      "term": "record",
+      "reading": "ˈrɛkɚd",
+      "meaning": "bản ghi",
+      "example": "Delete the duplicate record in this table.",
+      "exampleVi": "Xóa bản ghi bị trùng trong bảng này."
+    },
+    {
+      "term": "field",
+      "reading": "fild",
+      "meaning": "trường dữ liệu",
+      "example": "The email field is required.",
+      "exampleVi": "Trường email là bắt buộc."
+    },
+    {
+      "term": "primary key",
+      "reading": "ˈpraɪmɛri ki",
+      "meaning": "khóa chính",
+      "example": "Every table needs a primary key.",
+      "exampleVi": "Bảng nào cũng cần một khóa chính."
+    },
+    {
+      "term": "foreign key",
+      "reading": "ˈfɔrən ki",
+      "meaning": "khóa ngoại",
+      "example": "The order has a foreign key to the customer.",
+      "exampleVi": "Đơn hàng có một khóa ngoại trỏ đến khách hàng."
+    },
+    {
+      "term": "index",
+      "reading": "ˈɪndɛks",
+      "meaning": "chỉ mục",
+      "example": "An index makes searches much faster.",
+      "exampleVi": "Chỉ mục giúp tìm kiếm nhanh hơn nhiều."
+    },
+    {
+      "term": "schema",
+      "reading": "ˈskimə",
+      "meaning": "cấu trúc (lược đồ) cơ sở dữ liệu",
+      "example": "The schema changed after the last migration.",
+      "exampleVi": "Cấu trúc cơ sở dữ liệu đã thay đổi sau lần cập nhật trước."
+    },
+    {
+      "term": "backup",
+      "reading": "ˈbækʌp",
+      "meaning": "bản sao lưu",
+      "example": "Make a backup before you change anything.",
+      "exampleVi": "Hãy sao lưu trước khi thay đổi bất cứ điều gì."
+    },
+    {
+      "term": "migration",
+      "reading": "maɪˈɡreɪʃən",
+      "meaning": "cập nhật cấu trúc dữ liệu (migration)",
+      "example": "Run the migration before you deploy.",
+      "exampleVi": "Chạy migration trước khi triển khai."
+    },
+    {
+      "term": "transaction",
+      "reading": "trænˈzækʃən",
+      "meaning": "giao dịch (trong database)",
+      "example": "The transaction fails if the balance is low.",
+      "exampleVi": "Giao dịch thất bại nếu số dư thấp."
+    },
+    {
+      "term": "join",
+      "reading": "dʒɔɪn",
+      "meaning": "nối hai bảng",
+      "example": "Join the orders table with the customers table.",
+      "exampleVi": "Nối bảng đơn hàng với bảng khách hàng."
+    },
+    {
+      "term": "select",
+      "reading": "sɪˈlɛkt",
+      "meaning": "chọn dữ liệu cần lấy",
+      "example": "Select only the columns you need.",
+      "exampleVi": "Chỉ chọn những cột bạn cần."
+    },
+    {
+      "term": "insert",
+      "reading": "ɪnˈsɝt",
+      "meaning": "thêm bản ghi mới",
+      "example": "Insert a new record into the table.",
+      "exampleVi": "Thêm một bản ghi mới vào bảng."
+    },
+    {
+      "term": "delete",
+      "reading": "dɪˈlit",
+      "meaning": "xóa dữ liệu",
+      "example": "Never delete data without a backup.",
+      "exampleVi": "Đừng bao giờ xóa dữ liệu khi chưa có bản sao lưu."
+    },
+    {
+      "term": "filter",
+      "reading": "ˈfɪltɚ",
+      "meaning": "lọc dữ liệu",
+      "example": "Filter the list by date first.",
+      "exampleVi": "Hãy lọc danh sách theo ngày trước."
+    },
+    {
+      "term": "sort",
+      "reading": "sɔrt",
+      "meaning": "sắp xếp",
+      "example": "Sort the results by newest first.",
+      "exampleVi": "Sắp xếp kết quả, mới nhất lên đầu."
+    },
+    {
+      "term": "normalize",
+      "reading": "ˈnɔrməlaɪz",
+      "meaning": "chuẩn hóa dữ liệu",
+      "example": "We normalize the data to avoid duplicates.",
+      "exampleVi": "Chúng tôi chuẩn hóa dữ liệu để tránh trùng lặp."
+    },
+    {
+      "term": "constraint",
+      "reading": "kənˈstreɪnt",
+      "meaning": "ràng buộc dữ liệu",
+      "example": "This constraint prevents empty emails.",
+      "exampleVi": "Ràng buộc này ngăn email bị để trống."
+    },
+    {
+      "term": "stored procedure",
+      "reading": "ˈstɔrd prəˈsidʒɚ",
+      "meaning": "thủ tục lưu sẵn trong database",
+      "example": "The stored procedure runs every midnight.",
+      "exampleVi": "Thủ tục lưu sẵn này chạy vào mỗi nửa đêm."
+    },
+    {
+      "term": "duplicate",
+      "reading": "ˈdupləkət",
+      "meaning": "dữ liệu trùng lặp",
+      "example": "Remove duplicate rows before the export.",
+      "exampleVi": "Xóa các dòng trùng lặp trước khi xuất dữ liệu."
+    },
+    {
+      "term": "SQL",
+      "reading": "ˌɛs kju ˈɛl",
+      "meaning": "ngôn ngữ truy vấn dữ liệu SQL",
+      "example": "Write a simple SQL query to count users.",
+      "exampleVi": "Viết một truy vấn SQL đơn giản để đếm người dùng."
+    },
+    {
+      "term": "rollback",
+      "reading": "ˈroʊlbæk",
+      "meaning": "hoàn tác về trạng thái cũ",
+      "example": "Do a rollback if the update fails.",
+      "exampleVi": "Hoàn tác về trạng thái cũ nếu cập nhật thất bại."
+    }
+  ]
+}

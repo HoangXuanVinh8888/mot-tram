@@ -1,0 +1,220 @@
+{
+  "slug": "zh-hsk2-hang-ngay",
+  "language": "zh",
+  "title": "HSK2: Sinh hoạt hằng ngày",
+  "description": "Thời gian trong ngày, thời tiết, nhà cửa và việc làm mỗi sáng tối.",
+  "level": "HSK2",
+  "topic": "Sinh hoạt hằng ngày",
+  "position": 7,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "时间",
+      "reading": "shíjiān",
+      "meaning": "thời gian",
+      "example": "现在没有时间。",
+      "exampleReading": "xiànzài méiyǒu shíjiān.",
+      "exampleVi": "Bây giờ không có thời gian."
+    },
+    {
+      "term": "时候",
+      "reading": "shíhou",
+      "meaning": "lúc, khi",
+      "example": "吃饭的时候不要看手机。",
+      "exampleReading": "chī fàn de shíhou bù yào kàn shǒujī.",
+      "exampleVi": "Lúc ăn cơm đừng xem điện thoại."
+    },
+    {
+      "term": "早上",
+      "reading": "zǎoshang",
+      "meaning": "buổi sáng",
+      "example": "我早上喝茶。",
+      "exampleReading": "wǒ zǎoshang hē chá.",
+      "exampleVi": "Buổi sáng tôi uống trà."
+    },
+    {
+      "term": "晚上",
+      "reading": "wǎnshang",
+      "meaning": "buổi tối",
+      "example": "晚上我看书。",
+      "exampleReading": "wǎnshang wǒ kàn shū.",
+      "exampleVi": "Buổi tối tôi đọc sách."
+    },
+    {
+      "term": "下午",
+      "reading": "xiàwǔ",
+      "meaning": "buổi chiều",
+      "example": "下午我去学校。",
+      "exampleReading": "xiàwǔ wǒ qù xuéxiào.",
+      "exampleVi": "Buổi chiều tôi đi học."
+    },
+    {
+      "term": "中午",
+      "reading": "zhōngwǔ",
+      "meaning": "buổi trưa",
+      "example": "中午我吃饭。",
+      "exampleReading": "zhōngwǔ wǒ chī fàn.",
+      "exampleVi": "Buổi trưa tôi ăn cơm."
+    },
+    {
+      "term": "天气",
+      "reading": "tiānqì",
+      "meaning": "thời tiết",
+      "example": "今天天气很好。",
+      "exampleReading": "jīntiān tiānqì hěn hǎo.",
+      "exampleVi": "Hôm nay thời tiết rất đẹp."
+    },
+    {
+      "term": "下雨",
+      "reading": "xiàyǔ",
+      "meaning": "mưa (trời mưa)",
+      "example": "明天下雨吗？",
+      "exampleReading": "míngtiān xiàyǔ ma?",
+      "exampleVi": "Ngày mai có mưa không?",
+      "emoji": "🌧️"
+    },
+    {
+      "term": "下雪",
+      "reading": "xiàxuě",
+      "meaning": "tuyết rơi",
+      "example": "冬天下雪了。",
+      "exampleReading": "dōngtiān xiàxuě le.",
+      "exampleVi": "Mùa đông tuyết đã rơi.",
+      "emoji": "❄️"
+    },
+    {
+      "term": "房间",
+      "reading": "fángjiān",
+      "meaning": "căn phòng",
+      "example": "我的房间很大。",
+      "exampleReading": "wǒ de fángjiān hěn dà.",
+      "exampleVi": "Phòng của tôi rất rộng."
+    },
+    {
+      "term": "洗澡",
+      "reading": "xǐzǎo",
+      "meaning": "tắm",
+      "example": "我晚上洗澡。",
+      "exampleReading": "wǒ wǎnshang xǐzǎo.",
+      "exampleVi": "Tối tôi đi tắm."
+    },
+    {
+      "term": "刷牙",
+      "reading": "shuāyá",
+      "meaning": "đánh răng",
+      "example": "我早上刷牙。",
+      "exampleReading": "wǒ zǎoshang shuāyá.",
+      "exampleVi": "Buổi sáng tôi đánh răng."
+    },
+    {
+      "term": "起床",
+      "reading": "qǐchuáng",
+      "meaning": "thức dậy",
+      "example": "我七点起床。",
+      "exampleReading": "wǒ qī diǎn qǐchuáng.",
+      "exampleVi": "Tôi thức dậy lúc bảy giờ."
+    },
+    {
+      "term": "衣服",
+      "reading": "yīfu",
+      "meaning": "quần áo",
+      "example": "这件衣服很好。",
+      "exampleReading": "zhè jiàn yīfu hěn hǎo.",
+      "exampleVi": "Bộ quần áo này rất đẹp.",
+      "emoji": "👕"
+    },
+    {
+      "term": "裤子",
+      "reading": "kùzi",
+      "meaning": "quần",
+      "example": "我的裤子很长。",
+      "exampleReading": "wǒ de kùzi hěn cháng.",
+      "exampleVi": "Quần của tôi rất dài."
+    },
+    {
+      "term": "鞋",
+      "reading": "xié",
+      "meaning": "giày",
+      "example": "我的鞋在床下。",
+      "exampleReading": "wǒ de xié zài chuáng xià.",
+      "exampleVi": "Đôi giày của tôi ở dưới giường.",
+      "emoji": "👟"
+    },
+    {
+      "term": "帽子",
+      "reading": "màozi",
+      "meaning": "mũ",
+      "example": "我的帽子在桌子上。",
+      "exampleReading": "wǒ de màozi zài zhuōzi shàng.",
+      "exampleVi": "Chiếc mũ của tôi ở trên bàn.",
+      "emoji": "🧢"
+    },
+    {
+      "term": "手机",
+      "reading": "shǒujī",
+      "meaning": "điện thoại di động",
+      "example": "我找不到手机。",
+      "exampleReading": "wǒ zhǎo bù dào shǒujī.",
+      "exampleVi": "Tôi không tìm thấy điện thoại.",
+      "emoji": "📱"
+    },
+    {
+      "term": "钥匙",
+      "reading": "yàoshi",
+      "meaning": "chìa khóa",
+      "example": "钥匙在哪里？",
+      "exampleReading": "yàoshi zài nǎlǐ?",
+      "exampleVi": "Chìa khóa ở đâu?",
+      "emoji": "🔑"
+    },
+    {
+      "term": "东西",
+      "reading": "dōngxi",
+      "meaning": "đồ vật, thứ",
+      "example": "这是什么东西？",
+      "exampleReading": "zhè shì shénme dōngxi?",
+      "exampleVi": "Đây là cái gì vậy?"
+    },
+    {
+      "term": "生活",
+      "reading": "shēnghuó",
+      "meaning": "cuộc sống, sinh hoạt",
+      "example": "我的生活很好。",
+      "exampleReading": "wǒ de shēnghuó hěn hǎo.",
+      "exampleVi": "Cuộc sống của tôi rất tốt."
+    },
+    {
+      "term": "习惯",
+      "reading": "xíguàn",
+      "meaning": "thói quen, quen với",
+      "example": "我习惯喝茶。",
+      "exampleReading": "wǒ xíguàn hē chá.",
+      "exampleVi": "Tôi quen uống trà."
+    },
+    {
+      "term": "洗手间",
+      "reading": "xǐshǒujiān",
+      "meaning": "nhà vệ sinh",
+      "example": "洗手间在哪里？",
+      "exampleReading": "xǐshǒujiān zài nǎlǐ?",
+      "exampleVi": "Nhà vệ sinh ở đâu?"
+    },
+    {
+      "term": "打电话",
+      "reading": "dǎ diànhuà",
+      "meaning": "gọi điện thoại",
+      "example": "我给妈妈打电话。",
+      "exampleReading": "wǒ gěi māma dǎ diànhuà.",
+      "exampleVi": "Tôi gọi điện cho mẹ."
+    },
+    {
+      "term": "眼镜",
+      "reading": "yǎnjìng",
+      "meaning": "kính mắt",
+      "example": "我的眼镜在哪里？",
+      "exampleReading": "wǒ de yǎnjìng zài nǎlǐ?",
+      "exampleVi": "Kính của tôi ở đâu?",
+      "emoji": "👓"
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "slug": "zh-hsk3-cong-viec",
+  "language": "zh",
+  "title": "HSK3: Công việc",
+  "description": "Từ về tuyển dụng, dự án, khách hàng và các việc hằng ngày ở công ty.",
+  "level": "HSK3",
+  "topic": "Công việc",
+  "position": 11,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "职业",
+      "reading": "zhíyè",
+      "meaning": "nghề nghiệp",
+      "example": "他的职业是老师。",
+      "exampleReading": "tā de zhíyè shì lǎoshī.",
+      "exampleVi": "Nghề nghiệp của anh ấy là giáo viên."
+    },
+    {
+      "term": "员工",
+      "reading": "yuángōng",
+      "meaning": "nhân viên",
+      "example": "公司有很多员工。",
+      "exampleReading": "gōngsī yǒu hěn duō yuángōng.",
+      "exampleVi": "Công ty có rất nhiều nhân viên."
+    },
+    {
+      "term": "面试",
+      "reading": "miànshì",
+      "meaning": "phỏng vấn xin việc",
+      "example": "明天我有面试。",
+      "exampleReading": "míngtiān wǒ yǒu miànshì.",
+      "exampleVi": "Ngày mai tôi có buổi phỏng vấn."
+    },
+    {
+      "term": "简历",
+      "reading": "jiǎnlì",
+      "meaning": "sơ yếu lý lịch",
+      "example": "我的简历在这里。",
+      "exampleReading": "wǒ de jiǎnlì zài zhèlǐ.",
+      "exampleVi": "Sơ yếu lý lịch của tôi ở đây."
+    },
+    {
+      "term": "合同",
+      "reading": "hétong",
+      "meaning": "hợp đồng",
+      "example": "合同在桌子上。",
+      "exampleReading": "hétong zài zhuōzi shàng.",
+      "exampleVi": "Hợp đồng ở trên bàn."
+    },
+    {
+      "term": "项目",
+      "reading": "xiàngmù",
+      "meaning": "dự án",
+      "example": "这个项目很大。",
+      "exampleReading": "zhège xiàngmù hěn dà.",
+      "exampleVi": "Dự án này rất lớn."
+    },
+    {
+      "term": "计划",
+      "reading": "jìhuà",
+      "meaning": "kế hoạch",
+      "example": "我们的计划很好。",
+      "exampleReading": "wǒmen de jìhuà hěn hǎo.",
+      "exampleVi": "Kế hoạch của chúng tôi rất tốt."
+    },
+    {
+      "term": "任务",
+      "reading": "rènwu",
+      "meaning": "nhiệm vụ",
+      "example": "今天的任务很多。",
+      "exampleReading": "jīntiān de rènwu hěn duō.",
+      "exampleVi": "Nhiệm vụ hôm nay rất nhiều."
+    },
+    {
+      "term": "报告",
+      "reading": "bàogào",
+      "meaning": "báo cáo",
+      "example": "我写报告。",
+      "exampleReading": "wǒ xiě bàogào.",
+      "exampleVi": "Tôi viết báo cáo."
+    },
+    {
+      "term": "客户",
+      "reading": "kèhù",
+      "meaning": "khách hàng",
+      "example": "客户来了。",
+      "exampleReading": "kèhù lái le.",
+      "exampleVi": "Khách hàng đã đến."
+    },
+    {
+      "term": "销售",
+      "reading": "xiāoshòu",
+      "meaning": "bán hàng, kinh doanh",
+      "example": "他做销售。",
+      "exampleReading": "tā zuò xiāoshòu.",
+      "exampleVi": "Anh ấy làm kinh doanh."
+    },
+    {
+      "term": "市场",
+      "reading": "shìchǎng",
+      "meaning": "thị trường",
+      "example": "市场很大。",
+      "exampleReading": "shìchǎng hěn dà.",
+      "exampleVi": "Thị trường rất rộng lớn."
+    },
+    {
+      "term": "产品",
+      "reading": "chǎnpǐn",
+      "meaning": "sản phẩm",
+      "example": "这个产品很好。",
+      "exampleReading": "zhège chǎnpǐn hěn hǎo.",
+      "exampleVi": "Sản phẩm này rất tốt."
+    },
+    {
+      "term": "质量",
+      "reading": "zhìliàng",
+      "meaning": "chất lượng",
+      "example": "质量很好。",
+      "exampleReading": "zhìliàng hěn hǎo.",
+      "exampleVi": "Chất lượng rất tốt."
+    },
+    {
+      "term": "资料",
+      "reading": "zīliào",
+      "meaning": "tài liệu, dữ liệu",
+      "example": "资料在桌子上。",
+      "exampleReading": "zīliào zài zhuōzi shàng.",
+      "exampleVi": "Tài liệu ở trên bàn."
+    },
+    {
+      "term": "文件",
+      "reading": "wénjiàn",
+      "meaning": "tài liệu, tệp",
+      "example": "文件在哪里？",
+      "exampleReading": "wénjiàn zài nǎlǐ?",
+      "exampleVi": "Tài liệu ở đâu?"
+    },
+    {
+      "term": "出差",
+      "reading": "chūchāi",
+      "meaning": "đi công tác",
+      "example": "他明天出差。",
+      "exampleReading": "tā míngtiān chūchāi.",
+      "exampleVi": "Ngày mai anh ấy đi công tác."
+    },
+    {
+      "term": "加班",
+      "reading": "jiābān",
+      "meaning": "làm thêm giờ",
+      "example": "今天我要加班。",
+      "exampleReading": "jīntiān wǒ yào jiābān.",
+      "exampleVi": "Hôm nay tôi phải làm thêm giờ."
+    },
+    {
+      "term": "辞职",
+      "reading": "cízhí",
+      "meaning": "từ chức, nghỉ việc",
+      "example": "他辞职了。",
+      "exampleReading": "tā cízhí le.",
+      "exampleVi": "Anh ấy đã nghỉ việc."
+    },
+    {
+      "term": "部门",
+      "reading": "bùmén",
+      "meaning": "phòng ban",
+      "example": "我的部门很大。",
+      "exampleReading": "wǒ de bùmén hěn dà.",
+      "exampleVi": "Phòng ban của tôi rất lớn."
+    },
+    {
+      "term": "秘书",
+      "reading": "mìshū",
+      "meaning": "thư ký",
+      "example": "秘书很忙。",
+      "exampleReading": "mìshū hěn máng.",
+      "exampleVi": "Thư ký rất bận."
+    },
+    {
+      "term": "责任",
+      "reading": "zérèn",
+      "meaning": "trách nhiệm",
+      "example": "这是我的责任。",
+      "exampleReading": "zhè shì wǒ de zérèn.",
+      "exampleVi": "Đây là trách nhiệm của tôi."
+    },
+    {
+      "term": "合作",
+      "reading": "hézuò",
+      "meaning": "hợp tác",
+      "example": "我们合作吧。",
+      "exampleReading": "wǒmen hézuò ba.",
+      "exampleVi": "Chúng ta hợp tác đi."
+    },
+    {
+      "term": "经验",
+      "reading": "jīngyàn",
+      "meaning": "kinh nghiệm",
+      "example": "他有经验。",
+      "exampleReading": "tā yǒu jīngyàn.",
+      "exampleVi": "Anh ấy có kinh nghiệm."
+    },
+    {
+      "term": "培训",
+      "reading": "péixùn",
+      "meaning": "đào tạo, tập huấn",
+      "example": "明天有培训。",
+      "exampleReading": "míngtiān yǒu péixùn.",
+      "exampleVi": "Ngày mai có buổi đào tạo."
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "slug": "en-it-interview",
+  "language": "en",
+  "title": "Phỏng vấn IT",
+  "description": "Từ vựng hay gặp khi ứng tuyển và trao đổi về kinh nghiệm trong ngành IT.",
+  "level": "B2",
+  "topic": "Công việc IT",
+  "position": 8,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "candidate",
+      "reading": "ˈkændɪdət",
+      "meaning": "ứng viên",
+      "example": "The candidate has five years of experience.",
+      "exampleVi": "Ứng viên này có năm năm kinh nghiệm."
+    },
+    {
+      "term": "recruiter",
+      "reading": "rɪˈkrutɚ",
+      "meaning": "nhà tuyển dụng",
+      "example": "The recruiter called me about the job.",
+      "exampleVi": "Nhà tuyển dụng đã gọi cho tôi về công việc."
+    },
+    {
+      "term": "resume",
+      "reading": "ˈrɛzəmeɪ",
+      "meaning": "sơ yếu lý lịch (CV)",
+      "example": "Please send your resume in PDF format.",
+      "exampleVi": "Vui lòng gửi sơ yếu lý lịch dưới dạng PDF."
+    },
+    {
+      "term": "portfolio",
+      "reading": "pɔrtˈfoʊlioʊ",
+      "meaning": "hồ sơ dự án đã làm",
+      "example": "Add your best projects to your portfolio.",
+      "exampleVi": "Hãy thêm các dự án tốt nhất vào hồ sơ của bạn."
+    },
+    {
+      "term": "responsibility",
+      "reading": "rɪˌspɑnsəˈbɪləti",
+      "meaning": "trách nhiệm được giao",
+      "example": "My main responsibility is the payment system.",
+      "exampleVi": "Trách nhiệm chính của tôi là hệ thống thanh toán."
+    },
+    {
+      "term": "achievement",
+      "reading": "əˈtʃivmənt",
+      "meaning": "thành tích",
+      "example": "Tell me about your biggest achievement.",
+      "exampleVi": "Hãy kể cho tôi nghe về thành tích lớn nhất của bạn."
+    },
+    {
+      "term": "collaborate",
+      "reading": "kəˈlæbəreɪt",
+      "meaning": "cộng tác",
+      "example": "I like to collaborate with designers.",
+      "exampleVi": "Tôi thích cộng tác với các nhà thiết kế."
+    },
+    {
+      "term": "ownership",
+      "reading": "ˈoʊnɚʃɪp",
+      "meaning": "tinh thần chủ động, làm chủ công việc",
+      "example": "She showed strong ownership of the project.",
+      "exampleVi": "Cô ấy thể hiện tinh thần làm chủ dự án rất cao."
+    },
+    {
+      "term": "proficient",
+      "reading": "prəˈfɪʃənt",
+      "meaning": "thành thạo",
+      "example": "I am proficient in several programming languages.",
+      "exampleVi": "Tôi thành thạo nhiều ngôn ngữ lập trình."
+    },
+    {
+      "term": "mentor",
+      "reading": "ˈmɛntɔr",
+      "meaning": "người hướng dẫn, cố vấn",
+      "example": "My mentor helped me learn testing.",
+      "exampleVi": "Người hướng dẫn của tôi giúp tôi học cách kiểm thử."
+    },
+    {
+      "term": "initiative",
+      "reading": "ɪˈnɪʃətɪv",
+      "meaning": "sự chủ động, sáng kiến",
+      "example": "He took the initiative to fix the process.",
+      "exampleVi": "Anh ấy chủ động cải tiến quy trình."
+    },
+    {
+      "term": "trade-off",
+      "reading": "ˈtreɪdɔf",
+      "meaning": "sự đánh đổi",
+      "example": "Speed is a trade-off with accuracy here.",
+      "exampleVi": "Ở đây tốc độ phải đánh đổi với độ chính xác."
+    },
+    {
+      "term": "scalable",
+      "reading": "ˈskeɪləbəl",
+      "meaning": "có thể mở rộng quy mô",
+      "example": "We need a scalable design for growth.",
+      "exampleVi": "Chúng tôi cần một thiết kế có thể mở rộng khi tăng trưởng."
+    },
+    {
+      "term": "assumption",
+      "reading": "əˈsʌmpʃən",
+      "meaning": "giả định",
+      "example": "That assumption was wrong, so we changed the plan.",
+      "exampleVi": "Giả định đó sai nên chúng tôi đã đổi kế hoạch."
+    },
+    {
+      "term": "requirement",
+      "reading": "rɪˈkwaɪɚmənt",
+      "meaning": "yêu cầu (kỹ thuật, công việc)",
+      "example": "What are the requirements for this role?",
+      "exampleVi": "Vị trí này có những yêu cầu gì?"
+    },
+    {
+      "term": "onboarding",
+      "reading": "ˈɑnbɔrdɪŋ",
+      "meaning": "quá trình hội nhập nhân viên mới",
+      "example": "The onboarding takes two weeks.",
+      "exampleVi": "Quá trình hội nhập mất hai tuần."
+    },
+    {
+      "term": "probation",
+      "reading": "proʊˈbeɪʃən",
+      "meaning": "thời gian thử việc",
+      "example": "The probation period is three months.",
+      "exampleVi": "Thời gian thử việc là ba tháng."
+    },
+    {
+      "term": "referral",
+      "reading": "rɪˈfɝəl",
+      "meaning": "người được giới thiệu vào làm",
+      "example": "Most of our hires come from referrals.",
+      "exampleVi": "Phần lớn nhân viên mới của chúng tôi do người quen giới thiệu."
+    },
+    {
+      "term": "hiring manager",
+      "reading": "ˈhaɪrɪŋ ˈmænɪdʒɚ",
+      "meaning": "quản lý phụ trách tuyển dụng",
+      "example": "The hiring manager will call you tomorrow.",
+      "exampleVi": "Quản lý tuyển dụng sẽ gọi cho bạn vào ngày mai."
+    },
+    {
+      "term": "track record",
+      "reading": "ˈtræk ˈrɛkɚd",
+      "meaning": "thành tích đã chứng minh",
+      "example": "She has a strong track record in delivery.",
+      "exampleVi": "Cô ấy có thành tích rất tốt trong việc hoàn thành dự án."
+    },
+    {
+      "term": "adapt",
+      "reading": "əˈdæpt",
+      "meaning": "thích nghi",
+      "example": "I adapt quickly to new tools.",
+      "exampleVi": "Tôi thích nghi nhanh với công cụ mới."
+    },
+    {
+      "term": "challenge",
+      "reading": "ˈtʃælɪndʒ",
+      "meaning": "thử thách, khó khăn lớn",
+      "example": "The hardest challenge was the old database.",
+      "exampleVi": "Thử thách khó nhất là cơ sở dữ liệu cũ."
+    },
+    {
+      "term": "notice period",
+      "reading": "ˈnoʊtɪs ˈpɪriəd",
+      "meaning": "thời gian báo trước khi nghỉ việc",
+      "example": "My notice period is one month.",
+      "exampleVi": "Thời gian báo trước khi nghỉ việc của tôi là một tháng."
+    },
+    {
+      "term": "background",
+      "reading": "ˈbækɡraʊnd",
+      "meaning": "nền tảng, quá trình học và làm",
+      "example": "My background is in computer science.",
+      "exampleVi": "Nền tảng của tôi là khoa học máy tính."
+    },
+    {
+      "term": "career",
+      "reading": "kəˈrɪr",
+      "meaning": "sự nghiệp",
+      "example": "I want to grow my career in data.",
+      "exampleVi": "Tôi muốn phát triển sự nghiệp trong lĩnh vực dữ liệu."
+    }
+  ]
+}

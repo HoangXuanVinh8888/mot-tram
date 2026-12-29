@@ -1,0 +1,212 @@
+{
+  "slug": "zh-hsk2-truong-lop-cong-viec",
+  "language": "zh",
+  "title": "HSK2: Trường lớp và công việc",
+  "description": "Từ về lớp học, bài tập, thi cử và môi trường làm việc.",
+  "level": "HSK2",
+  "topic": "Trường lớp, công việc",
+  "position": 9,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "上课",
+      "reading": "shàngkè",
+      "meaning": "vào lớp, học",
+      "example": "我们八点上课。",
+      "exampleReading": "wǒmen bā diǎn shàngkè.",
+      "exampleVi": "Chúng tôi vào lớp lúc tám giờ."
+    },
+    {
+      "term": "下课",
+      "reading": "xiàkè",
+      "meaning": "tan học",
+      "example": "十点下课。",
+      "exampleReading": "shí diǎn xiàkè.",
+      "exampleVi": "Mười giờ tan học."
+    },
+    {
+      "term": "作业",
+      "reading": "zuòyè",
+      "meaning": "bài tập về nhà",
+      "example": "我做完作业了。",
+      "exampleReading": "wǒ zuò wán zuòyè le.",
+      "exampleVi": "Tôi đã làm xong bài tập."
+    },
+    {
+      "term": "考试",
+      "reading": "kǎoshì",
+      "meaning": "bài kiểm tra, thi",
+      "example": "明天有考试。",
+      "exampleReading": "míngtiān yǒu kǎoshì.",
+      "exampleVi": "Ngày mai có bài kiểm tra."
+    },
+    {
+      "term": "问题",
+      "reading": "wèntí",
+      "meaning": "câu hỏi, vấn đề",
+      "example": "这个问题很难。",
+      "exampleReading": "zhège wèntí hěn nán.",
+      "exampleVi": "Câu hỏi này rất khó."
+    },
+    {
+      "term": "笔",
+      "reading": "bǐ",
+      "meaning": "bút",
+      "example": "我有一支笔。",
+      "exampleReading": "wǒ yǒu yī zhī bǐ.",
+      "exampleVi": "Tôi có một cây bút."
+    },
+    {
+      "term": "本子",
+      "reading": "běnzi",
+      "meaning": "vở, sổ tay",
+      "example": "这个本子是我的。",
+      "exampleReading": "zhège běnzi shì wǒ de.",
+      "exampleVi": "Quyển vở này là của tôi."
+    },
+    {
+      "term": "黑板",
+      "reading": "hēibǎn",
+      "meaning": "bảng đen",
+      "example": "老师在黑板上写字。",
+      "exampleReading": "lǎoshī zài hēibǎn shàng xiě zì.",
+      "exampleVi": "Thầy giáo viết chữ lên bảng."
+    },
+    {
+      "term": "教室",
+      "reading": "jiàoshì",
+      "meaning": "phòng học",
+      "example": "我们在教室里。",
+      "exampleReading": "wǒmen zài jiàoshì lǐ.",
+      "exampleVi": "Chúng tôi đang ở trong phòng học."
+    },
+    {
+      "term": "课本",
+      "reading": "kèběn",
+      "meaning": "sách giáo khoa",
+      "example": "我的课本很新。",
+      "exampleReading": "wǒ de kèběn hěn xīn.",
+      "exampleVi": "Sách giáo khoa của tôi rất mới."
+    },
+    {
+      "term": "汉字",
+      "reading": "Hànzì",
+      "meaning": "chữ Hán",
+      "example": "我学汉字。",
+      "exampleReading": "wǒ xué Hànzì.",
+      "exampleVi": "Tôi học chữ Hán."
+    },
+    {
+      "term": "工作",
+      "reading": "gōngzuò",
+      "meaning": "công việc, làm việc",
+      "example": "我在公司工作。",
+      "exampleReading": "wǒ zài gōngsī gōngzuò.",
+      "exampleVi": "Tôi làm việc ở công ty."
+    },
+    {
+      "term": "公司",
+      "reading": "gōngsī",
+      "meaning": "công ty",
+      "example": "我的公司很大。",
+      "exampleReading": "wǒ de gōngsī hěn dà.",
+      "exampleVi": "Công ty của tôi rất lớn."
+    },
+    {
+      "term": "办公室",
+      "reading": "bàngōngshì",
+      "meaning": "văn phòng",
+      "example": "办公室在那里。",
+      "exampleReading": "bàngōngshì zài nàlǐ.",
+      "exampleVi": "Văn phòng ở đằng kia."
+    },
+    {
+      "term": "经理",
+      "reading": "jīnglǐ",
+      "meaning": "giám đốc, quản lý",
+      "example": "经理今天来。",
+      "exampleReading": "jīnglǐ jīntiān lái.",
+      "exampleVi": "Giám đốc hôm nay đến."
+    },
+    {
+      "term": "老板",
+      "reading": "lǎobǎn",
+      "meaning": "ông chủ",
+      "example": "老板在吗？",
+      "exampleReading": "lǎobǎn zài ma?",
+      "exampleVi": "Ông chủ có ở đó không?"
+    },
+    {
+      "term": "同事",
+      "reading": "tóngshì",
+      "meaning": "đồng nghiệp",
+      "example": "我的同事很好。",
+      "exampleReading": "wǒ de tóngshì hěn hǎo.",
+      "exampleVi": "Đồng nghiệp của tôi rất tốt."
+    },
+    {
+      "term": "上班",
+      "reading": "shàngbān",
+      "meaning": "đi làm",
+      "example": "我每天上班。",
+      "exampleReading": "wǒ měitiān shàngbān.",
+      "exampleVi": "Hằng ngày tôi đi làm."
+    },
+    {
+      "term": "下班",
+      "reading": "xiàbān",
+      "meaning": "tan làm",
+      "example": "我六点下班。",
+      "exampleReading": "wǒ liù diǎn xiàbān.",
+      "exampleVi": "Tôi tan làm lúc sáu giờ."
+    },
+    {
+      "term": "请假",
+      "reading": "qǐngjià",
+      "meaning": "xin nghỉ phép",
+      "example": "我想请假。",
+      "exampleReading": "wǒ xiǎng qǐngjià.",
+      "exampleVi": "Tôi muốn xin nghỉ phép."
+    },
+    {
+      "term": "工资",
+      "reading": "gōngzī",
+      "meaning": "lương",
+      "example": "工资很高。",
+      "exampleReading": "gōngzī hěn gāo.",
+      "exampleVi": "Lương rất cao."
+    },
+    {
+      "term": "努力",
+      "reading": "nǔlì",
+      "meaning": "cố gắng",
+      "example": "你要努力学习。",
+      "exampleReading": "nǐ yào nǔlì xuéxí.",
+      "exampleVi": "Bạn phải cố gắng học tập."
+    },
+    {
+      "term": "认真",
+      "reading": "rènzhēn",
+      "meaning": "nghiêm túc, chăm chỉ",
+      "example": "他工作很认真。",
+      "exampleReading": "tā gōngzuò hěn rènzhēn.",
+      "exampleVi": "Anh ấy làm việc rất nghiêm túc."
+    },
+    {
+      "term": "答案",
+      "reading": "dá'àn",
+      "meaning": "đáp án",
+      "example": "这个答案对吗？",
+      "exampleReading": "zhège dá'àn duì ma?",
+      "exampleVi": "Đáp án này đúng không?"
+    },
+    {
+      "term": "会议",
+      "reading": "huìyì",
+      "meaning": "cuộc họp",
+      "example": "会议在下午。",
+      "exampleReading": "huìyì zài xiàwǔ.",
+      "exampleVi": "Cuộc họp diễn ra vào buổi chiều."
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "slug": "en-it-meetings",
+  "language": "en",
+  "title": "Họp nhóm IT",
+  "description": "Từ vựng dùng trong các buổi họp, báo cáo tiến độ và giao việc.",
+  "level": "B1",
+  "topic": "Công việc IT",
+  "position": 7,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "agenda",
+      "reading": "əˈdʒɛndə",
+      "meaning": "chương trình họp",
+      "example": "Let's review the agenda before we start.",
+      "exampleVi": "Hãy xem lại chương trình họp trước khi bắt đầu."
+    },
+    {
+      "term": "stand-up",
+      "reading": "ˈstændʌp",
+      "meaning": "buổi họp đứng ngắn hằng ngày",
+      "example": "Our daily stand-up starts at nine.",
+      "exampleVi": "Buổi họp đứng hằng ngày của chúng tôi bắt đầu lúc chín giờ."
+    },
+    {
+      "term": "sprint",
+      "reading": "sprɪnt",
+      "meaning": "chu kỳ làm việc ngắn (sprint)",
+      "example": "We finish three tasks this sprint.",
+      "exampleVi": "Chu kỳ này chúng tôi hoàn thành ba công việc."
+    },
+    {
+      "term": "action item",
+      "reading": "ˈækʃən ˈaɪtəm",
+      "meaning": "việc cần làm sau cuộc họp",
+      "example": "Each action item needs one owner.",
+      "exampleVi": "Mỗi việc cần làm phải có một người phụ trách."
+    },
+    {
+      "term": "follow up",
+      "reading": "ˈfɑloʊ ʌp",
+      "meaning": "theo dõi, liên hệ lại",
+      "example": "I will follow up with the client tomorrow.",
+      "exampleVi": "Ngày mai tôi sẽ liên hệ lại với khách hàng."
+    },
+    {
+      "term": "attendee",
+      "reading": "əˌtɛnˈdi",
+      "meaning": "người tham dự",
+      "example": "Every attendee should join on time.",
+      "exampleVi": "Mọi người tham dự nên vào họp đúng giờ."
+    },
+    {
+      "term": "facilitator",
+      "reading": "fəˈsɪlɪteɪtɚ",
+      "meaning": "người điều phối cuộc họp",
+      "example": "The facilitator keeps the meeting on track.",
+      "exampleVi": "Người điều phối giữ cho cuộc họp đi đúng hướng."
+    },
+    {
+      "term": "status update",
+      "reading": "ˈsteɪtəs ˈʌpdeɪt",
+      "meaning": "báo cáo tiến độ",
+      "example": "Please give a short status update.",
+      "exampleVi": "Vui lòng báo cáo tiến độ ngắn gọn."
+    },
+    {
+      "term": "blocker",
+      "reading": "ˈblɑkɚ",
+      "meaning": "việc đang bị chặn, cản tiến độ",
+      "example": "Tell us about any blockers today.",
+      "exampleVi": "Hôm nay hãy cho chúng tôi biết về những việc đang bị chặn."
+    },
+    {
+      "term": "demo",
+      "reading": "ˈdɛmoʊ",
+      "meaning": "buổi trình diễn sản phẩm",
+      "example": "We will show a demo of the new feature.",
+      "exampleVi": "Chúng tôi sẽ trình diễn tính năng mới."
+    },
+    {
+      "term": "roadmap",
+      "reading": "ˈroʊdmæp",
+      "meaning": "lộ trình sản phẩm",
+      "example": "The roadmap shows our goals for next year.",
+      "exampleVi": "Lộ trình cho thấy mục tiêu của chúng tôi năm sau."
+    },
+    {
+      "term": "reschedule",
+      "reading": "riˈskɛdʒul",
+      "meaning": "dời lịch",
+      "example": "Can we reschedule the call to Monday?",
+      "exampleVi": "Chúng ta có thể dời cuộc gọi sang thứ Hai không?"
+    },
+    {
+      "term": "stakeholder",
+      "reading": "ˈsteɪkhoʊldɚ",
+      "meaning": "bên liên quan",
+      "example": "All stakeholders need the final report.",
+      "exampleVi": "Mọi bên liên quan đều cần báo cáo cuối cùng."
+    },
+    {
+      "term": "takeaway",
+      "reading": "ˈteɪkəweɪ",
+      "meaning": "điểm chính rút ra",
+      "example": "What is the main takeaway from today?",
+      "exampleVi": "Điểm chính rút ra từ hôm nay là gì?"
+    },
+    {
+      "term": "brainstorm",
+      "reading": "ˈbreɪnstɔrm",
+      "meaning": "động não, nghĩ ý tưởng cùng nhau",
+      "example": "Let's brainstorm ideas for the new logo.",
+      "exampleVi": "Hãy cùng động não ý tưởng cho logo mới."
+    },
+    {
+      "term": "meeting notes",
+      "reading": "ˈmitɪŋ noʊts",
+      "meaning": "biên bản họp",
+      "example": "Send the meeting notes to everyone.",
+      "exampleVi": "Gửi biên bản họp cho mọi người."
+    },
+    {
+      "term": "dependency",
+      "reading": "dɪˈpɛndənsi",
+      "meaning": "sự phụ thuộc giữa các công việc",
+      "example": "This task has a dependency on the API team.",
+      "exampleVi": "Công việc này phụ thuộc vào nhóm API."
+    },
+    {
+      "term": "handover",
+      "reading": "ˈhændoʊvɚ",
+      "meaning": "bàn giao công việc",
+      "example": "The handover to the support team is tomorrow.",
+      "exampleVi": "Việc bàn giao cho nhóm hỗ trợ là vào ngày mai."
+    },
+    {
+      "term": "bandwidth",
+      "reading": "ˈbændwɪdθ",
+      "meaning": "thời gian và sức làm thêm việc",
+      "example": "I don't have the bandwidth for another project.",
+      "exampleVi": "Tôi không còn sức để làm thêm một dự án nữa."
+    },
+    {
+      "term": "reminder",
+      "reading": "rɪˈmaɪndɚ",
+      "meaning": "lời nhắc",
+      "example": "Send a reminder before the video call.",
+      "exampleVi": "Gửi lời nhắc trước cuộc gọi video."
+    },
+    {
+      "term": "video call",
+      "reading": "ˈvɪdioʊ kɔl",
+      "meaning": "cuộc gọi video",
+      "example": "Let's move this to a video call.",
+      "exampleVi": "Hãy chuyển việc này sang cuộc gọi video."
+    },
+    {
+      "term": "slide",
+      "reading": "slaɪd",
+      "meaning": "trang trình chiếu",
+      "example": "Please update the slides before the review.",
+      "exampleVi": "Vui lòng cập nhật các trang trình chiếu trước buổi duyệt."
+    },
+    {
+      "term": "recap",
+      "reading": "ˈriˌkæp",
+      "meaning": "tóm tắt lại",
+      "example": "Let me recap the main decisions.",
+      "exampleVi": "Để tôi tóm tắt lại các quyết định chính."
+    },
+    {
+      "term": "one-on-one",
+      "reading": "ˈwʌn ɑn ˈwʌn",
+      "meaning": "buổi trao đổi riêng một-một",
+      "example": "I have a one-on-one with my manager today.",
+      "exampleVi": "Hôm nay tôi có buổi trao đổi riêng với quản lý."
+    },
+    {
+      "term": "kickoff",
+      "reading": "ˈkɪkɔf",
+      "meaning": "buổi khởi động dự án",
+      "example": "The kickoff meeting is at ten o'clock.",
+      "exampleVi": "Buổi khởi động dự án diễn ra lúc mười giờ."
+    }
+  ]
+}

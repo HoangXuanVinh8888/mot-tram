@@ -1,0 +1,187 @@
+{
+  "slug": "en-it-git-teamwork",
+  "language": "en",
+  "title": "Mã nguồn và làm việc nhóm",
+  "description": "Từ vựng về kho mã, nhánh và cách đội lập trình làm việc cùng nhau.",
+  "level": "B1",
+  "topic": "Công việc IT",
+  "position": 4,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "repository",
+      "reading": "rɪˈpɑzɪtɔri",
+      "meaning": "kho mã nguồn",
+      "example": "Clone the repository to your laptop first.",
+      "exampleVi": "Hãy sao chép kho mã về laptop trước."
+    },
+    {
+      "term": "commit",
+      "reading": "kəˈmɪt",
+      "meaning": "lưu thay đổi vào kho mã",
+      "example": "Write a short message for each commit.",
+      "exampleVi": "Viết một thông điệp ngắn cho mỗi lần commit."
+    },
+    {
+      "term": "branch",
+      "reading": "ˈbræntʃ",
+      "meaning": "nhánh mã",
+      "example": "Create a new branch for this feature.",
+      "exampleVi": "Tạo một nhánh mới cho tính năng này."
+    },
+    {
+      "term": "merge",
+      "reading": "mɝdʒ",
+      "meaning": "gộp nhánh",
+      "example": "Please merge your branch after the review.",
+      "exampleVi": "Hãy gộp nhánh của bạn sau khi được duyệt."
+    },
+    {
+      "term": "pull request",
+      "reading": "ˈpʊl rɪˈkwɛst",
+      "meaning": "yêu cầu gộp mã",
+      "example": "Open a pull request when your code is ready.",
+      "exampleVi": "Mở yêu cầu gộp mã khi code đã sẵn sàng."
+    },
+    {
+      "term": "conflict",
+      "reading": "ˈkɑnflɪkt",
+      "meaning": "xung đột khi gộp mã",
+      "example": "I fixed the conflict in the config file.",
+      "exampleVi": "Tôi đã sửa xung đột trong tệp cấu hình."
+    },
+    {
+      "term": "clone",
+      "reading": "kloʊn",
+      "meaning": "sao chép kho mã về máy",
+      "example": "Clone the project before you start coding.",
+      "exampleVi": "Sao chép dự án về trước khi bắt đầu viết code."
+    },
+    {
+      "term": "push",
+      "reading": "pʊʃ",
+      "meaning": "đẩy code lên kho chung",
+      "example": "Push your changes before lunch.",
+      "exampleVi": "Đẩy các thay đổi của bạn lên trước bữa trưa."
+    },
+    {
+      "term": "pull",
+      "reading": "pʊl",
+      "meaning": "kéo code mới về máy",
+      "example": "Pull the latest changes every morning.",
+      "exampleVi": "Mỗi sáng hãy kéo những thay đổi mới nhất về."
+    },
+    {
+      "term": "review",
+      "reading": "rɪˈvju",
+      "meaning": "duyệt, đánh giá code",
+      "example": "Ask a teammate to review your code.",
+      "exampleVi": "Nhờ một đồng đội duyệt code của bạn."
+    },
+    {
+      "term": "approve",
+      "reading": "əˈpruv",
+      "meaning": "phê duyệt",
+      "example": "Our lead must approve every pull request.",
+      "exampleVi": "Trưởng nhóm phải phê duyệt mọi yêu cầu gộp mã."
+    },
+    {
+      "term": "revert",
+      "reading": "rɪˈvɝt",
+      "meaning": "hoàn tác thay đổi",
+      "example": "Revert the commit if the app crashes.",
+      "exampleVi": "Hoàn tác lần commit nếu ứng dụng bị sập."
+    },
+    {
+      "term": "tag",
+      "reading": "tæɡ",
+      "meaning": "thẻ đánh dấu phiên bản",
+      "example": "Add a tag for version 2.0.",
+      "exampleVi": "Thêm thẻ đánh dấu cho phiên bản 2.0."
+    },
+    {
+      "term": "release",
+      "reading": "rɪˈlis",
+      "meaning": "bản phát hành",
+      "example": "The new release goes live on Friday.",
+      "exampleVi": "Bản phát hành mới sẽ chạy chính thức vào thứ Sáu."
+    },
+    {
+      "term": "fork",
+      "reading": "fɔrk",
+      "meaning": "sao chép kho để tự thử nghiệm",
+      "example": "Fork the repository to try your idea.",
+      "exampleVi": "Tạo fork của kho mã để thử ý tưởng của bạn."
+    },
+    {
+      "term": "stash",
+      "reading": "stæʃ",
+      "meaning": "cất tạm thay đổi",
+      "example": "Stash your changes before you switch branches.",
+      "exampleVi": "Cất tạm thay đổi trước khi chuyển nhánh."
+    },
+    {
+      "term": "main branch",
+      "reading": "ˈmeɪn ˈbræntʃ",
+      "meaning": "nhánh chính",
+      "example": "Keep the main branch always working.",
+      "exampleVi": "Luôn giữ cho nhánh chính chạy được."
+    },
+    {
+      "term": "version control",
+      "reading": "ˈvɝʒən kənˈtroʊl",
+      "meaning": "quản lý phiên bản mã",
+      "example": "Version control keeps every change saved.",
+      "exampleVi": "Quản lý phiên bản giữ lại mọi thay đổi."
+    },
+    {
+      "term": "diff",
+      "reading": "dɪf",
+      "meaning": "so sánh các thay đổi",
+      "example": "Check the diff before you commit.",
+      "exampleVi": "Xem phần so sánh trước khi commit."
+    },
+    {
+      "term": "readme",
+      "reading": "ˈridmi",
+      "meaning": "tệp hướng dẫn của dự án",
+      "example": "Read the readme before you install it.",
+      "exampleVi": "Đọc tệp hướng dẫn trước khi cài đặt."
+    },
+    {
+      "term": "deploy",
+      "reading": "dɪˈplɔɪ",
+      "meaning": "triển khai lên máy chủ",
+      "example": "We deploy the app every Thursday.",
+      "exampleVi": "Chúng tôi triển khai ứng dụng mỗi thứ Năm."
+    },
+    {
+      "term": "hotfix",
+      "reading": "ˈhɑtfɪks",
+      "meaning": "bản vá khẩn cấp",
+      "example": "We need a hotfix for the login page.",
+      "exampleVi": "Chúng tôi cần một bản vá khẩn cho trang đăng nhập."
+    },
+    {
+      "term": "codebase",
+      "reading": "ˈkoʊdbeɪs",
+      "meaning": "toàn bộ mã của dự án",
+      "example": "The codebase is getting too big.",
+      "exampleVi": "Toàn bộ mã của dự án đang quá lớn."
+    },
+    {
+      "term": "contributor",
+      "reading": "kənˈtrɪbjətɚ",
+      "meaning": "người đóng góp",
+      "example": "New contributors should read the guide first.",
+      "exampleVi": "Người đóng góp mới nên đọc hướng dẫn trước."
+    },
+    {
+      "term": "changelog",
+      "reading": "ˈtʃeɪndʒlɔɡ",
+      "meaning": "nhật ký thay đổi",
+      "example": "Update the changelog for each release.",
+      "exampleVi": "Cập nhật nhật ký thay đổi cho mỗi bản phát hành."
+    }
+  ]
+}

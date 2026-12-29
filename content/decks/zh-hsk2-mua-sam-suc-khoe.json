@@ -1,0 +1,215 @@
+{
+  "slug": "zh-hsk2-mua-sam-suc-khoe",
+  "language": "zh",
+  "title": "HSK2: Mua sắm và sức khỏe",
+  "description": "Từ về giá cả khi mua đồ, cơ thể và khi bị bệnh.",
+  "level": "HSK2",
+  "topic": "Mua sắm, sức khỏe",
+  "position": 8,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "卖",
+      "reading": "mài",
+      "meaning": "bán",
+      "example": "这家店卖水果。",
+      "exampleReading": "zhè jiā diàn mài shuǐguǒ.",
+      "exampleVi": "Cửa hàng này bán trái cây."
+    },
+    {
+      "term": "贵",
+      "reading": "guì",
+      "meaning": "đắt",
+      "example": "这个苹果很贵。",
+      "exampleReading": "zhège píngguǒ hěn guì.",
+      "exampleVi": "Quả táo này rất đắt."
+    },
+    {
+      "term": "便宜",
+      "reading": "piányi",
+      "meaning": "rẻ",
+      "example": "这个菜很便宜。",
+      "exampleReading": "zhège cài hěn piányi.",
+      "exampleVi": "Món ăn này rất rẻ."
+    },
+    {
+      "term": "钱",
+      "reading": "qián",
+      "meaning": "tiền",
+      "example": "你有钱吗？",
+      "exampleReading": "nǐ yǒu qián ma?",
+      "exampleVi": "Bạn có tiền không?",
+      "emoji": "💰"
+    },
+    {
+      "term": "超市",
+      "reading": "chāoshì",
+      "meaning": "siêu thị",
+      "example": "我去超市买水果。",
+      "exampleReading": "wǒ qù chāoshì mǎi shuǐguǒ.",
+      "exampleVi": "Tôi đi siêu thị mua trái cây."
+    },
+    {
+      "term": "斤",
+      "reading": "jīn",
+      "meaning": "cân (nửa kilogram)",
+      "example": "我买两斤苹果。",
+      "exampleReading": "wǒ mǎi liǎng jīn píngguǒ.",
+      "exampleVi": "Tôi mua hai cân táo."
+    },
+    {
+      "term": "件",
+      "reading": "jiàn",
+      "meaning": "cái (lượng từ cho quần áo, đồ vật)",
+      "example": "我买一件衣服。",
+      "exampleReading": "wǒ mǎi yī jiàn yīfu.",
+      "exampleVi": "Tôi mua một bộ quần áo."
+    },
+    {
+      "term": "块",
+      "reading": "kuài",
+      "meaning": "đồng (tiền), cục",
+      "example": "这个苹果五块钱。",
+      "exampleReading": "zhège píngguǒ wǔ kuài qián.",
+      "exampleVi": "Quả táo này giá năm đồng."
+    },
+    {
+      "term": "元",
+      "reading": "yuán",
+      "meaning": "nguyên (đơn vị tiền)",
+      "example": "这本书十元。",
+      "exampleReading": "zhè běn shū shí yuán.",
+      "exampleVi": "Quyển sách này giá mười nguyên."
+    },
+    {
+      "term": "价格",
+      "reading": "jiàgé",
+      "meaning": "giá cả",
+      "example": "这个价格很好。",
+      "exampleReading": "zhège jiàgé hěn hǎo.",
+      "exampleVi": "Giá này rất hợp lý."
+    },
+    {
+      "term": "健康",
+      "reading": "jiànkāng",
+      "meaning": "khỏe mạnh",
+      "example": "爷爷身体很健康。",
+      "exampleReading": "yéye shēntǐ hěn jiànkāng.",
+      "exampleVi": "Ông rất khỏe mạnh."
+    },
+    {
+      "term": "身体",
+      "reading": "shēntǐ",
+      "meaning": "cơ thể, sức khỏe",
+      "example": "你的身体好吗？",
+      "exampleReading": "nǐ de shēntǐ hǎo ma?",
+      "exampleVi": "Sức khỏe của bạn có tốt không?"
+    },
+    {
+      "term": "眼睛",
+      "reading": "yǎnjing",
+      "meaning": "mắt",
+      "example": "我的眼睛很大。",
+      "exampleReading": "wǒ de yǎnjing hěn dà.",
+      "exampleVi": "Mắt tôi rất to.",
+      "emoji": "👀"
+    },
+    {
+      "term": "手",
+      "reading": "shǒu",
+      "meaning": "tay",
+      "example": "我的手很冷。",
+      "exampleReading": "wǒ de shǒu hěn lěng.",
+      "exampleVi": "Tay tôi rất lạnh.",
+      "emoji": "✋"
+    },
+    {
+      "term": "头",
+      "reading": "tóu",
+      "meaning": "đầu",
+      "example": "我的头很疼。",
+      "exampleReading": "wǒ de tóu hěn téng.",
+      "exampleVi": "Đầu tôi rất đau."
+    },
+    {
+      "term": "药",
+      "reading": "yào",
+      "meaning": "thuốc",
+      "example": "我想吃药。",
+      "exampleReading": "wǒ xiǎng chī yào.",
+      "exampleVi": "Tôi muốn uống thuốc."
+    },
+    {
+      "term": "医生",
+      "reading": "yīshēng",
+      "meaning": "bác sĩ",
+      "example": "医生在医院。",
+      "exampleReading": "yīshēng zài yīyuàn.",
+      "exampleVi": "Bác sĩ ở bệnh viện."
+    },
+    {
+      "term": "病",
+      "reading": "bìng",
+      "meaning": "bệnh, ốm",
+      "example": "妈妈病了，在家。",
+      "exampleReading": "māma bìng le, zài jiā.",
+      "exampleVi": "Mẹ bị ốm, đang ở nhà."
+    },
+    {
+      "term": "生病",
+      "reading": "shēngbìng",
+      "meaning": "bị ốm",
+      "example": "我昨天生病了。",
+      "exampleReading": "wǒ zuótiān shēngbìng le.",
+      "exampleVi": "Hôm qua tôi bị ốm."
+    },
+    {
+      "term": "感冒",
+      "reading": "gǎnmào",
+      "meaning": "cảm lạnh, cảm cúm",
+      "example": "我昨天感冒了。",
+      "exampleReading": "wǒ zuótiān gǎnmào le.",
+      "exampleVi": "Hôm qua tôi bị cảm."
+    },
+    {
+      "term": "咳嗽",
+      "reading": "késou",
+      "meaning": "ho",
+      "example": "他咳嗽了一天。",
+      "exampleReading": "tā késou le yītiān.",
+      "exampleVi": "Anh ấy ho suốt cả ngày."
+    },
+    {
+      "term": "疼",
+      "reading": "téng",
+      "meaning": "đau",
+      "example": "我的脚疼。",
+      "exampleReading": "wǒ de jiǎo téng.",
+      "exampleVi": "Chân tôi đau."
+    },
+    {
+      "term": "休息",
+      "reading": "xiūxi",
+      "meaning": "nghỉ ngơi",
+      "example": "我们休息吧。",
+      "exampleReading": "wǒmen xiūxi ba.",
+      "exampleVi": "Chúng ta nghỉ ngơi đi."
+    },
+    {
+      "term": "运动",
+      "reading": "yùndòng",
+      "meaning": "vận động, thể thao",
+      "example": "我每天运动。",
+      "exampleReading": "wǒ měitiān yùndòng.",
+      "exampleVi": "Mỗi ngày tôi đều vận động."
+    },
+    {
+      "term": "肚子",
+      "reading": "dùzi",
+      "meaning": "bụng",
+      "example": "我的肚子饿了。",
+      "exampleReading": "wǒ de dùzi è le.",
+      "exampleVi": "Bụng tôi đói rồi."
+    }
+  ]
+}

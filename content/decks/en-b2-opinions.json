@@ -1,0 +1,187 @@
+{
+  "slug": "en-b2-opinions",
+  "language": "en",
+  "title": "Quan điểm",
+  "description": "Cách nêu, bày tỏ và phản biện ý kiến một cách lịch sự.",
+  "level": "B2",
+  "topic": "Quan điểm",
+  "position": 15,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "perspective",
+      "reading": "pɚˈspɛktɪv",
+      "meaning": "góc nhìn",
+      "example": "From my perspective, the plan is too risky.",
+      "exampleVi": "Theo góc nhìn của tôi, kế hoạch này quá rủi ro."
+    },
+    {
+      "term": "bias",
+      "reading": "ˈbaɪəs",
+      "meaning": "thiên kiến",
+      "example": "Try to avoid bias when you judge people.",
+      "exampleVi": "Hãy cố tránh thiên kiến khi đánh giá người khác."
+    },
+    {
+      "term": "reasonable",
+      "reading": "ˈriznəbəl",
+      "meaning": "hợp lý",
+      "example": "That sounds like a reasonable answer.",
+      "exampleVi": "Câu trả lời đó nghe có vẻ hợp lý."
+    },
+    {
+      "term": "valid",
+      "reading": "ˈvælɪd",
+      "meaning": "có cơ sở, đúng đắn",
+      "example": "Your point is valid, but the cost is high.",
+      "exampleVi": "Ý của bạn có cơ sở, nhưng chi phí thì cao."
+    },
+    {
+      "term": "persuade",
+      "reading": "pɚˈsweɪd",
+      "meaning": "thuyết phục (làm ai đồng ý)",
+      "example": "I tried to persuade him to stay.",
+      "exampleVi": "Tôi đã cố thuyết phục anh ấy ở lại."
+    },
+    {
+      "term": "concern",
+      "reading": "kənˈsɝn",
+      "meaning": "mối lo ngại",
+      "example": "My main concern is the budget.",
+      "exampleVi": "Mối lo chính của tôi là ngân sách."
+    },
+    {
+      "term": "criticize",
+      "reading": "ˈkrɪtɪsaɪz",
+      "meaning": "chỉ trích, phê bình",
+      "example": "Do not criticize ideas before you hear them.",
+      "exampleVi": "Đừng chê ý tưởng khi chưa nghe hết."
+    },
+    {
+      "term": "evaluate",
+      "reading": "ɪˈvæljueɪt",
+      "meaning": "đánh giá",
+      "example": "We need time to evaluate the options.",
+      "exampleVi": "Chúng ta cần thời gian để đánh giá các lựa chọn."
+    },
+    {
+      "term": "convince",
+      "reading": "kənˈvɪns",
+      "meaning": "làm cho tin, làm cho đồng ý",
+      "example": "She could not convince her parents.",
+      "exampleVi": "Cô ấy không thể thuyết phục được bố mẹ."
+    },
+    {
+      "term": "justify",
+      "reading": "ˈdʒʌstɪfaɪ",
+      "meaning": "biện minh, giải thích lý do",
+      "example": "Can you justify this expensive choice?",
+      "exampleVi": "Bạn có thể giải thích lý do chọn phương án đắt tiền này không?"
+    },
+    {
+      "term": "reluctant",
+      "reading": "rɪˈlʌktənt",
+      "meaning": "miễn cưỡng",
+      "example": "I was reluctant to change my plan.",
+      "exampleVi": "Tôi miễn cưỡng thay đổi kế hoạch."
+    },
+    {
+      "term": "prefer",
+      "reading": "prɪˈfɝ",
+      "meaning": "thích hơn",
+      "example": "I prefer tea to coffee.",
+      "exampleVi": "Tôi thích trà hơn cà phê."
+    },
+    {
+      "term": "disagree",
+      "reading": "ˌdɪsəˈɡri",
+      "meaning": "không đồng ý",
+      "example": "I disagree with your main point.",
+      "exampleVi": "Tôi không đồng ý với luận điểm chính của bạn."
+    },
+    {
+      "term": "assume",
+      "reading": "əˈsum",
+      "meaning": "cho rằng, mặc định",
+      "example": "Don't assume that everyone agrees.",
+      "exampleVi": "Đừng mặc định rằng ai cũng đồng ý."
+    },
+    {
+      "term": "doubt",
+      "reading": "daʊt",
+      "meaning": "nghi ngờ",
+      "example": "I doubt that this plan will work.",
+      "exampleVi": "Tôi nghi rằng kế hoạch này sẽ không hiệu quả."
+    },
+    {
+      "term": "claim",
+      "reading": "kleɪm",
+      "meaning": "khẳng định, tuyên bố",
+      "example": "He claims the data is wrong.",
+      "exampleVi": "Anh ấy khẳng định dữ liệu bị sai."
+    },
+    {
+      "term": "overall",
+      "reading": "ˌoʊvɚˈɔl",
+      "meaning": "nhìn chung",
+      "example": "Overall, the idea is good.",
+      "exampleVi": "Nhìn chung, ý tưởng này tốt."
+    },
+    {
+      "term": "debate",
+      "reading": "dɪˈbeɪt",
+      "meaning": "cuộc tranh luận",
+      "example": "The debate lasted for two hours.",
+      "exampleVi": "Cuộc tranh luận kéo dài hai tiếng."
+    },
+    {
+      "term": "favor",
+      "reading": "ˈfeɪvɚ",
+      "meaning": "ủng hộ",
+      "example": "Most people favor the new rule.",
+      "exampleVi": "Phần lớn mọi người ủng hộ quy định mới."
+    },
+    {
+      "term": "trustworthy",
+      "reading": "ˈtrʌstwɝði",
+      "meaning": "đáng tin cậy",
+      "example": "She is honest and trustworthy.",
+      "exampleVi": "Cô ấy thật thà và đáng tin cậy."
+    },
+    {
+      "term": "influence",
+      "reading": "ˈɪnfluəns",
+      "meaning": "ảnh hưởng",
+      "example": "Social media can influence what we buy.",
+      "exampleVi": "Mạng xã hội có thể ảnh hưởng đến việc chúng ta mua gì."
+    },
+    {
+      "term": "objective",
+      "reading": "əbˈdʒɛktɪv",
+      "meaning": "khách quan",
+      "example": "Please give an objective review.",
+      "exampleVi": "Hãy đưa ra nhận xét khách quan."
+    },
+    {
+      "term": "oppose",
+      "reading": "əˈpoʊz",
+      "meaning": "phản đối",
+      "example": "Many people oppose the idea.",
+      "exampleVi": "Nhiều người phản đối ý tưởng này."
+    },
+    {
+      "term": "stance",
+      "reading": "stæns",
+      "meaning": "lập trường",
+      "example": "What is your stance on this issue?",
+      "exampleVi": "Lập trường của bạn về vấn đề này là gì?"
+    },
+    {
+      "term": "evidence",
+      "reading": "ˈɛvɪdəns",
+      "meaning": "bằng chứng",
+      "example": "There is no evidence for that claim.",
+      "exampleVi": "Không có bằng chứng nào cho khẳng định đó."
+    }
+  ]
+}

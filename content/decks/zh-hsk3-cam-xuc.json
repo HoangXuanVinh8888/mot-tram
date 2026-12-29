@@ -1,0 +1,212 @@
+{
+  "slug": "zh-hsk3-cam-xuc",
+  "language": "zh",
+  "title": "HSK3: Cảm xúc",
+  "description": "Các từ diễn tả vui, buồn, lo lắng, ngạc nhiên và những cảm xúc khác.",
+  "level": "HSK3",
+  "topic": "Cảm xúc",
+  "position": 10,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "高兴",
+      "reading": "gāoxìng",
+      "meaning": "vui mừng",
+      "example": "我今天很高兴。",
+      "exampleReading": "wǒ jīntiān hěn gāoxìng.",
+      "exampleVi": "Hôm nay tôi rất vui."
+    },
+    {
+      "term": "快乐",
+      "reading": "kuàilè",
+      "meaning": "vui vẻ, hạnh phúc",
+      "example": "祝你生日快乐！",
+      "exampleReading": "zhù nǐ shēngrì kuàilè!",
+      "exampleVi": "Chúc bạn sinh nhật vui vẻ!"
+    },
+    {
+      "term": "难过",
+      "reading": "nánguò",
+      "meaning": "buồn, khó chịu",
+      "example": "他很难过。",
+      "exampleReading": "tā hěn nánguò.",
+      "exampleVi": "Anh ấy rất buồn."
+    },
+    {
+      "term": "生气",
+      "reading": "shēngqì",
+      "meaning": "giận",
+      "example": "妈妈生气了。",
+      "exampleReading": "māma shēngqì le.",
+      "exampleVi": "Mẹ giận rồi."
+    },
+    {
+      "term": "害怕",
+      "reading": "hàipà",
+      "meaning": "sợ hãi",
+      "example": "我不害怕。",
+      "exampleReading": "wǒ bù hàipà.",
+      "exampleVi": "Tôi không sợ."
+    },
+    {
+      "term": "担心",
+      "reading": "dānxīn",
+      "meaning": "lo lắng",
+      "example": "妈妈很担心我。",
+      "exampleReading": "māma hěn dānxīn wǒ.",
+      "exampleVi": "Mẹ rất lo cho tôi."
+    },
+    {
+      "term": "紧张",
+      "reading": "jǐnzhāng",
+      "meaning": "căng thẳng, hồi hộp",
+      "example": "考试前我很紧张。",
+      "exampleReading": "kǎoshì qián wǒ hěn jǐnzhāng.",
+      "exampleVi": "Trước kỳ thi tôi rất hồi hộp."
+    },
+    {
+      "term": "放松",
+      "reading": "fàngsōng",
+      "meaning": "thư giãn",
+      "example": "我想放松一下。",
+      "exampleReading": "wǒ xiǎng fàngsōng yīxià.",
+      "exampleVi": "Tôi muốn thư giãn một chút."
+    },
+    {
+      "term": "兴奋",
+      "reading": "xīngfèn",
+      "meaning": "phấn khích",
+      "example": "明天去中国，我很兴奋。",
+      "exampleReading": "míngtiān qù Zhōngguó, wǒ hěn xīngfèn.",
+      "exampleVi": "Ngày mai đi Trung Quốc, tôi rất phấn khích."
+    },
+    {
+      "term": "着急",
+      "reading": "zháojí",
+      "meaning": "sốt ruột",
+      "example": "你别着急。",
+      "exampleReading": "nǐ bié zháojí.",
+      "exampleVi": "Bạn đừng sốt ruột."
+    },
+    {
+      "term": "无聊",
+      "reading": "wúliáo",
+      "meaning": "buồn chán",
+      "example": "我觉得很无聊。",
+      "exampleReading": "wǒ juéde hěn wúliáo.",
+      "exampleVi": "Tôi thấy rất chán."
+    },
+    {
+      "term": "满意",
+      "reading": "mǎnyì",
+      "meaning": "hài lòng",
+      "example": "我对这个很满意。",
+      "exampleReading": "wǒ duì zhège hěn mǎnyì.",
+      "exampleVi": "Tôi rất hài lòng về cái này."
+    },
+    {
+      "term": "失望",
+      "reading": "shīwàng",
+      "meaning": "thất vọng",
+      "example": "他很失望。",
+      "exampleReading": "tā hěn shīwàng.",
+      "exampleVi": "Anh ấy rất thất vọng."
+    },
+    {
+      "term": "感动",
+      "reading": "gǎndòng",
+      "meaning": "xúc động, cảm động",
+      "example": "他的话让我很感动。",
+      "exampleReading": "tā de huà ràng wǒ hěn gǎndòng.",
+      "exampleVi": "Lời anh ấy nói làm tôi rất xúc động."
+    },
+    {
+      "term": "幸福",
+      "reading": "xìngfú",
+      "meaning": "hạnh phúc",
+      "example": "我很幸福。",
+      "exampleReading": "wǒ hěn xìngfú.",
+      "exampleVi": "Tôi rất hạnh phúc."
+    },
+    {
+      "term": "舒服",
+      "reading": "shūfu",
+      "meaning": "dễ chịu, khỏe",
+      "example": "我今天很舒服。",
+      "exampleReading": "wǒ jīntiān hěn shūfu.",
+      "exampleVi": "Hôm nay tôi cảm thấy rất khỏe."
+    },
+    {
+      "term": "爱",
+      "reading": "ài",
+      "meaning": "yêu",
+      "example": "我爱我的家。",
+      "exampleReading": "wǒ ài wǒ de jiā.",
+      "exampleVi": "Tôi yêu gia đình tôi."
+    },
+    {
+      "term": "讨厌",
+      "reading": "tǎoyàn",
+      "meaning": "ghét, khó chịu",
+      "example": "我讨厌下雨。",
+      "exampleReading": "wǒ tǎoyàn xiàyǔ.",
+      "exampleVi": "Tôi ghét trời mưa."
+    },
+    {
+      "term": "放心",
+      "reading": "fàngxīn",
+      "meaning": "yên tâm",
+      "example": "你可以放心。",
+      "exampleReading": "nǐ kěyǐ fàngxīn.",
+      "exampleVi": "Bạn có thể yên tâm."
+    },
+    {
+      "term": "惊讶",
+      "reading": "jīngyà",
+      "meaning": "ngạc nhiên",
+      "example": "他很惊讶。",
+      "exampleReading": "tā hěn jīngyà.",
+      "exampleVi": "Anh ấy rất ngạc nhiên."
+    },
+    {
+      "term": "好奇",
+      "reading": "hàoqí",
+      "meaning": "tò mò",
+      "example": "孩子很好奇。",
+      "exampleReading": "háizi hěn hàoqí.",
+      "exampleVi": "Đứa trẻ rất tò mò."
+    },
+    {
+      "term": "骄傲",
+      "reading": "jiāo'ào",
+      "meaning": "tự hào, kiêu ngạo",
+      "example": "他很骄傲。",
+      "exampleReading": "tā hěn jiāo'ào.",
+      "exampleVi": "Anh ấy rất tự hào."
+    },
+    {
+      "term": "尴尬",
+      "reading": "gāngà",
+      "meaning": "lúng túng, ngại ngùng",
+      "example": "我很尴尬。",
+      "exampleReading": "wǒ hěn gāngà.",
+      "exampleVi": "Tôi thấy rất ngại."
+    },
+    {
+      "term": "寂寞",
+      "reading": "jìmò",
+      "meaning": "cô đơn",
+      "example": "他一个人很寂寞。",
+      "exampleReading": "tā yī gè rén hěn jìmò.",
+      "exampleVi": "Anh ấy ở một mình rất cô đơn."
+    },
+    {
+      "term": "伤心",
+      "reading": "shāngxīn",
+      "meaning": "đau lòng, buồn",
+      "example": "她很伤心。",
+      "exampleReading": "tā hěn shāngxīn.",
+      "exampleVi": "Cô ấy rất đau lòng."
+    }
+  ]
+}

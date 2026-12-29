@@ -1,0 +1,188 @@
+{
+  "slug": "en-it-bugs-incidents",
+  "language": "en",
+  "title": "Lỗi và sự cố",
+  "description": "Cách mô tả lỗi, sự cố hệ thống và cách xử lý chúng.",
+  "level": "B1",
+  "topic": "Công việc IT",
+  "position": 6,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "bug",
+      "reading": "bʌɡ",
+      "meaning": "lỗi phần mềm",
+      "example": "The bug only appears on older phones.",
+      "exampleVi": "Lỗi này chỉ xuất hiện trên điện thoại đời cũ.",
+      "emoji": "🐛"
+    },
+    {
+      "term": "error",
+      "reading": "ˈɛrɚ",
+      "meaning": "lỗi, thông báo lỗi",
+      "example": "The app shows an error when I log in.",
+      "exampleVi": "Ứng dụng báo lỗi khi tôi đăng nhập."
+    },
+    {
+      "term": "crash",
+      "reading": "kræʃ",
+      "meaning": "ứng dụng bị sập, tự thoát",
+      "example": "The app will crash if you upload big files.",
+      "exampleVi": "Ứng dụng sẽ bị sập nếu bạn tải lên tệp lớn."
+    },
+    {
+      "term": "glitch",
+      "reading": "ɡlɪtʃ",
+      "meaning": "trục trặc nhỏ",
+      "example": "The screen has a small glitch after the update.",
+      "exampleVi": "Màn hình có một trục trặc nhỏ sau bản cập nhật."
+    },
+    {
+      "term": "outage",
+      "reading": "ˈaʊtɪdʒ",
+      "meaning": "sự cố ngừng dịch vụ",
+      "example": "There was a two-hour outage last night.",
+      "exampleVi": "Tối qua dịch vụ đã ngừng hai tiếng."
+    },
+    {
+      "term": "incident",
+      "reading": "ˈɪnsɪdənt",
+      "meaning": "sự cố",
+      "example": "We reported the incident to the manager.",
+      "exampleVi": "Chúng tôi đã báo cáo sự cố cho quản lý."
+    },
+    {
+      "term": "downtime",
+      "reading": "ˈdaʊntaɪm",
+      "meaning": "thời gian hệ thống ngừng hoạt động",
+      "example": "Downtime costs us money every hour.",
+      "exampleVi": "Thời gian ngừng hoạt động khiến chúng tôi mất tiền mỗi giờ."
+    },
+    {
+      "term": "root cause",
+      "reading": "ˈrut ˈkɔz",
+      "meaning": "nguyên nhân gốc",
+      "example": "We found the root cause in one hour.",
+      "exampleVi": "Chúng tôi tìm ra nguyên nhân gốc trong một giờ."
+    },
+    {
+      "term": "workaround",
+      "reading": "ˈwɝkəraʊnd",
+      "meaning": "cách tạm thời để tránh lỗi",
+      "example": "Use this workaround until the fix is ready.",
+      "exampleVi": "Hãy dùng cách tạm thời này cho đến khi có bản sửa."
+    },
+    {
+      "term": "reproduce",
+      "reading": "ˌriprəˈdus",
+      "meaning": "tái hiện lỗi",
+      "example": "Can you reproduce the problem on your laptop?",
+      "exampleVi": "Bạn có thể tái hiện lỗi trên laptop của mình không?"
+    },
+    {
+      "term": "regression",
+      "reading": "rɪˈɡrɛʃən",
+      "meaning": "lỗi hồi quy (do thay đổi mới)",
+      "example": "This is a regression from last week's release.",
+      "exampleVi": "Đây là lỗi hồi quy từ bản phát hành tuần trước."
+    },
+    {
+      "term": "log",
+      "reading": "lɔɡ",
+      "meaning": "nhật ký hệ thống",
+      "example": "Check the log for the error time.",
+      "exampleVi": "Kiểm tra nhật ký hệ thống để tìm thời điểm lỗi."
+    },
+    {
+      "term": "patch",
+      "reading": "pætʃ",
+      "meaning": "bản vá",
+      "example": "Install the patch to fix the security hole.",
+      "exampleVi": "Cài bản vá để sửa lỗ hổng bảo mật."
+    },
+    {
+      "term": "severity",
+      "reading": "səˈvɛrəti",
+      "meaning": "mức độ nghiêm trọng",
+      "example": "What is the severity of this bug?",
+      "exampleVi": "Lỗi này nghiêm trọng đến mức nào?"
+    },
+    {
+      "term": "priority",
+      "reading": "praɪˈɔrəti",
+      "meaning": "mức độ ưu tiên",
+      "example": "This ticket has a high priority.",
+      "exampleVi": "Phiếu này có mức ưu tiên cao."
+    },
+    {
+      "term": "ticket",
+      "reading": "ˈtɪkɪt",
+      "meaning": "phiếu báo lỗi, yêu cầu hỗ trợ",
+      "example": "Open a ticket so we can track it.",
+      "exampleVi": "Mở một phiếu để chúng tôi theo dõi."
+    },
+    {
+      "term": "escalate",
+      "reading": "ˈɛskəleɪt",
+      "meaning": "chuyển lên cấp trên xử lý",
+      "example": "Escalate it to the senior engineer today.",
+      "exampleVi": "Hôm nay hãy chuyển việc này lên kỹ sư cấp cao."
+    },
+    {
+      "term": "triage",
+      "reading": "triˈɑʒ",
+      "meaning": "phân loại và ưu tiên xử lý lỗi",
+      "example": "Let's triage the new bugs this morning.",
+      "exampleVi": "Sáng nay chúng ta phân loại các lỗi mới."
+    },
+    {
+      "term": "fix",
+      "reading": "fɪks",
+      "meaning": "sửa lỗi",
+      "example": "We will fix it in the next release.",
+      "exampleVi": "Chúng tôi sẽ sửa nó trong bản phát hành tới."
+    },
+    {
+      "term": "fallback",
+      "reading": "ˈfɔlbæk",
+      "meaning": "phương án dự phòng",
+      "example": "The app uses a fallback when the server fails.",
+      "exampleVi": "Ứng dụng dùng phương án dự phòng khi máy chủ lỗi."
+    },
+    {
+      "term": "timeout",
+      "reading": "ˈtaɪmaʊt",
+      "meaning": "hết thời gian chờ",
+      "example": "The request hit a timeout after thirty seconds.",
+      "exampleVi": "Yêu cầu bị hết thời gian chờ sau ba mươi giây."
+    },
+    {
+      "term": "exception",
+      "reading": "ɪkˈsɛpʃən",
+      "meaning": "ngoại lệ (lỗi khi chạy code)",
+      "example": "The code throws an exception when the file is missing.",
+      "exampleVi": "Code ném ra ngoại lệ khi thiếu tệp."
+    },
+    {
+      "term": "stack trace",
+      "reading": "ˈstæk treɪs",
+      "meaning": "dấu vết ngăn xếp của lỗi",
+      "example": "Send me the stack trace from the console.",
+      "exampleVi": "Gửi cho tôi dấu vết lỗi trong console."
+    },
+    {
+      "term": "alert",
+      "reading": "əˈlɝt",
+      "meaning": "cảnh báo tự động",
+      "example": "The system sent an alert about high memory use.",
+      "exampleVi": "Hệ thống gửi cảnh báo về mức dùng bộ nhớ cao."
+    },
+    {
+      "term": "postmortem",
+      "reading": "ˈpoʊstˌmɔrtəm",
+      "meaning": "báo cáo rút kinh nghiệm sau sự cố",
+      "example": "We write a postmortem after every major outage.",
+      "exampleVi": "Sau mỗi sự cố lớn, chúng tôi viết báo cáo rút kinh nghiệm."
+    }
+  ]
+}

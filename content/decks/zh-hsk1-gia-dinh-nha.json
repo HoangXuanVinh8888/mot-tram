@@ -1,0 +1,212 @@
+{
+  "slug": "zh-hsk1-gia-dinh-nha",
+  "language": "zh",
+  "title": "HSK1: Gia đình và nhà ở",
+  "description": "Các từ về thành viên gia đình, đồ đạc và những chỗ trong nhà.",
+  "level": "HSK1",
+  "topic": "Gia đình, nhà ở",
+  "position": 3,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "家",
+      "reading": "jiā",
+      "meaning": "nhà, gia đình",
+      "example": "我的家很大。",
+      "exampleReading": "wǒ de jiā hěn dà.",
+      "exampleVi": "Nhà tôi rất rộng."
+    },
+    {
+      "term": "房子",
+      "reading": "fángzi",
+      "meaning": "căn nhà",
+      "example": "这个房子很大。",
+      "exampleReading": "zhège fángzi hěn dà.",
+      "exampleVi": "Căn nhà này rất lớn."
+    },
+    {
+      "term": "门",
+      "reading": "mén",
+      "meaning": "cửa",
+      "example": "请你开门。",
+      "exampleReading": "qǐng nǐ kāi mén.",
+      "exampleVi": "Bạn hãy mở cửa."
+    },
+    {
+      "term": "桌子",
+      "reading": "zhuōzi",
+      "meaning": "cái bàn",
+      "example": "书在桌子上。",
+      "exampleReading": "shū zài zhuōzi shàng.",
+      "exampleVi": "Quyển sách ở trên bàn."
+    },
+    {
+      "term": "椅子",
+      "reading": "yǐzi",
+      "meaning": "cái ghế",
+      "example": "我坐在椅子上。",
+      "exampleReading": "wǒ zuò zài yǐzi shàng.",
+      "exampleVi": "Tôi ngồi trên ghế."
+    },
+    {
+      "term": "床",
+      "reading": "chuáng",
+      "meaning": "cái giường",
+      "example": "我的床很大。",
+      "exampleReading": "wǒ de chuáng hěn dà.",
+      "exampleVi": "Giường của tôi rất lớn."
+    },
+    {
+      "term": "书",
+      "reading": "shū",
+      "meaning": "sách",
+      "example": "我的书在这里。",
+      "exampleReading": "wǒ de shū zài zhèlǐ.",
+      "exampleVi": "Quyển sách của tôi ở đây."
+    },
+    {
+      "term": "电视",
+      "reading": "diànshì",
+      "meaning": "ti vi",
+      "example": "我看电视。",
+      "exampleReading": "wǒ kàn diànshì.",
+      "exampleVi": "Tôi xem ti vi."
+    },
+    {
+      "term": "水",
+      "reading": "shuǐ",
+      "meaning": "nước",
+      "example": "我想喝水。",
+      "exampleReading": "wǒ xiǎng hē shuǐ.",
+      "exampleVi": "Tôi muốn uống nước."
+    },
+    {
+      "term": "灯",
+      "reading": "dēng",
+      "meaning": "đèn",
+      "example": "我家的灯很亮。",
+      "exampleReading": "wǒ jiā de dēng hěn liàng.",
+      "exampleVi": "Đèn nhà tôi rất sáng."
+    },
+    {
+      "term": "妈妈",
+      "reading": "māma",
+      "meaning": "mẹ",
+      "example": "妈妈在家。",
+      "exampleReading": "māma zài jiā.",
+      "exampleVi": "Mẹ đang ở nhà."
+    },
+    {
+      "term": "哥哥",
+      "reading": "gēge",
+      "meaning": "anh trai",
+      "example": "我哥哥很高。",
+      "exampleReading": "wǒ gēge hěn gāo.",
+      "exampleVi": "Anh trai tôi rất cao."
+    },
+    {
+      "term": "姐姐",
+      "reading": "jiějie",
+      "meaning": "chị gái",
+      "example": "姐姐在学校。",
+      "exampleReading": "jiějie zài xuéxiào.",
+      "exampleVi": "Chị gái đang ở trường."
+    },
+    {
+      "term": "弟弟",
+      "reading": "dìdi",
+      "meaning": "em trai",
+      "example": "弟弟喜欢狗。",
+      "exampleReading": "dìdi xǐhuan gǒu.",
+      "exampleVi": "Em trai thích chó."
+    },
+    {
+      "term": "妹妹",
+      "reading": "mèimei",
+      "meaning": "em gái",
+      "example": "妹妹很小。",
+      "exampleReading": "mèimei hěn xiǎo.",
+      "exampleVi": "Em gái rất nhỏ."
+    },
+    {
+      "term": "爷爷",
+      "reading": "yéye",
+      "meaning": "ông nội",
+      "example": "爷爷今天很好。",
+      "exampleReading": "yéye jīntiān hěn hǎo.",
+      "exampleVi": "Hôm nay ông rất khỏe."
+    },
+    {
+      "term": "奶奶",
+      "reading": "nǎinai",
+      "meaning": "bà nội",
+      "example": "奶奶做饭。",
+      "exampleReading": "nǎinai zuò fàn.",
+      "exampleVi": "Bà nấu cơm."
+    },
+    {
+      "term": "大",
+      "reading": "dà",
+      "meaning": "to, lớn",
+      "example": "中国很大。",
+      "exampleReading": "Zhōngguó hěn dà.",
+      "exampleVi": "Trung Quốc rất lớn."
+    },
+    {
+      "term": "小",
+      "reading": "xiǎo",
+      "meaning": "nhỏ, bé",
+      "example": "我的房间很小。",
+      "exampleReading": "wǒ de fángjiān hěn xiǎo.",
+      "exampleVi": "Phòng của tôi rất nhỏ."
+    },
+    {
+      "term": "里",
+      "reading": "lǐ",
+      "meaning": "trong",
+      "example": "家里有人吗？",
+      "exampleReading": "jiā lǐ yǒu rén ma?",
+      "exampleVi": "Trong nhà có ai không?"
+    },
+    {
+      "term": "上",
+      "reading": "shàng",
+      "meaning": "trên",
+      "example": "我在床上看书。",
+      "exampleReading": "wǒ zài chuáng shàng kàn shū.",
+      "exampleVi": "Tôi đọc sách trên giường."
+    },
+    {
+      "term": "下",
+      "reading": "xià",
+      "meaning": "dưới",
+      "example": "狗在床下。",
+      "exampleReading": "gǒu zài chuáng xià.",
+      "exampleVi": "Con chó ở dưới giường."
+    },
+    {
+      "term": "家里",
+      "reading": "jiālǐ",
+      "meaning": "trong nhà",
+      "example": "家里很热。",
+      "exampleReading": "jiālǐ hěn rè.",
+      "exampleVi": "Trong nhà rất nóng."
+    },
+    {
+      "term": "厨房",
+      "reading": "chúfáng",
+      "meaning": "nhà bếp",
+      "example": "妈妈在厨房。",
+      "exampleReading": "māma zài chúfáng.",
+      "exampleVi": "Mẹ đang ở trong bếp."
+    },
+    {
+      "term": "狗",
+      "reading": "gǒu",
+      "meaning": "con chó",
+      "example": "我家有一只狗。",
+      "exampleReading": "wǒ jiā yǒu yī zhī gǒu.",
+      "exampleVi": "Nhà tôi có một con chó."
+    }
+  ]
+}

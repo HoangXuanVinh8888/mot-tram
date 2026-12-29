@@ -1,0 +1,187 @@
+{
+  "slug": "en-b2-abstract",
+  "language": "en",
+  "title": "Khái niệm trừu tượng",
+  "description": "Từ vựng để bàn về ý tưởng, chiến lược và lập luận.",
+  "level": "B2",
+  "topic": "Tư duy & lập luận",
+  "position": 16,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "significant",
+      "reading": "sɪɡˈnɪfɪkənt",
+      "meaning": "đáng kể",
+      "example": "The change had a significant effect on sales.",
+      "exampleVi": "Thay đổi đó có tác động đáng kể đến doanh số."
+    },
+    {
+      "term": "consistent",
+      "reading": "kənˈsɪstənt",
+      "meaning": "nhất quán",
+      "example": "Keep your style consistent across all pages.",
+      "exampleVi": "Giữ phong cách nhất quán trên mọi trang."
+    },
+    {
+      "term": "complexity",
+      "reading": "kəmˈplɛksɪti",
+      "meaning": "độ phức tạp",
+      "example": "The complexity of the system is huge.",
+      "exampleVi": "Độ phức tạp của hệ thống rất lớn."
+    },
+    {
+      "term": "efficiency",
+      "reading": "ɪˈfɪʃənsi",
+      "meaning": "hiệu quả",
+      "example": "Efficiency matters more than speed here.",
+      "exampleVi": "Ở đây hiệu quả quan trọng hơn tốc độ."
+    },
+    {
+      "term": "approach",
+      "reading": "əˈproʊtʃ",
+      "meaning": "cách tiếp cận",
+      "example": "We need a different approach to this problem.",
+      "exampleVi": "Chúng ta cần một cách tiếp cận khác cho vấn đề này."
+    },
+    {
+      "term": "strategy",
+      "reading": "ˈstrætədʒi",
+      "meaning": "chiến lược",
+      "example": "Our strategy is to grow slowly.",
+      "exampleVi": "Chiến lược của chúng tôi là phát triển từ từ."
+    },
+    {
+      "term": "principle",
+      "reading": "ˈprɪnsəpəl",
+      "meaning": "nguyên tắc",
+      "example": "Honesty is a basic principle for us.",
+      "exampleVi": "Trung thực là nguyên tắc cơ bản của chúng tôi."
+    },
+    {
+      "term": "implication",
+      "reading": "ˌɪmplɪˈkeɪʃən",
+      "meaning": "hệ quả, ý nghĩa kéo theo",
+      "example": "What are the implications of this decision?",
+      "exampleVi": "Quyết định này kéo theo những hệ quả nào?"
+    },
+    {
+      "term": "trend",
+      "reading": "trɛnd",
+      "meaning": "xu hướng",
+      "example": "There is a clear trend toward remote work.",
+      "exampleVi": "Có một xu hướng rõ ràng là làm việc từ xa."
+    },
+    {
+      "term": "context",
+      "reading": "ˈkɑntɛkst",
+      "meaning": "bối cảnh",
+      "example": "Read the sentence in its context.",
+      "exampleVi": "Hãy đọc câu đó trong bối cảnh của nó."
+    },
+    {
+      "term": "concept",
+      "reading": "ˈkɑnsɛpt",
+      "meaning": "khái niệm",
+      "example": "The concept is simple but powerful.",
+      "exampleVi": "Khái niệm này đơn giản nhưng mạnh mẽ."
+    },
+    {
+      "term": "sustainable",
+      "reading": "səˈsteɪnəbəl",
+      "meaning": "bền vững",
+      "example": "We want sustainable growth, not fast growth.",
+      "exampleVi": "Chúng tôi muốn tăng trưởng bền vững, không phải tăng trưởng nóng."
+    },
+    {
+      "term": "ambiguous",
+      "reading": "æmˈbɪɡjuəs",
+      "meaning": "mơ hồ, nhiều cách hiểu",
+      "example": "The instructions in this email are ambiguous.",
+      "exampleVi": "Các hướng dẫn trong email này rất mơ hồ."
+    },
+    {
+      "term": "subtle",
+      "reading": "ˈsʌtəl",
+      "meaning": "tinh tế, khó nhận ra",
+      "example": "There is a subtle difference between them.",
+      "exampleVi": "Giữa hai cái có một khác biệt tinh tế."
+    },
+    {
+      "term": "inevitable",
+      "reading": "ɪnˈɛvɪtəbəl",
+      "meaning": "không thể tránh khỏi",
+      "example": "Some delays are inevitable in big projects.",
+      "exampleVi": "Trong các dự án lớn, một số chậm trễ là không thể tránh khỏi."
+    },
+    {
+      "term": "dilemma",
+      "reading": "dɪˈlɛmə",
+      "meaning": "tình thế khó xử",
+      "example": "She faces a dilemma between money and family.",
+      "exampleVi": "Cô ấy đang đứng trước tình thế khó xử giữa tiền bạc và gia đình."
+    },
+    {
+      "term": "nuance",
+      "reading": "ˈnuɑns",
+      "meaning": "sắc thái tinh vi",
+      "example": "The translation loses the nuance of the original.",
+      "exampleVi": "Bản dịch làm mất đi sắc thái của bản gốc."
+    },
+    {
+      "term": "coherent",
+      "reading": "koʊˈhɪrənt",
+      "meaning": "mạch lạc, logic",
+      "example": "Your essay needs a more coherent structure.",
+      "exampleVi": "Bài luận của bạn cần cấu trúc mạch lạc hơn."
+    },
+    {
+      "term": "phenomenon",
+      "reading": "fɪˈnɑmɪˌnɑn",
+      "meaning": "hiện tượng",
+      "example": "Rain in the desert is a rare phenomenon.",
+      "exampleVi": "Mưa ở sa mạc là một hiện tượng hiếm gặp."
+    },
+    {
+      "term": "hypothesis",
+      "reading": "haɪˈpɑθəsɪs",
+      "meaning": "giả thuyết",
+      "example": "We will test this hypothesis next week.",
+      "exampleVi": "Tuần sau chúng tôi sẽ kiểm chứng giả thuyết này."
+    },
+    {
+      "term": "criteria",
+      "reading": "kraɪˈtɪriə",
+      "meaning": "các tiêu chí (số nhiều của criterion)",
+      "example": "What are the criteria for selection?",
+      "exampleVi": "Tiêu chí lựa chọn là gì?"
+    },
+    {
+      "term": "legitimate",
+      "reading": "lɪˈdʒɪtəmət",
+      "meaning": "chính đáng, hợp lý",
+      "example": "That is a legitimate concern.",
+      "exampleVi": "Đó là một mối lo chính đáng."
+    },
+    {
+      "term": "accumulate",
+      "reading": "əˈkjumjəleɪt",
+      "meaning": "tích lũy dần",
+      "example": "Small savings accumulate over many years.",
+      "exampleVi": "Những khoản tiết kiệm nhỏ sẽ tích lũy dần qua nhiều năm."
+    },
+    {
+      "term": "paradox",
+      "reading": "ˈpɛrədɑks",
+      "meaning": "nghịch lý",
+      "example": "It is a paradox that more choice can cause stress.",
+      "exampleVi": "Thật nghịch lý khi có nhiều lựa chọn hơn lại gây căng thẳng."
+    },
+    {
+      "term": "hinder",
+      "reading": "ˈhɪndɚ",
+      "meaning": "cản trở",
+      "example": "Lack of sleep can hinder your progress.",
+      "exampleVi": "Thiếu ngủ có thể cản trở tiến bộ của bạn."
+    }
+  ]
+}

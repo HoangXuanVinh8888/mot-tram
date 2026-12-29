@@ -1,0 +1,187 @@
+{
+  "slug": "en-it-code",
+  "language": "en",
+  "title": "Viết code",
+  "description": "Thuật ngữ lập trình thường gặp khi viết phần mềm.",
+  "level": "B1",
+  "topic": "Công việc IT",
+  "position": 3,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "variable",
+      "reading": "ˈvɛriəbəl",
+      "meaning": "biến",
+      "example": "Give this variable a clear name.",
+      "exampleVi": "Đặt cho biến này một cái tên rõ ràng."
+    },
+    {
+      "term": "function",
+      "reading": "ˈfʌŋkʃən",
+      "meaning": "hàm",
+      "example": "This function returns the total price.",
+      "exampleVi": "Hàm này trả về tổng giá."
+    },
+    {
+      "term": "parameter",
+      "reading": "pəˈræmɪtɚ",
+      "meaning": "tham số",
+      "example": "The function takes two parameters.",
+      "exampleVi": "Hàm này nhận hai tham số."
+    },
+    {
+      "term": "argument",
+      "reading": "ˈɑrɡjəmənt",
+      "meaning": "đối số truyền vào",
+      "example": "Pass the user ID as the first argument.",
+      "exampleVi": "Truyền ID người dùng làm đối số đầu tiên."
+    },
+    {
+      "term": "return",
+      "reading": "rɪˈtɝn",
+      "meaning": "trả về (giá trị)",
+      "example": "The method will return null if nothing matches.",
+      "exampleVi": "Phương thức sẽ trả về null nếu không có kết quả khớp."
+    },
+    {
+      "term": "loop",
+      "reading": "lup",
+      "meaning": "vòng lặp",
+      "example": "The loop stops when the list is empty.",
+      "exampleVi": "Vòng lặp dừng khi danh sách rỗng."
+    },
+    {
+      "term": "condition",
+      "reading": "kənˈdɪʃən",
+      "meaning": "điều kiện",
+      "example": "Add a condition to skip empty rows.",
+      "exampleVi": "Thêm một điều kiện để bỏ qua các dòng trống."
+    },
+    {
+      "term": "array",
+      "reading": "əˈreɪ",
+      "meaning": "mảng",
+      "example": "Store the scores in an array.",
+      "exampleVi": "Lưu các điểm số vào một mảng."
+    },
+    {
+      "term": "string",
+      "reading": "strɪŋ",
+      "meaning": "chuỗi ký tự",
+      "example": "The name is saved as a string.",
+      "exampleVi": "Tên được lưu dưới dạng chuỗi ký tự."
+    },
+    {
+      "term": "integer",
+      "reading": "ˈɪntɪdʒɚ",
+      "meaning": "số nguyên",
+      "example": "Age must be an integer, not a decimal.",
+      "exampleVi": "Tuổi phải là số nguyên, không phải số thập phân."
+    },
+    {
+      "term": "boolean",
+      "reading": "ˈbuliən",
+      "meaning": "kiểu logic đúng hoặc sai",
+      "example": "The flag is a boolean: true or false.",
+      "exampleVi": "Cờ này là kiểu logic: đúng hoặc sai."
+    },
+    {
+      "term": "object",
+      "reading": "ˈɑbdʒɪkt",
+      "meaning": "đối tượng",
+      "example": "Each user is one object in memory.",
+      "exampleVi": "Mỗi người dùng là một đối tượng trong bộ nhớ."
+    },
+    {
+      "term": "class",
+      "reading": "klæs",
+      "meaning": "lớp (class)",
+      "example": "Create a class for each database table.",
+      "exampleVi": "Tạo một lớp cho mỗi bảng dữ liệu."
+    },
+    {
+      "term": "method",
+      "reading": "ˈmɛθəd",
+      "meaning": "phương thức",
+      "example": "Call this method after the form loads.",
+      "exampleVi": "Gọi phương thức này sau khi biểu mẫu tải xong."
+    },
+    {
+      "term": "syntax",
+      "reading": "ˈsɪntæks",
+      "meaning": "cú pháp",
+      "example": "Check the syntax for the missing bracket.",
+      "exampleVi": "Kiểm tra cú pháp, chỗ thiếu dấu ngoặc."
+    },
+    {
+      "term": "compile",
+      "reading": "kəmˈpaɪl",
+      "meaning": "biên dịch",
+      "example": "The code won't compile because of a typo.",
+      "exampleVi": "Code không biên dịch được vì gõ sai chính tả."
+    },
+    {
+      "term": "comment",
+      "reading": "ˈkɑmɛnt",
+      "meaning": "chú thích trong code",
+      "example": "Add a comment to explain this line.",
+      "exampleVi": "Thêm một chú thích để giải thích dòng này."
+    },
+    {
+      "term": "library",
+      "reading": "ˈlaɪbrɛri",
+      "meaning": "thư viện (code)",
+      "example": "This library handles date formatting for us.",
+      "exampleVi": "Thư viện này lo việc định dạng ngày tháng cho chúng tôi."
+    },
+    {
+      "term": "framework",
+      "reading": "ˈfreɪmwɝk",
+      "meaning": "framework, khung phát triển",
+      "example": "Which framework is used for this project?",
+      "exampleVi": "Dự án này dùng framework nào?"
+    },
+    {
+      "term": "module",
+      "reading": "ˈmɑdʒul",
+      "meaning": "mô-đun",
+      "example": "Put the login code in its own module.",
+      "exampleVi": "Đặt code đăng nhập vào một mô-đun riêng."
+    },
+    {
+      "term": "import",
+      "reading": "ɪmˈpɔrt",
+      "meaning": "nhập (import) mã từ nơi khác",
+      "example": "Import the helper module at the top.",
+      "exampleVi": "Import mô-đun hỗ trợ ở đầu tệp."
+    },
+    {
+      "term": "refactor",
+      "reading": "riˈfæktɚ",
+      "meaning": "tái cấu trúc code",
+      "example": "Let's refactor this code before we add features.",
+      "exampleVi": "Hãy tái cấu trúc đoạn code này trước khi thêm tính năng."
+    },
+    {
+      "term": "runtime",
+      "reading": "ˈrʌntaɪm",
+      "meaning": "thời điểm chạy chương trình",
+      "example": "The crash only happens at runtime.",
+      "exampleVi": "Lỗi sập chỉ xảy ra khi chương trình đang chạy."
+    },
+    {
+      "term": "compiler",
+      "reading": "kəmˈpaɪlɚ",
+      "meaning": "trình biên dịch",
+      "example": "The compiler found three syntax errors.",
+      "exampleVi": "Trình biên dịch tìm thấy ba lỗi cú pháp."
+    },
+    {
+      "term": "script",
+      "reading": "skrɪpt",
+      "meaning": "tập lệnh",
+      "example": "Run this script to create the tables.",
+      "exampleVi": "Chạy tập lệnh này để tạo các bảng."
+    }
+  ]
+}

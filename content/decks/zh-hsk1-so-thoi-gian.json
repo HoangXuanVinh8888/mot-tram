@@ -1,0 +1,212 @@
+{
+  "slug": "zh-hsk1-so-thoi-gian",
+  "language": "zh",
+  "title": "HSK1: Số và thời gian",
+  "description": "Các số từ một đến mười, và từ chỉ ngày, giờ, tháng, năm.",
+  "level": "HSK1",
+  "topic": "Số, thời gian",
+  "position": 2,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "一",
+      "reading": "yī",
+      "meaning": "một",
+      "example": "我有一个朋友。",
+      "exampleReading": "wǒ yǒu yī gè péngyou.",
+      "exampleVi": "Tôi có một người bạn."
+    },
+    {
+      "term": "二",
+      "reading": "èr",
+      "meaning": "hai",
+      "example": "二月很冷。",
+      "exampleReading": "èr yuè hěn lěng.",
+      "exampleVi": "Tháng hai rất lạnh."
+    },
+    {
+      "term": "三",
+      "reading": "sān",
+      "meaning": "ba",
+      "example": "三个人来了。",
+      "exampleReading": "sān gè rén lái le.",
+      "exampleVi": "Ba người đã đến."
+    },
+    {
+      "term": "四",
+      "reading": "sì",
+      "meaning": "bốn",
+      "example": "我四点来。",
+      "exampleReading": "wǒ sì diǎn lái.",
+      "exampleVi": "Tôi đến lúc bốn giờ."
+    },
+    {
+      "term": "五",
+      "reading": "wǔ",
+      "meaning": "năm",
+      "example": "我们五点吃饭。",
+      "exampleReading": "wǒmen wǔ diǎn chī fàn.",
+      "exampleVi": "Chúng tôi ăn cơm lúc năm giờ."
+    },
+    {
+      "term": "六",
+      "reading": "liù",
+      "meaning": "sáu",
+      "example": "星期六我们去。",
+      "exampleReading": "xīngqī liù wǒmen qù.",
+      "exampleVi": "Thứ bảy chúng tôi đi."
+    },
+    {
+      "term": "七",
+      "reading": "qī",
+      "meaning": "bảy",
+      "example": "七点我吃饭。",
+      "exampleReading": "qī diǎn wǒ chī fàn.",
+      "exampleVi": "Bảy giờ tôi ăn cơm."
+    },
+    {
+      "term": "八",
+      "reading": "bā",
+      "meaning": "tám",
+      "example": "八点我回家。",
+      "exampleReading": "bā diǎn wǒ huí jiā.",
+      "exampleVi": "Tám giờ tôi về nhà."
+    },
+    {
+      "term": "九",
+      "reading": "jiǔ",
+      "meaning": "chín",
+      "example": "九月很热。",
+      "exampleReading": "jiǔ yuè hěn rè.",
+      "exampleVi": "Tháng chín rất nóng."
+    },
+    {
+      "term": "十",
+      "reading": "shí",
+      "meaning": "mười",
+      "example": "我十点睡觉。",
+      "exampleReading": "wǒ shí diǎn shuìjiào.",
+      "exampleVi": "Tôi ngủ lúc mười giờ."
+    },
+    {
+      "term": "百",
+      "reading": "bǎi",
+      "meaning": "trăm",
+      "example": "这个一百块钱。",
+      "exampleReading": "zhège yī bǎi kuài qián.",
+      "exampleVi": "Cái này giá một trăm đồng."
+    },
+    {
+      "term": "今天",
+      "reading": "jīntiān",
+      "meaning": "hôm nay",
+      "example": "今天天很蓝。",
+      "exampleReading": "jīntiān tiān hěn lán.",
+      "exampleVi": "Hôm nay trời rất xanh."
+    },
+    {
+      "term": "明天",
+      "reading": "míngtiān",
+      "meaning": "ngày mai",
+      "example": "明天我去学校。",
+      "exampleReading": "míngtiān wǒ qù xuéxiào.",
+      "exampleVi": "Ngày mai tôi đi đến trường."
+    },
+    {
+      "term": "昨天",
+      "reading": "zuótiān",
+      "meaning": "hôm qua",
+      "example": "昨天我很累。",
+      "exampleReading": "zuótiān wǒ hěn lèi.",
+      "exampleVi": "Hôm qua tôi rất mệt."
+    },
+    {
+      "term": "现在",
+      "reading": "xiànzài",
+      "meaning": "bây giờ",
+      "example": "现在几点？",
+      "exampleReading": "xiànzài jǐ diǎn?",
+      "exampleVi": "Bây giờ là mấy giờ?"
+    },
+    {
+      "term": "点",
+      "reading": "diǎn",
+      "meaning": "giờ (đúng)",
+      "example": "现在三点，我们走吧。",
+      "exampleReading": "xiànzài sān diǎn, wǒmen zǒu ba.",
+      "exampleVi": "Bây giờ là ba giờ, chúng ta đi thôi."
+    },
+    {
+      "term": "分",
+      "reading": "fēn",
+      "meaning": "phút, xu",
+      "example": "现在八点十分。",
+      "exampleReading": "xiànzài bā diǎn shí fēn.",
+      "exampleVi": "Bây giờ là tám giờ mười phút."
+    },
+    {
+      "term": "年",
+      "reading": "nián",
+      "meaning": "năm",
+      "example": "今年很冷。",
+      "exampleReading": "jīnnián hěn lěng.",
+      "exampleVi": "Năm nay rất lạnh."
+    },
+    {
+      "term": "月",
+      "reading": "yuè",
+      "meaning": "tháng",
+      "example": "一月很冷。",
+      "exampleReading": "yī yuè hěn lěng.",
+      "exampleVi": "Tháng một rất lạnh."
+    },
+    {
+      "term": "星期",
+      "reading": "xīngqī",
+      "meaning": "tuần, thứ",
+      "example": "星期一我上学。",
+      "exampleReading": "xīngqī yī wǒ shàng xué.",
+      "exampleVi": "Thứ hai tôi đi học."
+    },
+    {
+      "term": "天",
+      "reading": "tiān",
+      "meaning": "ngày, trời",
+      "example": "我学了三天。",
+      "exampleReading": "wǒ xué le sān tiān.",
+      "exampleVi": "Tôi đã học ba ngày."
+    },
+    {
+      "term": "号",
+      "reading": "hào",
+      "meaning": "ngày (trong tháng)",
+      "example": "今天三号。",
+      "exampleReading": "jīntiān sān hào.",
+      "exampleVi": "Hôm nay là ngày ba."
+    },
+    {
+      "term": "几",
+      "reading": "jǐ",
+      "meaning": "mấy",
+      "example": "你几点来？",
+      "exampleReading": "nǐ jǐ diǎn lái?",
+      "exampleVi": "Bạn đến lúc mấy giờ?"
+    },
+    {
+      "term": "多少",
+      "reading": "duōshao",
+      "meaning": "bao nhiêu",
+      "example": "这个多少钱？",
+      "exampleReading": "zhège duōshao qián?",
+      "exampleVi": "Cái này bao nhiêu tiền?"
+    },
+    {
+      "term": "没有",
+      "reading": "méiyǒu",
+      "meaning": "không có",
+      "example": "我没有钱。",
+      "exampleReading": "wǒ méiyǒu qián.",
+      "exampleVi": "Tôi không có tiền."
+    }
+  ]
+}

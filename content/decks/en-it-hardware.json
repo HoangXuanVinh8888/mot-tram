@@ -1,0 +1,196 @@
+{
+  "slug": "en-it-hardware",
+  "language": "en",
+  "title": "Phần cứng máy tính",
+  "description": "Tên các thiết bị và bộ phận của máy tính.",
+  "level": "A2",
+  "topic": "Công việc IT",
+  "position": 1,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "computer",
+      "reading": "kəmˈpjutɚ",
+      "meaning": "máy tính",
+      "example": "My old computer is very slow now.",
+      "exampleVi": "Chiếc máy tính cũ của tôi giờ chạy rất chậm.",
+      "emoji": "💻"
+    },
+    {
+      "term": "keyboard",
+      "reading": "ˈkibɔrd",
+      "meaning": "bàn phím",
+      "example": "Please type on the keyboard, not the mouse.",
+      "exampleVi": "Hãy gõ trên bàn phím, đừng dùng chuột.",
+      "emoji": "⌨️"
+    },
+    {
+      "term": "mouse",
+      "reading": "maʊs",
+      "meaning": "chuột máy tính",
+      "example": "My mouse stopped working this morning.",
+      "exampleVi": "Sáng nay con chuột của tôi ngừng hoạt động.",
+      "emoji": "🖱️"
+    },
+    {
+      "term": "monitor",
+      "reading": "ˈmɑnɪtɚ",
+      "meaning": "màn hình máy tính",
+      "example": "Put the monitor at eye level.",
+      "exampleVi": "Đặt màn hình ngang tầm mắt.",
+      "emoji": "🖥️"
+    },
+    {
+      "term": "laptop",
+      "reading": "ˈlæptɑp",
+      "meaning": "máy tính xách tay",
+      "example": "I take my laptop to every meeting.",
+      "exampleVi": "Lần họp nào tôi cũng mang theo laptop."
+    },
+    {
+      "term": "printer",
+      "reading": "ˈprɪntɚ",
+      "meaning": "máy in",
+      "example": "The printer is out of paper again.",
+      "exampleVi": "Máy in lại hết giấy rồi.",
+      "emoji": "🖨️"
+    },
+    {
+      "term": "battery",
+      "reading": "ˈbætəri",
+      "meaning": "pin",
+      "example": "My laptop battery dies after two hours.",
+      "exampleVi": "Pin laptop của tôi hết sau hai giờ.",
+      "emoji": "🔋"
+    },
+    {
+      "term": "charger",
+      "reading": "ˈtʃɑrdʒɚ",
+      "meaning": "bộ sạc",
+      "example": "Did you bring your charger to the office?",
+      "exampleVi": "Bạn có mang theo bộ sạc đến văn phòng không?",
+      "emoji": "🔌"
+    },
+    {
+      "term": "cable",
+      "reading": "ˈkeɪbəl",
+      "meaning": "dây cáp",
+      "example": "This cable is too short for my desk.",
+      "exampleVi": "Sợi cáp này quá ngắn so với bàn làm việc của tôi."
+    },
+    {
+      "term": "hard drive",
+      "reading": "ˈhɑrd ˈdraɪv",
+      "meaning": "ổ cứng",
+      "example": "The hard drive is almost full.",
+      "exampleVi": "Ổ cứng gần đầy rồi."
+    },
+    {
+      "term": "memory",
+      "reading": "ˈmɛməri",
+      "meaning": "bộ nhớ RAM",
+      "example": "This computer needs more memory to run faster.",
+      "exampleVi": "Máy tính này cần thêm RAM để chạy nhanh hơn."
+    },
+    {
+      "term": "processor",
+      "reading": "ˈprɑsɛsɚ",
+      "meaning": "bộ xử lý (CPU)",
+      "example": "The processor gets hot when I open many tabs.",
+      "exampleVi": "CPU nóng lên khi tôi mở nhiều tab."
+    },
+    {
+      "term": "screen",
+      "reading": "skrin",
+      "meaning": "màn hình",
+      "example": "Clean the screen with a soft cloth.",
+      "exampleVi": "Lau màn hình bằng khăn mềm."
+    },
+    {
+      "term": "speaker",
+      "reading": "ˈspikɚ",
+      "meaning": "loa",
+      "example": "Turn up the speaker, I can't hear the music.",
+      "exampleVi": "Tăng âm lượng loa lên, tôi không nghe được nhạc."
+    },
+    {
+      "term": "headphones",
+      "reading": "ˈhɛdfoʊnz",
+      "meaning": "tai nghe",
+      "example": "Put on your headphones so you don't disturb others.",
+      "exampleVi": "Hãy đeo tai nghe để không làm phiền người khác.",
+      "emoji": "🎧"
+    },
+    {
+      "term": "webcam",
+      "reading": "ˈwɛbkæm",
+      "meaning": "webcam (camera gắn trên máy)",
+      "example": "Turn on your webcam before the call starts.",
+      "exampleVi": "Hãy bật webcam trước khi cuộc gọi bắt đầu."
+    },
+    {
+      "term": "router",
+      "reading": "ˈraʊtɚ",
+      "meaning": "bộ định tuyến mạng",
+      "example": "The router is in the living room.",
+      "exampleVi": "Bộ định tuyến mạng đặt ở phòng khách."
+    },
+    {
+      "term": "port",
+      "reading": "pɔrt",
+      "meaning": "cổng kết nối",
+      "example": "Plug the cable into the port on the back.",
+      "exampleVi": "Cắm dây vào cổng ở mặt sau."
+    },
+    {
+      "term": "adapter",
+      "reading": "əˈdæptɚ",
+      "meaning": "bộ chuyển đổi",
+      "example": "You need an adapter for this plug.",
+      "exampleVi": "Bạn cần bộ chuyển đổi cho phích cắm này."
+    },
+    {
+      "term": "tablet",
+      "reading": "ˈtæblət",
+      "meaning": "máy tính bảng",
+      "example": "I read the news on my tablet.",
+      "exampleVi": "Tôi đọc tin tức trên máy tính bảng."
+    },
+    {
+      "term": "smartphone",
+      "reading": "ˈsmɑrtfoʊn",
+      "meaning": "điện thoại thông minh",
+      "example": "I check my smartphone every morning.",
+      "exampleVi": "Sáng nào tôi cũng xem điện thoại.",
+      "emoji": "📱"
+    },
+    {
+      "term": "storage",
+      "reading": "ˈstɔrɪdʒ",
+      "meaning": "bộ nhớ lưu trữ",
+      "example": "Photos take up a lot of storage space.",
+      "exampleVi": "Ảnh chiếm rất nhiều dung lượng lưu trữ."
+    },
+    {
+      "term": "fan",
+      "reading": "fæn",
+      "meaning": "quạt tản nhiệt",
+      "example": "The fan gets loud when the computer is hot.",
+      "exampleVi": "Quạt kêu to khi máy tính bị nóng."
+    },
+    {
+      "term": "motherboard",
+      "reading": "ˈmʌðɚbɔrd",
+      "meaning": "bo mạch chủ",
+      "example": "A broken motherboard can stop the whole computer.",
+      "exampleVi": "Bo mạch chủ hỏng có thể làm cả máy ngừng chạy."
+    },
+    {
+      "term": "power button",
+      "reading": "ˈpaʊɚ ˈbʌtn̩",
+      "meaning": "nút nguồn",
+      "example": "Press the power button for three seconds.",
+      "exampleVi": "Nhấn giữ nút nguồn trong ba giây."
+    }
+  ]
+}

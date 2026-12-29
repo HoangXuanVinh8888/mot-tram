@@ -1,0 +1,191 @@
+{
+  "slug": "en-a2-daily",
+  "language": "en",
+  "title": "Sinh hoạt hằng ngày",
+  "description": "Ăn uống, mua sắm, thời tiết và thói quen mỗi ngày.",
+  "level": "A2",
+  "topic": "Đời sống hằng ngày",
+  "position": 11,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "breakfast",
+      "reading": "ˈbrɛkfəst",
+      "meaning": "bữa sáng",
+      "example": "I usually eat breakfast at seven.",
+      "exampleVi": "Tôi thường ăn sáng lúc bảy giờ."
+    },
+    {
+      "term": "lunch",
+      "reading": "lʌntʃ",
+      "meaning": "bữa trưa",
+      "example": "Let's have lunch together today.",
+      "exampleVi": "Hôm nay mình ăn trưa cùng nhau nhé."
+    },
+    {
+      "term": "dinner",
+      "reading": "ˈdɪnɚ",
+      "meaning": "bữa tối",
+      "example": "We cook dinner at home.",
+      "exampleVi": "Chúng tôi nấu bữa tối ở nhà."
+    },
+    {
+      "term": "market",
+      "reading": "ˈmɑrkɪt",
+      "meaning": "chợ",
+      "example": "She buys fresh fish at the market.",
+      "exampleVi": "Cô ấy mua cá tươi ở chợ."
+    },
+    {
+      "term": "price",
+      "reading": "praɪs",
+      "meaning": "giá tiền",
+      "example": "The price of this coffee is low.",
+      "exampleVi": "Giá ly cà phê này rẻ."
+    },
+    {
+      "term": "cheap",
+      "reading": "tʃip",
+      "meaning": "rẻ",
+      "example": "Vegetables are cheap in this town.",
+      "exampleVi": "Rau ở thị trấn này rất rẻ."
+    },
+    {
+      "term": "expensive",
+      "reading": "ɪkˈspɛnsɪv",
+      "meaning": "đắt",
+      "example": "Rent is expensive in the city center.",
+      "exampleVi": "Tiền thuê nhà ở trung tâm thành phố rất đắt."
+    },
+    {
+      "term": "weather",
+      "reading": "ˈwɛðɚ",
+      "meaning": "thời tiết",
+      "example": "The weather is nice today.",
+      "exampleVi": "Hôm nay thời tiết đẹp."
+    },
+    {
+      "term": "rain",
+      "reading": "reɪn",
+      "meaning": "mưa",
+      "example": "It might rain this afternoon.",
+      "exampleVi": "Chiều nay có thể trời mưa.",
+      "emoji": "🌧️"
+    },
+    {
+      "term": "umbrella",
+      "reading": "ʌmˈbrɛlə",
+      "meaning": "cái ô",
+      "example": "Take an umbrella, it's raining.",
+      "exampleVi": "Mang theo ô đi, trời đang mưa.",
+      "emoji": "☂️"
+    },
+    {
+      "term": "hungry",
+      "reading": "ˈhʌŋɡri",
+      "meaning": "đói",
+      "example": "I am hungry, let's eat now.",
+      "exampleVi": "Tôi đói rồi, mình ăn thôi."
+    },
+    {
+      "term": "tired",
+      "reading": "ˈtaɪɚd",
+      "meaning": "mệt",
+      "example": "I feel tired after work.",
+      "exampleVi": "Tôi thấy mệt sau giờ làm."
+    },
+    {
+      "term": "laundry",
+      "reading": "ˈlɔndri",
+      "meaning": "việc giặt giũ",
+      "example": "I do the laundry on Saturday.",
+      "exampleVi": "Thứ Bảy tôi giặt giũ quần áo."
+    },
+    {
+      "term": "shop",
+      "reading": "ʃɑp",
+      "meaning": "cửa hàng",
+      "example": "The shop opens at eight.",
+      "exampleVi": "Cửa hàng mở cửa lúc tám giờ."
+    },
+    {
+      "term": "cash",
+      "reading": "kæʃ",
+      "meaning": "tiền mặt",
+      "example": "Do you accept cash here?",
+      "exampleVi": "Ở đây có nhận tiền mặt không?"
+    },
+    {
+      "term": "receipt",
+      "reading": "rɪˈsit",
+      "meaning": "hóa đơn, biên lai",
+      "example": "Keep the receipt if you want a refund.",
+      "exampleVi": "Giữ lại hóa đơn nếu bạn muốn hoàn tiền."
+    },
+    {
+      "term": "milk",
+      "reading": "mɪlk",
+      "meaning": "sữa",
+      "example": "Buy some milk and bread.",
+      "exampleVi": "Mua ít sữa và bánh mì."
+    },
+    {
+      "term": "bread",
+      "reading": "brɛd",
+      "meaning": "bánh mì",
+      "example": "The fresh bread smells really wonderful.",
+      "exampleVi": "Bánh mì nóng thơm thật tuyệt.",
+      "emoji": "🍞"
+    },
+    {
+      "term": "soup",
+      "reading": "sup",
+      "meaning": "món súp",
+      "example": "The soup is too hot to eat.",
+      "exampleVi": "Món súp này nóng quá, chưa ăn được.",
+      "emoji": "🍲"
+    },
+    {
+      "term": "snack",
+      "reading": "snæk",
+      "meaning": "đồ ăn vặt",
+      "example": "I eat a snack after school.",
+      "exampleVi": "Tan học tôi ăn một món đồ ăn vặt."
+    },
+    {
+      "term": "bill",
+      "reading": "bɪl",
+      "meaning": "hóa đơn thanh toán",
+      "example": "Can we get the bill, please?",
+      "exampleVi": "Làm ơn cho chúng tôi xin hóa đơn."
+    },
+    {
+      "term": "sleep",
+      "reading": "slip",
+      "meaning": "ngủ",
+      "example": "I sleep for eight hours.",
+      "exampleVi": "Tôi ngủ tám tiếng."
+    },
+    {
+      "term": "wake up",
+      "reading": "ˈweɪk ʌp",
+      "meaning": "thức dậy",
+      "example": "I wake up at six every day.",
+      "exampleVi": "Ngày nào tôi cũng thức dậy lúc sáu giờ."
+    },
+    {
+      "term": "shopping",
+      "reading": "ˈʃɑpɪŋ",
+      "meaning": "đi mua sắm",
+      "example": "We go shopping on weekends.",
+      "exampleVi": "Chúng tôi đi mua sắm vào cuối tuần."
+    },
+    {
+      "term": "exercise",
+      "reading": "ˈɛksɚsaɪz",
+      "meaning": "tập thể dục",
+      "example": "Exercise is good for your health.",
+      "exampleVi": "Tập thể dục tốt cho sức khỏe."
+    }
+  ]
+}

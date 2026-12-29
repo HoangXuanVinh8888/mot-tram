@@ -1,0 +1,217 @@
+{
+  "slug": "zh-hsk1-di-lai-noi-chon",
+  "language": "zh",
+  "title": "HSK1: Đi lại và nơi chốn",
+  "description": "Tên các nơi trong thành phố và phương tiện đi lại.",
+  "level": "HSK1",
+  "topic": "Đi lại, nơi chốn",
+  "position": 5,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "学校",
+      "reading": "xuéxiào",
+      "meaning": "trường học",
+      "example": "我去学校。",
+      "exampleReading": "wǒ qù xuéxiào.",
+      "exampleVi": "Tôi đi đến trường."
+    },
+    {
+      "term": "医院",
+      "reading": "yīyuàn",
+      "meaning": "bệnh viện",
+      "example": "爸爸在医院。",
+      "exampleReading": "bàba zài yīyuàn.",
+      "exampleVi": "Bố đang ở bệnh viện.",
+      "emoji": "🏥"
+    },
+    {
+      "term": "商店",
+      "reading": "shāngdiàn",
+      "meaning": "cửa hàng",
+      "example": "商店在那里。",
+      "exampleReading": "shāngdiàn zài nàlǐ.",
+      "exampleVi": "Cửa hàng ở đằng kia."
+    },
+    {
+      "term": "公园",
+      "reading": "gōngyuán",
+      "meaning": "công viên",
+      "example": "我们去公园。",
+      "exampleReading": "wǒmen qù gōngyuán.",
+      "exampleVi": "Chúng tôi đi công viên."
+    },
+    {
+      "term": "银行",
+      "reading": "yínháng",
+      "meaning": "ngân hàng",
+      "example": "银行很远。",
+      "exampleReading": "yínháng hěn yuǎn.",
+      "exampleVi": "Ngân hàng rất xa."
+    },
+    {
+      "term": "车",
+      "reading": "chē",
+      "meaning": "xe",
+      "example": "我的车很快。",
+      "exampleReading": "wǒ de chē hěn kuài.",
+      "exampleVi": "Xe của tôi chạy nhanh.",
+      "emoji": "🚗"
+    },
+    {
+      "term": "飞机",
+      "reading": "fēijī",
+      "meaning": "máy bay",
+      "example": "我坐飞机。",
+      "exampleReading": "wǒ zuò fēijī.",
+      "exampleVi": "Tôi đi máy bay.",
+      "emoji": "✈️"
+    },
+    {
+      "term": "地铁",
+      "reading": "dìtiě",
+      "meaning": "tàu điện ngầm",
+      "example": "我坐地铁去。",
+      "exampleReading": "wǒ zuò dìtiě qù.",
+      "exampleVi": "Tôi đi bằng tàu điện ngầm.",
+      "emoji": "🚇"
+    },
+    {
+      "term": "火车",
+      "reading": "huǒchē",
+      "meaning": "tàu hỏa",
+      "example": "火车很快。",
+      "exampleReading": "huǒchē hěn kuài.",
+      "exampleVi": "Tàu hỏa chạy nhanh.",
+      "emoji": "🚆"
+    },
+    {
+      "term": "自行车",
+      "reading": "zìxíngchē",
+      "meaning": "xe đạp",
+      "example": "我的自行车在这里。",
+      "exampleReading": "wǒ de zìxíngchē zài zhèlǐ.",
+      "exampleVi": "Xe đạp của tôi ở đây."
+    },
+    {
+      "term": "出租车",
+      "reading": "chūzūchē",
+      "meaning": "taxi",
+      "example": "我坐出租车。",
+      "exampleReading": "wǒ zuò chūzūchē.",
+      "exampleVi": "Tôi đi taxi."
+    },
+    {
+      "term": "公共汽车",
+      "reading": "gōnggòng qìchē",
+      "meaning": "xe buýt",
+      "example": "我坐公共汽车。",
+      "exampleReading": "wǒ zuò gōnggòng qìchē.",
+      "exampleVi": "Tôi đi xe buýt."
+    },
+    {
+      "term": "路",
+      "reading": "lù",
+      "meaning": "đường",
+      "example": "这条路很远。",
+      "exampleReading": "zhè tiáo lù hěn yuǎn.",
+      "exampleVi": "Con đường này rất xa."
+    },
+    {
+      "term": "北京",
+      "reading": "Běijīng",
+      "meaning": "Bắc Kinh",
+      "example": "我去北京。",
+      "exampleReading": "wǒ qù Běijīng.",
+      "exampleVi": "Tôi đi Bắc Kinh."
+    },
+    {
+      "term": "中国",
+      "reading": "Zhōngguó",
+      "meaning": "Trung Quốc",
+      "example": "我是中国人。",
+      "exampleReading": "wǒ shì Zhōngguó rén.",
+      "exampleVi": "Tôi là người Trung Quốc."
+    },
+    {
+      "term": "城市",
+      "reading": "chéngshì",
+      "meaning": "thành phố",
+      "example": "这个城市很大。",
+      "exampleReading": "zhège chéngshì hěn dà.",
+      "exampleVi": "Thành phố này rất lớn."
+    },
+    {
+      "term": "这里",
+      "reading": "zhèlǐ",
+      "meaning": "ở đây",
+      "example": "这里是学校。",
+      "exampleReading": "zhèlǐ shì xuéxiào.",
+      "exampleVi": "Ở đây là trường học."
+    },
+    {
+      "term": "那里",
+      "reading": "nàlǐ",
+      "meaning": "ở kia, ở đó",
+      "example": "那里有一个商店。",
+      "exampleReading": "nàlǐ yǒu yī gè shāngdiàn.",
+      "exampleVi": "Ở kia có một cửa hàng."
+    },
+    {
+      "term": "哪里",
+      "reading": "nǎlǐ",
+      "meaning": "ở đâu",
+      "example": "你在哪里？",
+      "exampleReading": "nǐ zài nǎlǐ?",
+      "exampleVi": "Bạn đang ở đâu?"
+    },
+    {
+      "term": "前面",
+      "reading": "qiánmiàn",
+      "meaning": "phía trước",
+      "example": "银行在前面。",
+      "exampleReading": "yínháng zài qiánmiàn.",
+      "exampleVi": "Ngân hàng ở phía trước."
+    },
+    {
+      "term": "后面",
+      "reading": "hòumiàn",
+      "meaning": "phía sau",
+      "example": "学校在后面。",
+      "exampleReading": "xuéxiào zài hòumiàn.",
+      "exampleVi": "Trường học ở phía sau."
+    },
+    {
+      "term": "旁边",
+      "reading": "pángbiān",
+      "meaning": "bên cạnh",
+      "example": "商店旁边有银行。",
+      "exampleReading": "shāngdiàn pángbiān yǒu yínháng.",
+      "exampleVi": "Bên cạnh cửa hàng có ngân hàng."
+    },
+    {
+      "term": "右边",
+      "reading": "yòubian",
+      "meaning": "bên phải",
+      "example": "医院在右边。",
+      "exampleReading": "yīyuàn zài yòubian.",
+      "exampleVi": "Bệnh viện ở bên phải."
+    },
+    {
+      "term": "左边",
+      "reading": "zuǒbian",
+      "meaning": "bên trái",
+      "example": "公园在左边。",
+      "exampleReading": "gōngyuán zài zuǒbian.",
+      "exampleVi": "Công viên ở bên trái."
+    },
+    {
+      "term": "地方",
+      "reading": "dìfang",
+      "meaning": "nơi, chỗ",
+      "example": "这个地方很好。",
+      "exampleReading": "zhège dìfang hěn hǎo.",
+      "exampleVi": "Chỗ này rất đẹp."
+    }
+  ]
+}

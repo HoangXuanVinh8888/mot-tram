@@ -1,0 +1,221 @@
+{
+  "slug": "zh-hsk1-an-uong",
+  "language": "zh",
+  "title": "HSK1: Ăn uống",
+  "description": "Các món ăn, đồ uống và động từ ăn uống thường gặp.",
+  "level": "HSK1",
+  "topic": "Ăn uống",
+  "position": 4,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "吃",
+      "reading": "chī",
+      "meaning": "ăn",
+      "example": "我想吃苹果。",
+      "exampleReading": "wǒ xiǎng chī píngguǒ.",
+      "exampleVi": "Tôi muốn ăn táo."
+    },
+    {
+      "term": "喝",
+      "reading": "hē",
+      "meaning": "uống",
+      "example": "我喝牛奶。",
+      "exampleReading": "wǒ hē niúnǎi.",
+      "exampleVi": "Tôi uống sữa."
+    },
+    {
+      "term": "饭",
+      "reading": "fàn",
+      "meaning": "cơm, bữa ăn",
+      "example": "我们吃饭吧。",
+      "exampleReading": "wǒmen chī fàn ba.",
+      "exampleVi": "Chúng ta ăn cơm đi."
+    },
+    {
+      "term": "菜",
+      "reading": "cài",
+      "meaning": "món ăn, rau",
+      "example": "这个菜很好吃。",
+      "exampleReading": "zhège cài hěn hǎochī.",
+      "exampleVi": "Món này rất ngon."
+    },
+    {
+      "term": "米饭",
+      "reading": "mǐfàn",
+      "meaning": "cơm (gạo nấu chín)",
+      "example": "我吃米饭。",
+      "exampleReading": "wǒ chī mǐfàn.",
+      "exampleVi": "Tôi ăn cơm."
+    },
+    {
+      "term": "面包",
+      "reading": "miànbāo",
+      "meaning": "bánh mì",
+      "example": "早上我吃面包。",
+      "exampleReading": "zǎoshang wǒ chī miànbāo.",
+      "exampleVi": "Buổi sáng tôi ăn bánh mì."
+    },
+    {
+      "term": "面条",
+      "reading": "miàntiáo",
+      "meaning": "mì sợi",
+      "example": "妈妈做面条。",
+      "exampleReading": "māma zuò miàntiáo.",
+      "exampleVi": "Mẹ nấu mì sợi."
+    },
+    {
+      "term": "苹果",
+      "reading": "píngguǒ",
+      "meaning": "quả táo",
+      "example": "这个苹果很大。",
+      "exampleReading": "zhège píngguǒ hěn dà.",
+      "exampleVi": "Quả táo này rất to.",
+      "emoji": "🍎"
+    },
+    {
+      "term": "香蕉",
+      "reading": "xiāngjiāo",
+      "meaning": "quả chuối",
+      "example": "我喜欢香蕉。",
+      "exampleReading": "wǒ xǐhuan xiāngjiāo.",
+      "exampleVi": "Tôi thích chuối.",
+      "emoji": "🍌"
+    },
+    {
+      "term": "西瓜",
+      "reading": "xīguā",
+      "meaning": "quả dưa hấu",
+      "example": "我想吃西瓜。",
+      "exampleReading": "wǒ xiǎng chī xīguā.",
+      "exampleVi": "Tôi muốn ăn dưa hấu.",
+      "emoji": "🍉"
+    },
+    {
+      "term": "水果",
+      "reading": "shuǐguǒ",
+      "meaning": "trái cây",
+      "example": "我买水果。",
+      "exampleReading": "wǒ mǎi shuǐguǒ.",
+      "exampleVi": "Tôi mua trái cây."
+    },
+    {
+      "term": "牛奶",
+      "reading": "niúnǎi",
+      "meaning": "sữa bò",
+      "example": "妈妈买牛奶。",
+      "exampleReading": "māma mǎi niúnǎi.",
+      "exampleVi": "Mẹ mua sữa.",
+      "emoji": "🥛"
+    },
+    {
+      "term": "咖啡",
+      "reading": "kāfēi",
+      "meaning": "cà phê",
+      "example": "我喝咖啡。",
+      "exampleReading": "wǒ hē kāfēi.",
+      "exampleVi": "Tôi uống cà phê.",
+      "emoji": "☕"
+    },
+    {
+      "term": "茶",
+      "reading": "chá",
+      "meaning": "trà",
+      "example": "爸爸喝茶。",
+      "exampleReading": "bàba hē chá.",
+      "exampleVi": "Bố uống trà.",
+      "emoji": "🍵"
+    },
+    {
+      "term": "鸡蛋",
+      "reading": "jīdàn",
+      "meaning": "trứng gà",
+      "example": "我吃两个鸡蛋。",
+      "exampleReading": "wǒ chī liǎng gè jīdàn.",
+      "exampleVi": "Tôi ăn hai quả trứng gà."
+    },
+    {
+      "term": "鱼",
+      "reading": "yú",
+      "meaning": "con cá",
+      "example": "鱼很好吃。",
+      "exampleReading": "yú hěn hǎochī.",
+      "exampleVi": "Cá rất ngon.",
+      "emoji": "🐟"
+    },
+    {
+      "term": "肉",
+      "reading": "ròu",
+      "meaning": "thịt",
+      "example": "我不吃肉。",
+      "exampleReading": "wǒ bù chī ròu.",
+      "exampleVi": "Tôi không ăn thịt."
+    },
+    {
+      "term": "饿",
+      "reading": "è",
+      "meaning": "đói",
+      "example": "我今天很饿。",
+      "exampleReading": "wǒ jīntiān hěn è.",
+      "exampleVi": "Hôm nay tôi rất đói."
+    },
+    {
+      "term": "渴",
+      "reading": "kě",
+      "meaning": "khát",
+      "example": "我很渴，想喝水。",
+      "exampleReading": "wǒ hěn kě, xiǎng hē shuǐ.",
+      "exampleVi": "Tôi rất khát, muốn uống nước."
+    },
+    {
+      "term": "好吃",
+      "reading": "hǎochī",
+      "meaning": "ngon",
+      "example": "这个面包很好吃。",
+      "exampleReading": "zhège miànbāo hěn hǎochī.",
+      "exampleVi": "Cái bánh mì này rất ngon."
+    },
+    {
+      "term": "饱",
+      "reading": "bǎo",
+      "meaning": "no",
+      "example": "我吃饱了。",
+      "exampleReading": "wǒ chī bǎo le.",
+      "exampleVi": "Tôi ăn no rồi."
+    },
+    {
+      "term": "早饭",
+      "reading": "zǎofàn",
+      "meaning": "bữa sáng",
+      "example": "我吃早饭。",
+      "exampleReading": "wǒ chī zǎofàn.",
+      "exampleVi": "Tôi ăn bữa sáng."
+    },
+    {
+      "term": "晚饭",
+      "reading": "wǎnfàn",
+      "meaning": "bữa tối",
+      "example": "我们吃晚饭吧。",
+      "exampleReading": "wǒmen chī wǎnfàn ba.",
+      "exampleVi": "Chúng ta ăn bữa tối đi."
+    },
+    {
+      "term": "饺子",
+      "reading": "jiǎozi",
+      "meaning": "sủi cảo, bánh chẻo",
+      "example": "今天吃饺子。",
+      "exampleReading": "jīntiān chī jiǎozi.",
+      "exampleVi": "Hôm nay ăn sủi cảo.",
+      "emoji": "🥟"
+    },
+    {
+      "term": "碗",
+      "reading": "wǎn",
+      "meaning": "cái bát",
+      "example": "碗在桌子上。",
+      "exampleReading": "wǎn zài zhuōzi shàng.",
+      "exampleVi": "Cái bát ở trên bàn.",
+      "emoji": "🥣"
+    }
+  ]
+}

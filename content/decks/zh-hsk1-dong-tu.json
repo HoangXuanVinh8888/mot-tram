@@ -1,0 +1,212 @@
+{
+  "slug": "zh-hsk1-dong-tu",
+  "language": "zh",
+  "title": "HSK1: Động từ thường dùng",
+  "description": "Các động từ cơ bản dùng hằng ngày: là, có, đi, xem, nói, học.",
+  "level": "HSK1",
+  "topic": "Động từ",
+  "position": 6,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "是",
+      "reading": "shì",
+      "meaning": "là",
+      "example": "我是学生。",
+      "exampleReading": "wǒ shì xuésheng.",
+      "exampleVi": "Tôi là học sinh."
+    },
+    {
+      "term": "有",
+      "reading": "yǒu",
+      "meaning": "có",
+      "example": "我有一个妹妹。",
+      "exampleReading": "wǒ yǒu yī gè mèimei.",
+      "exampleVi": "Tôi có một em gái."
+    },
+    {
+      "term": "在",
+      "reading": "zài",
+      "meaning": "ở, đang",
+      "example": "他在学校。",
+      "exampleReading": "tā zài xuéxiào.",
+      "exampleVi": "Anh ấy ở trường."
+    },
+    {
+      "term": "去",
+      "reading": "qù",
+      "meaning": "đi",
+      "example": "他去公园。",
+      "exampleReading": "tā qù gōngyuán.",
+      "exampleVi": "Anh ấy đi công viên."
+    },
+    {
+      "term": "来",
+      "reading": "lái",
+      "meaning": "đến",
+      "example": "朋友来了。",
+      "exampleReading": "péngyou lái le.",
+      "exampleVi": "Bạn bè đã đến."
+    },
+    {
+      "term": "看",
+      "reading": "kàn",
+      "meaning": "xem, nhìn",
+      "example": "妈妈看电视。",
+      "exampleReading": "māma kàn diànshì.",
+      "exampleVi": "Mẹ xem ti vi."
+    },
+    {
+      "term": "听",
+      "reading": "tīng",
+      "meaning": "nghe",
+      "example": "我听老师说。",
+      "exampleReading": "wǒ tīng lǎoshī shuō.",
+      "exampleVi": "Tôi nghe thầy giáo nói."
+    },
+    {
+      "term": "说",
+      "reading": "shuō",
+      "meaning": "nói",
+      "example": "他说你好。",
+      "exampleReading": "tā shuō nǐ hǎo.",
+      "exampleVi": "Anh ấy nói xin chào."
+    },
+    {
+      "term": "写",
+      "reading": "xiě",
+      "meaning": "viết",
+      "example": "我写名字。",
+      "exampleReading": "wǒ xiě míngzi.",
+      "exampleVi": "Tôi viết tên."
+    },
+    {
+      "term": "学",
+      "reading": "xué",
+      "meaning": "học",
+      "example": "我学中文。",
+      "exampleReading": "wǒ xué Zhōngwén.",
+      "exampleVi": "Tôi học tiếng Trung."
+    },
+    {
+      "term": "买",
+      "reading": "mǎi",
+      "meaning": "mua",
+      "example": "妈妈买菜。",
+      "exampleReading": "māma mǎi cài.",
+      "exampleVi": "Mẹ đi chợ mua thức ăn."
+    },
+    {
+      "term": "做",
+      "reading": "zuò",
+      "meaning": "làm, nấu",
+      "example": "爸爸做饭。",
+      "exampleReading": "bàba zuò fàn.",
+      "exampleVi": "Bố nấu cơm."
+    },
+    {
+      "term": "玩",
+      "reading": "wán",
+      "meaning": "chơi",
+      "example": "我们在公园玩。",
+      "exampleReading": "wǒmen zài gōngyuán wán.",
+      "exampleVi": "Chúng tôi chơi ở công viên."
+    },
+    {
+      "term": "喜欢",
+      "reading": "xǐhuan",
+      "meaning": "thích",
+      "example": "我喜欢学中文。",
+      "exampleReading": "wǒ xǐhuan xué Zhōngwén.",
+      "exampleVi": "Tôi thích học tiếng Trung."
+    },
+    {
+      "term": "想",
+      "reading": "xiǎng",
+      "meaning": "muốn, nhớ",
+      "example": "我想去中国。",
+      "exampleReading": "wǒ xiǎng qù Zhōngguó.",
+      "exampleVi": "Tôi muốn đi Trung Quốc."
+    },
+    {
+      "term": "会",
+      "reading": "huì",
+      "meaning": "biết, sẽ",
+      "example": "我会说中文。",
+      "exampleReading": "wǒ huì shuō Zhōngwén.",
+      "exampleVi": "Tôi biết nói tiếng Trung."
+    },
+    {
+      "term": "坐",
+      "reading": "zuò",
+      "meaning": "ngồi, đi (xe)",
+      "example": "我坐车去。",
+      "exampleReading": "wǒ zuò chē qù.",
+      "exampleVi": "Tôi đi bằng xe."
+    },
+    {
+      "term": "走",
+      "reading": "zǒu",
+      "meaning": "đi bộ, rời đi",
+      "example": "我们走吧。",
+      "exampleReading": "wǒmen zǒu ba.",
+      "exampleVi": "Chúng ta đi thôi."
+    },
+    {
+      "term": "开",
+      "reading": "kāi",
+      "meaning": "lái, mở",
+      "example": "他开车去学校。",
+      "exampleReading": "tā kāi chē qù xuéxiào.",
+      "exampleVi": "Anh ấy lái xe đến trường."
+    },
+    {
+      "term": "睡",
+      "reading": "shuì",
+      "meaning": "ngủ",
+      "example": "他睡觉了。",
+      "exampleReading": "tā shuìjiào le.",
+      "exampleVi": "Anh ấy đã đi ngủ."
+    },
+    {
+      "term": "知道",
+      "reading": "zhīdào",
+      "meaning": "biết",
+      "example": "我知道了。",
+      "exampleReading": "wǒ zhīdào le.",
+      "exampleVi": "Tôi biết rồi."
+    },
+    {
+      "term": "认识",
+      "reading": "rènshi",
+      "meaning": "quen biết",
+      "example": "我认识他。",
+      "exampleReading": "wǒ rènshi tā.",
+      "exampleVi": "Tôi quen anh ấy."
+    },
+    {
+      "term": "叫",
+      "reading": "jiào",
+      "meaning": "gọi, tên là",
+      "example": "我叫小明。",
+      "exampleReading": "wǒ jiào Xiǎomíng.",
+      "exampleVi": "Tôi tên là Tiểu Minh."
+    },
+    {
+      "term": "找",
+      "reading": "zhǎo",
+      "meaning": "tìm",
+      "example": "我在找书。",
+      "exampleReading": "wǒ zài zhǎo shū.",
+      "exampleVi": "Tôi đang tìm sách."
+    },
+    {
+      "term": "出",
+      "reading": "chū",
+      "meaning": "ra, đi ra",
+      "example": "他们出去玩。",
+      "exampleReading": "tāmen chū qù wán.",
+      "exampleVi": "Họ đi ra ngoài chơi."
+    }
+  ]
+}

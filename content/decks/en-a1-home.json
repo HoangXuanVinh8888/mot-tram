@@ -1,0 +1,197 @@
+{
+  "slug": "en-a1-home",
+  "language": "en",
+  "title": "Nhà cửa",
+  "description": "Các phòng và đồ vật thường thấy trong nhà.",
+  "level": "A1",
+  "topic": "Nhà cửa",
+  "position": 9,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "house",
+      "reading": "haʊs",
+      "meaning": "ngôi nhà",
+      "example": "We live in a small house with a garden.",
+      "exampleVi": "Chúng tôi sống trong một ngôi nhà nhỏ có vườn.",
+      "emoji": "🏠"
+    },
+    {
+      "term": "apartment",
+      "reading": "əˈpɑrtmənt",
+      "meaning": "căn hộ",
+      "example": "Our apartment has two bedrooms.",
+      "exampleVi": "Căn hộ của chúng tôi có hai phòng ngủ."
+    },
+    {
+      "term": "kitchen",
+      "reading": "ˈkɪtʃən",
+      "meaning": "nhà bếp",
+      "example": "Mom is cooking in the kitchen.",
+      "exampleVi": "Mẹ đang nấu ăn trong bếp."
+    },
+    {
+      "term": "bedroom",
+      "reading": "ˈbɛdrum",
+      "meaning": "phòng ngủ",
+      "example": "My bedroom is very quiet at night.",
+      "exampleVi": "Phòng ngủ của tôi rất yên tĩnh vào ban đêm."
+    },
+    {
+      "term": "bathroom",
+      "reading": "ˈbæθrum",
+      "meaning": "phòng tắm",
+      "example": "The bathroom is next to my room.",
+      "exampleVi": "Phòng tắm nằm cạnh phòng của tôi."
+    },
+    {
+      "term": "living room",
+      "reading": "ˈlɪvɪŋ rum",
+      "meaning": "phòng khách",
+      "example": "We watch TV in the living room.",
+      "exampleVi": "Chúng tôi xem ti vi ở phòng khách."
+    },
+    {
+      "term": "door",
+      "reading": "dɔr",
+      "meaning": "cửa ra vào",
+      "example": "Please close the door when you leave.",
+      "exampleVi": "Làm ơn đóng cửa khi bạn đi.",
+      "emoji": "🚪"
+    },
+    {
+      "term": "window",
+      "reading": "ˈwɪndoʊ",
+      "meaning": "cửa sổ",
+      "example": "Open the window, please. It is hot.",
+      "exampleVi": "Làm ơn mở cửa sổ ra. Trời nóng quá.",
+      "emoji": "🪟"
+    },
+    {
+      "term": "table",
+      "reading": "ˈteɪbəl",
+      "meaning": "cái bàn",
+      "example": "Put the plates on the table.",
+      "exampleVi": "Đặt các đĩa lên bàn."
+    },
+    {
+      "term": "chair",
+      "reading": "tʃɛr",
+      "meaning": "cái ghế",
+      "example": "Sit on this chair, please.",
+      "exampleVi": "Mời bạn ngồi lên chiếc ghế này.",
+      "emoji": "🪑"
+    },
+    {
+      "term": "bed",
+      "reading": "bɛd",
+      "meaning": "cái giường",
+      "example": "I go to bed at ten o'clock.",
+      "exampleVi": "Tôi đi ngủ lúc mười giờ.",
+      "emoji": "🛏️"
+    },
+    {
+      "term": "sofa",
+      "reading": "ˈsoʊfə",
+      "meaning": "ghế sofa",
+      "example": "The cat sleeps on the sofa.",
+      "exampleVi": "Con mèo ngủ trên ghế sofa.",
+      "emoji": "🛋️"
+    },
+    {
+      "term": "fridge",
+      "reading": "frɪdʒ",
+      "meaning": "tủ lạnh",
+      "example": "There is milk in the fridge.",
+      "exampleVi": "Trong tủ lạnh có sữa."
+    },
+    {
+      "term": "sink",
+      "reading": "sɪŋk",
+      "meaning": "bồn rửa",
+      "example": "Wash the cups in the sink.",
+      "exampleVi": "Rửa cốc trong bồn rửa."
+    },
+    {
+      "term": "shower",
+      "reading": "ˈʃaʊɚ",
+      "meaning": "vòi sen",
+      "example": "I take a shower every morning.",
+      "exampleVi": "Sáng nào tôi cũng tắm vòi sen.",
+      "emoji": "🚿"
+    },
+    {
+      "term": "lamp",
+      "reading": "læmp",
+      "meaning": "đèn bàn",
+      "example": "Turn on the lamp, it is dark.",
+      "exampleVi": "Bật đèn bàn lên, trời tối rồi."
+    },
+    {
+      "term": "key",
+      "reading": "ki",
+      "meaning": "chìa khóa",
+      "example": "Where is the key to the door?",
+      "exampleVi": "Chìa khóa cửa đâu rồi?",
+      "emoji": "🔑"
+    },
+    {
+      "term": "floor",
+      "reading": "flɔr",
+      "meaning": "sàn nhà",
+      "example": "The floor is clean and dry.",
+      "exampleVi": "Sàn nhà sạch và khô."
+    },
+    {
+      "term": "wall",
+      "reading": "wɔl",
+      "meaning": "bức tường",
+      "example": "A picture hangs on the wall.",
+      "exampleVi": "Một bức tranh treo trên tường."
+    },
+    {
+      "term": "garden",
+      "reading": "ˈɡɑrdən",
+      "meaning": "vườn",
+      "example": "We grow tomatoes in the garden.",
+      "exampleVi": "Chúng tôi trồng cà chua trong vườn."
+    },
+    {
+      "term": "towel",
+      "reading": "ˈtaʊəl",
+      "meaning": "khăn tắm",
+      "example": "Hang the towel on the wall.",
+      "exampleVi": "Treo khăn tắm lên tường."
+    },
+    {
+      "term": "plate",
+      "reading": "pleɪt",
+      "meaning": "cái đĩa",
+      "example": "Put the food on a plate.",
+      "exampleVi": "Bỏ thức ăn ra đĩa.",
+      "emoji": "🍽️"
+    },
+    {
+      "term": "spoon",
+      "reading": "spun",
+      "meaning": "cái thìa",
+      "example": "Use a spoon to eat soup.",
+      "exampleVi": "Dùng thìa để ăn súp.",
+      "emoji": "🥄"
+    },
+    {
+      "term": "clean",
+      "reading": "klin",
+      "meaning": "lau dọn, làm sạch",
+      "example": "Please clean your room today.",
+      "exampleVi": "Hôm nay làm ơn dọn phòng của con."
+    },
+    {
+      "term": "cook",
+      "reading": "kʊk",
+      "meaning": "nấu ăn",
+      "example": "My father likes to cook dinner.",
+      "exampleVi": "Bố tôi thích nấu bữa tối."
+    }
+  ]
+}

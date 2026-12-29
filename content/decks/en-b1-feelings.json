@@ -1,0 +1,187 @@
+{
+  "slug": "en-b1-feelings",
+  "language": "en",
+  "title": "Cảm xúc",
+  "description": "Cách diễn tả cảm xúc của bản thân và người khác.",
+  "level": "B1",
+  "topic": "Cảm xúc",
+  "position": 14,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "nervous",
+      "reading": "ˈnɝvəs",
+      "meaning": "lo lắng, hồi hộp",
+      "example": "I feel nervous before every presentation.",
+      "exampleVi": "Trước mỗi buổi thuyết trình tôi đều thấy hồi hộp."
+    },
+    {
+      "term": "excited",
+      "reading": "ɪkˈsaɪtɪd",
+      "meaning": "háo hức, phấn khích",
+      "example": "The kids are excited about the trip.",
+      "exampleVi": "Bọn trẻ rất háo hức về chuyến đi."
+    },
+    {
+      "term": "frustrated",
+      "reading": "ˈfrʌstreɪtɪd",
+      "meaning": "bực bội, nản chí",
+      "example": "I am frustrated because the train is late.",
+      "exampleVi": "Tôi bực bội vì tàu đến muộn."
+    },
+    {
+      "term": "relieved",
+      "reading": "rɪˈlivd",
+      "meaning": "nhẹ nhõm",
+      "example": "I felt relieved when the test ended.",
+      "exampleVi": "Tôi thấy nhẹ nhõm khi bài kiểm tra kết thúc."
+    },
+    {
+      "term": "confident",
+      "reading": "ˈkɑnfɪdənt",
+      "meaning": "tự tin",
+      "example": "She sounds confident when she speaks.",
+      "exampleVi": "Cô ấy nói chuyện nghe rất tự tin."
+    },
+    {
+      "term": "anxious",
+      "reading": "ˈæŋkʃəs",
+      "meaning": "lo âu",
+      "example": "He is anxious about his exam results.",
+      "exampleVi": "Anh ấy lo lắng về kết quả thi."
+    },
+    {
+      "term": "embarrassed",
+      "reading": "ɪmˈbɛrəst",
+      "meaning": "xấu hổ, ngượng",
+      "example": "I was embarrassed when I forgot his name.",
+      "exampleVi": "Tôi thấy ngượng khi quên tên anh ấy."
+    },
+    {
+      "term": "disappointed",
+      "reading": "ˌdɪsəˈpɔɪntɪd",
+      "meaning": "thất vọng",
+      "example": "We were disappointed by the final score.",
+      "exampleVi": "Chúng tôi thất vọng với tỷ số cuối cùng."
+    },
+    {
+      "term": "grateful",
+      "reading": "ˈɡreɪtfəl",
+      "meaning": "biết ơn",
+      "example": "I am grateful for your help.",
+      "exampleVi": "Tôi biết ơn sự giúp đỡ của bạn."
+    },
+    {
+      "term": "annoyed",
+      "reading": "əˈnɔɪd",
+      "meaning": "khó chịu, bực mình",
+      "example": "I was annoyed by the noise upstairs.",
+      "exampleVi": "Tôi bực mình vì tiếng ồn ở tầng trên."
+    },
+    {
+      "term": "bored",
+      "reading": "bɔrd",
+      "meaning": "chán",
+      "example": "The lecture was long and I got bored.",
+      "exampleVi": "Bài giảng dài quá và tôi thấy chán."
+    },
+    {
+      "term": "curious",
+      "reading": "ˈkjʊriəs",
+      "meaning": "tò mò",
+      "example": "I am curious about how it works.",
+      "exampleVi": "Tôi tò mò không biết nó hoạt động thế nào."
+    },
+    {
+      "term": "proud",
+      "reading": "praʊd",
+      "meaning": "tự hào",
+      "example": "Her parents are proud of her.",
+      "exampleVi": "Bố mẹ cô ấy rất tự hào về cô."
+    },
+    {
+      "term": "lonely",
+      "reading": "ˈloʊnli",
+      "meaning": "cô đơn",
+      "example": "He feels lonely in a new city.",
+      "exampleVi": "Anh ấy thấy cô đơn ở thành phố mới."
+    },
+    {
+      "term": "calm",
+      "reading": "kɑm",
+      "meaning": "bình tĩnh",
+      "example": "Stay calm and breathe slowly.",
+      "exampleVi": "Hãy bình tĩnh và thở chậm lại."
+    },
+    {
+      "term": "worried",
+      "reading": "ˈwɝid",
+      "meaning": "lo lắng",
+      "example": "Mom is worried because you are late.",
+      "exampleVi": "Mẹ lo lắng vì con về muộn."
+    },
+    {
+      "term": "jealous",
+      "reading": "ˈdʒɛləs",
+      "meaning": "ghen tị",
+      "example": "Don't be jealous of your brother.",
+      "exampleVi": "Đừng ghen tị với anh trai con."
+    },
+    {
+      "term": "surprised",
+      "reading": "sɚˈpraɪzd",
+      "meaning": "ngạc nhiên",
+      "example": "I was surprised by the big party.",
+      "exampleVi": "Tôi ngạc nhiên trước bữa tiệc lớn."
+    },
+    {
+      "term": "hopeful",
+      "reading": "ˈhoʊpfəl",
+      "meaning": "đầy hy vọng",
+      "example": "We are hopeful about the new plan.",
+      "exampleVi": "Chúng tôi đầy hy vọng về kế hoạch mới."
+    },
+    {
+      "term": "upset",
+      "reading": "ʌpˈsɛt",
+      "meaning": "buồn bã, khó chịu",
+      "example": "She was upset after the argument.",
+      "exampleVi": "Cô ấy buồn sau cuộc cãi vã."
+    },
+    {
+      "term": "stressed",
+      "reading": "strɛst",
+      "meaning": "căng thẳng",
+      "example": "I feel stressed when I have too many tasks.",
+      "exampleVi": "Tôi thấy căng thẳng khi có quá nhiều việc."
+    },
+    {
+      "term": "confused",
+      "reading": "kənˈfjuzd",
+      "meaning": "bối rối",
+      "example": "I am confused by these instructions.",
+      "exampleVi": "Tôi bối rối trước những hướng dẫn này."
+    },
+    {
+      "term": "comfortable",
+      "reading": "ˈkʌmftɚbəl",
+      "meaning": "thoải mái",
+      "example": "Make yourself comfortable on the sofa.",
+      "exampleVi": "Cứ tự nhiên, ngồi thoải mái trên ghế sofa nhé."
+    },
+    {
+      "term": "amused",
+      "reading": "əˈmjuzd",
+      "meaning": "thích thú, buồn cười",
+      "example": "The children were amused by the clown.",
+      "exampleVi": "Bọn trẻ thích thú với chú hề."
+    },
+    {
+      "term": "satisfied",
+      "reading": "ˈsætɪsfaɪd",
+      "meaning": "hài lòng",
+      "example": "I am satisfied with the final result.",
+      "exampleVi": "Tôi hài lòng với kết quả cuối cùng."
+    }
+  ]
+}

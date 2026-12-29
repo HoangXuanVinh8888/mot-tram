@@ -1,0 +1,195 @@
+{
+  "slug": "en-it-web",
+  "language": "en",
+  "title": "Web cơ bản",
+  "description": "Từ vựng khi lướt web và dùng các trang web hằng ngày.",
+  "level": "A2",
+  "topic": "Công việc IT",
+  "position": 2,
+  "reviewed": false,
+  "words": [
+    {
+      "term": "website",
+      "reading": "ˈwɛbsaɪt",
+      "meaning": "website, trang web",
+      "example": "This website loads very slowly on my phone.",
+      "exampleVi": "Trang web này tải rất chậm trên điện thoại của tôi."
+    },
+    {
+      "term": "browser",
+      "reading": "ˈbraʊzɚ",
+      "meaning": "trình duyệt web",
+      "example": "Close the browser and open it again.",
+      "exampleVi": "Đóng trình duyệt rồi mở lại.",
+      "emoji": "🌐"
+    },
+    {
+      "term": "webpage",
+      "reading": "ˈwɛbpeɪdʒ",
+      "meaning": "một trang riêng của website",
+      "example": "Each webpage on this site has the same menu.",
+      "exampleVi": "Mỗi trang trên website này đều có cùng một menu."
+    },
+    {
+      "term": "link",
+      "reading": "lɪŋk",
+      "meaning": "liên kết, đường dẫn",
+      "example": "Click the link to reset your password.",
+      "exampleVi": "Nhấp vào liên kết để đặt lại mật khẩu.",
+      "emoji": "🔗"
+    },
+    {
+      "term": "button",
+      "reading": "ˈbʌtn̩",
+      "meaning": "nút bấm",
+      "example": "Press the blue button to send the form.",
+      "exampleVi": "Nhấn nút màu xanh để gửi biểu mẫu."
+    },
+    {
+      "term": "form",
+      "reading": "fɔrm",
+      "meaning": "biểu mẫu",
+      "example": "Fill in the form before you submit it.",
+      "exampleVi": "Điền biểu mẫu trước khi bạn gửi nó."
+    },
+    {
+      "term": "login",
+      "reading": "ˈlɔɡɪn",
+      "meaning": "đăng nhập",
+      "example": "I forgot my login details again.",
+      "exampleVi": "Tôi lại quên thông tin đăng nhập rồi."
+    },
+    {
+      "term": "password",
+      "reading": "ˈpæswɝd",
+      "meaning": "mật khẩu",
+      "example": "Choose a password with at least eight characters.",
+      "exampleVi": "Hãy chọn mật khẩu có ít nhất tám ký tự.",
+      "emoji": "🔑"
+    },
+    {
+      "term": "search",
+      "reading": "sɝtʃ",
+      "meaning": "tìm kiếm",
+      "example": "Use the search box at the top.",
+      "exampleVi": "Hãy dùng ô tìm kiếm ở phía trên.",
+      "emoji": "🔍"
+    },
+    {
+      "term": "download",
+      "reading": "ˈdaʊnloʊd",
+      "meaning": "tải xuống",
+      "example": "The file takes five minutes to download.",
+      "exampleVi": "Tập tin này mất năm phút để tải xuống.",
+      "emoji": "⬇️"
+    },
+    {
+      "term": "upload",
+      "reading": "ˈʌploʊd",
+      "meaning": "tải lên",
+      "example": "Upload your photo to update your profile.",
+      "exampleVi": "Tải ảnh của bạn lên để cập nhật hồ sơ.",
+      "emoji": "⬆️"
+    },
+    {
+      "term": "click",
+      "reading": "klɪk",
+      "meaning": "nhấp, bấm chuột",
+      "example": "Click here to see the full report.",
+      "exampleVi": "Nhấp vào đây để xem báo cáo đầy đủ."
+    },
+    {
+      "term": "scroll",
+      "reading": "skroʊl",
+      "meaning": "cuộn trang",
+      "example": "Scroll down to see more products.",
+      "exampleVi": "Cuộn xuống để xem thêm sản phẩm."
+    },
+    {
+      "term": "refresh",
+      "reading": "rɪˈfrɛʃ",
+      "meaning": "tải lại trang",
+      "example": "Refresh the page if the photo does not show.",
+      "exampleVi": "Hãy tải lại trang nếu ảnh không hiện."
+    },
+    {
+      "term": "menu",
+      "reading": "ˈmɛnju",
+      "meaning": "danh mục chọn",
+      "example": "Open the menu on the left side.",
+      "exampleVi": "Mở danh mục ở phía bên trái."
+    },
+    {
+      "term": "icon",
+      "reading": "ˈaɪkɑn",
+      "meaning": "biểu tượng",
+      "example": "Tap the settings icon in the corner.",
+      "exampleVi": "Chạm vào biểu tượng cài đặt ở góc."
+    },
+    {
+      "term": "tab",
+      "reading": "tæb",
+      "meaning": "thẻ trình duyệt",
+      "example": "I have twenty tabs open right now.",
+      "exampleVi": "Lúc này tôi đang mở hai mươi thẻ."
+    },
+    {
+      "term": "server",
+      "reading": "ˈsɝvɚ",
+      "meaning": "máy chủ",
+      "example": "The server is down, so the site is offline.",
+      "exampleVi": "Máy chủ bị sập nên trang web ngoại tuyến."
+    },
+    {
+      "term": "domain",
+      "reading": "doʊˈmeɪn",
+      "meaning": "tên miền",
+      "example": "The domain name expires next month.",
+      "exampleVi": "Tên miền sẽ hết hạn vào tháng sau."
+    },
+    {
+      "term": "cache",
+      "reading": "kæʃ",
+      "meaning": "bộ nhớ đệm",
+      "example": "Clear the cache if the old page appears.",
+      "exampleVi": "Xóa bộ nhớ đệm nếu vẫn hiện trang cũ."
+    },
+    {
+      "term": "homepage",
+      "reading": "ˈhoʊmpeɪdʒ",
+      "meaning": "trang chủ",
+      "example": "Go back to the homepage and start again.",
+      "exampleVi": "Quay lại trang chủ và bắt đầu lại.",
+      "emoji": "🏠"
+    },
+    {
+      "term": "mobile",
+      "reading": "ˈmoʊbəl",
+      "meaning": "trên điện thoại, di động",
+      "example": "Our website works well on mobile.",
+      "exampleVi": "Trang web của chúng tôi chạy tốt trên điện thoại."
+    },
+    {
+      "term": "submit",
+      "reading": "səbˈmɪt",
+      "meaning": "gửi (biểu mẫu)",
+      "example": "Submit the form before Friday.",
+      "exampleVi": "Hãy gửi biểu mẫu trước thứ Sáu."
+    },
+    {
+      "term": "address",
+      "reading": "əˈdrɛs",
+      "meaning": "địa chỉ web",
+      "example": "Type the address in the top bar.",
+      "exampleVi": "Gõ địa chỉ vào thanh ở phía trên."
+    },
+    {
+      "term": "bookmark",
+      "reading": "ˈbʊkmɑrk",
+      "meaning": "đánh dấu trang",
+      "example": "Bookmark this page so you can read it later.",
+      "exampleVi": "Đánh dấu trang này để đọc sau.",
+      "emoji": "🔖"
+    }
+  ]
+}
