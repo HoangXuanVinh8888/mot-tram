@@ -1,0 +1,47 @@
+# Một Trạm
+
+Web học tiếng Anh và tiếng Trung cho người lười, cần lộ trình rõ. Người dùng đầu tiên là chủ dự án. Trả lời bằng tiếng Việt, ngắn, dễ hiểu.
+
+Đọc khi cần: `docs/PLAN.md` (phạm vi, giai đoạn), `docs/DESIGN.md` (giao diện), `docs/WORKFLOW.md` (chia việc cho các model), `docs/LICENSES.md`.
+
+## Lệnh
+
+| Lệnh | Để làm gì |
+|---|---|
+| `npm run db:start` / `db:stop` | Bật, tắt database trong Docker (tự tạo khóa ở lần đầu) |
+| `npm run dev` | Mở web tại http://localhost:3000 |
+| `npm run start:phone` | Bản cho điện thoại cùng Wi-Fi |
+| `npm run check` | Kiểu, lint, kiểm thử đơn vị |
+| `npm run check:all` | Thêm phân quyền database, build, kiểm thử trình duyệt |
+| `npm run db:migrate` | Chạy migration mới |
+| `npm run db:backup` / `db:restore -- <file>` | Sao lưu, khôi phục |
+
+Email thử (xác nhận, quên mật khẩu) hiện ở http://localhost:54324.
+
+## Cấu trúc
+
+- `src/modules/`: nghiệp vụ, TypeScript thuần, không import React, Next hay Supabase.
+- `src/config/`: mọi ngưỡng và hằng số.
+- `src/server/`: đăng nhập, gọi database. Chỉ chạy ở máy chủ.
+- `src/components/`, `src/app/`: giao diện. Chữ hiển thị nằm trong `src/i18n/vi.ts`.
+- `supabase/migrations/`: mọi thay đổi database. Không sửa migration đã commit.
+- `tests/`: kiểm thử đơn vị và trình duyệt; `supabase/tests/`: phân quyền.
+
+## Quy tắc bắt buộc
+
+- **Kho mã sẽ công khai:** không commit khóa bí mật, dữ liệu người dùng, đề thi, đáp án. Không tắt hook commit.
+- **0 đồng:** không thêm dịch vụ hay API trả phí. Cần thì hỏi trước.
+- **Giấy phép AGPL-3.0:** thư viện, model, ảnh, dữ liệu mới phải tương thích và ghi vào `docs/LICENSES.md`.
+- **Bảng mới** phải bật RLS, cấp quyền theo cột và có kiểm thử người A không đọc, không sửa được của người B.
+- **Máy chủ** tính điểm và kiểm tra dữ liệu, không tin số liệu trình duyệt gửi lên.
+- **Mỗi trang riêng tư** tự gọi `requireUser()`. `src/proxy.ts` chỉ làm mới phiên, không phải lớp bảo vệ.
+- **Database** chỉ mở ở 127.0.0.1. Không dùng `supabase start`: lệnh đó mở cổng ra cả mạng.
+- **Mỗi màn hình** có trạng thái đang tải, trống, lỗi, mất mạng và dùng được bằng bàn phím.
+- **DeepSeek** chỉ gọi qua `scripts/deepseek.mjs`; không giao đăng nhập, phân quyền, migration, khóa bí mật. Luôn tự chạy kiểm thử và đọc thay đổi.
+- **Hỏi trước khi** tạo tài khoản dịch vụ, tạo kho GitHub, công khai mã, đưa web lên mạng, xóa dữ liệu, tốn tiền, hoặc làm khác `docs/PLAN.md`.
+
+## Dễ vấp
+
+- TypeScript 6 và ESLint 9 là cố ý: bản lớn hơn chưa chạy với bộ lint của Next.
+- Next 16 dùng `src/proxy.ts` thay cho `middleware.ts`.
+- Playwright dùng Edge có sẵn, cổng 3100 và 3101. Email thử có đuôi `@e2e-test.local` và tự bị xóa.
