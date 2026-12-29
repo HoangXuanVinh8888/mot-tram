@@ -752,3 +752,41 @@
   border-radius: 999px;
   background: radial-gradient(closest-side, rgb(255 140 56 / 0.42), rgb(255 140 56 / 0.12) 60%, transparent);
 }
+
+/*
+ * A flashcard that turns. Both faces sit in one grid cell, so the card is as tall as the taller face.
+ * The turn takes longer than other motion on purpose: any faster and it reads as a flicker, not a card.
+ */
+.flip {
+  perspective: 1200px;
+}
+.flip-card {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(0.3, 0.1, 0.2, 1);
+}
+.flip-card[data-turned="true"] {
+  transform: rotateY(180deg);
+}
+/* The front needs a transform of its own, or Safari shows its positioned children through the back. */
+.flip-face {
+  grid-area: 1 / 1;
+  min-width: 0;
+  transform: rotateY(0deg);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+/* Without motion nothing rotates: the face that is not shown is simply hidden. */
+@media (prefers-reduced-motion: reduce) {
+  .flip-card[data-turned="true"],
+  .flip-back {
+    transform: none;
+  }
+  .flip-card[data-turned="true"] > :not(.flip-back),
+  .flip-card:not([data-turned="true"]) > .flip-back {
+    visibility: hidden;
+  }
+}

@@ -1,6 +1,6 @@
 'use client'
 
-import { CircleCheck, CircleX, Clock, Frown, Laugh, type LucideIcon, Meh, Smile, Star, X } from 'lucide-react'
+import { CircleCheck, CircleX, Clock, Star, X } from 'lucide-react'
 import Link from '@/components/ui/Link'
 import { unstable_rethrow } from 'next/navigation'
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react'
@@ -11,19 +11,14 @@ import { Alert } from '@/components/ui/Alert'
 import { useHydrated, useOnline } from '@/components/ui/useBrowser'
 import { sessionText as t } from '@/i18n/session'
 import type { Answer, Feedback, ItemView, SessionState, WordFace } from '@/modules/learning/view'
-import { reveal, sendAnswer } from '@/server/sessions/actions'
+import { sendAnswer } from '@/server/sessions/actions'
+import { Flashcard } from './Flashcard'
 import { Speak } from './Speak'
 import { StartButton } from './StartButton'
-import { ForeignWord, WordPicture } from './Word'
+import { ForeignWord, WordExample, WordPicture } from './Word'
 
 type Problem = 'too_fast' | 'failed' | null
 
-const RATINGS: { icon: LucideIcon; tone: string }[] = [
-  { icon: Frown, tone: 'text-danger' },
-  { icon: Meh, tone: 'text-gold-ink' },
-  { icon: Smile, tone: 'text-ok' },
-  { icon: Laugh, tone: 'text-en' },
-]
 /** Where each spark of the finished screen flies to: x, y in pixels, colour, delay. */
 const SPARKS: [number, number, string, number][] = [
   [-96, -70, 'bg-gold', 150],
@@ -64,7 +59,7 @@ export function SessionPlayer({ initial }: { initial: SessionState }) {
       const result = await sendAnswer(state.id, item.index, { ...value, responseMs: Date.now() - shownAt.current })
       if ('error' in result) setProblem(result.error)
       else {
-        // A flashcard was rated by the person, so there is nothing to correct: go straight on.
+        // A flashcard was judged by the person, so there is nothing to correct: go straight on.
         setFeedback(result.feedback && result.feedback.activity !== 'flashcard' ? result.feedback : null)
         setGained(result.feedback?.activity === 'flashcard' ? result.feedback.points : null)
         setState(result.state)
@@ -90,11 +85,16 @@ export function SessionPlayer({ initial }: { initial: SessionState }) {
   if (!item) return <Done state={state} />
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-4">
       <Top state={state} at={item.index} gained={gained} />
-      {item.index === 0 && state.reason && <p className="text-center text-muted">{state.reason}</p>}
-      <Question key={item.index} item={item} sessionId={state.id} locked={locked} answer={answer} onProblem={setProblem} />
       {status}
+      {item.activity === 'flashcard' ? (
+        <Flashcard key={item.index} item={item} sessionId={state.id} locked={locked} answer={answer} onProblem={setProblem} />
+      ) : (
+        <Question key={item.index} item={item} locked={locked} answer={answer} />
+      )}
+      {/* Under the question, so the first card and its button still fit one phone screen. */}
+      {item.index === 0 && state.reason && <p className="text-center text-muted">{state.reason}</p>}
       <p role="status" className="sr-only">
         {busy ? t.sending : ''}
       </p>
@@ -105,7 +105,7 @@ export function SessionPlayer({ initial }: { initial: SessionState }) {
 /** Where the person is: a way out, the bar, the count and the points just won. */
 function Top({ state, at, gained }: { state: SessionState; at: number; gained?: number | null }) {
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-1">
       <div className="flex items-center gap-3">
         <Link href="/" aria-label={t.quit} title={t.quit} className="-ml-2 flex size-11 shrink-0 items-center justify-center rounded-xl text-muted transition-colors hover:bg-raised hover:text-ink">
           <X aria-hidden="true" size={24} />
@@ -132,47 +132,26 @@ function useFocusOnMount<T extends HTMLElement>() {
 }
 
 type QuestionProps = {
-  item: ItemView
-  sessionId: string
+  item: Exclude<ItemView, { activity: 'flashcard' }>
   locked: boolean
   answer: (value: Answer) => void
-  onProblem: (problem: Problem) => void
 }
 
-function Question({ item, sessionId, locked, answer, onProblem }: QuestionProps) {
+function Question({ item, locked, answer }: QuestionProps) {
   const heading = useFocusOnMount<HTMLHeadingElement>()
-  const [back, setBack] = useState<WordFace | null>(null)
   const [text, setText] = useState('')
   const [showText, setShowText] = useState(false)
   const { language } = item
+  const choices = 'options' in item ? item.options.length : 0
 
-  async function flip() {
-    onProblem(null)
-    try {
-      const word = await reveal(sessionId, item.index)
-      if (word) setBack(word)
-      else onProblem('failed')
-    } catch (error) {
-      unstable_rethrow(error)
-      onProblem('failed')
-    }
-  }
-
-  const title = item.activity === 'flashcard' && item.isNew ? t.meet : t.prompts[item.activity]
-  const choices = item.activity === 'flashcard' ? (back ? t.ratings.length : 0) : 'options' in item ? item.options.length : 0
-  const canFlip = item.activity === 'flashcard' && !back
-
-  // Number keys pick an option or a rating; Enter turns the card. Never while typing or on a button.
+  // Number keys pick an option. Never while typing or on a button.
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
       if (locked || event.ctrlKey || event.metaKey || event.altKey || typing(event.target)) return
       const n = Number(event.key)
-      if (canFlip && (event.key === 'Enter' || event.key === ' ')) {
+      if (Number.isInteger(n) && n >= 1 && n <= choices) {
         event.preventDefault()
-        void flip()
-      } else if (Number.isInteger(n) && n >= 1 && n <= choices) {
-        event.preventDefault()
-        answer(item.activity === 'flashcard' ? { rating: n } : { choice: n - 1 })
+        answer({ choice: n - 1 })
       }
     }
     window.addEventListener('keydown', onKey)
@@ -184,11 +163,11 @@ function Question({ item, sessionId, locked, answer, onProblem }: QuestionProps)
       <div className="flex flex-col items-center gap-2">
         {item.isNew && <p className="chip chip-brand">{t.newWord}</p>}
         <h1 ref={heading} tabIndex={-1} className="rounded-lg text-center text-xl font-semibold text-muted">
-          {title}
+          {t.prompts[item.activity]}
         </h1>
       </div>
 
-      {(item.activity === 'flashcard' || item.activity === 'choice') && (
+      {item.activity === 'choice' && (
         <>
           <ForeignWord language={language} term={item.term} reading={item.reading} />
           <Speak language={language} text={item.term} />
@@ -201,34 +180,6 @@ function Question({ item, sessionId, locked, answer, onProblem }: QuestionProps)
         </>
       )}
       {item.activity === 'listening' && <Listen item={item} showText={showText} onShow={() => setShowText(true)} />}
-
-      {item.activity === 'flashcard' &&
-        (back ? (
-          <>
-            <Back word={back} language={language} />
-            <fieldset className="flex flex-col gap-2">
-              <legend className="mb-3 w-full text-center font-semibold">{t.howWell}</legend>
-              <div className="grid grid-cols-2 gap-x-3 gap-y-2">
-                {t.ratings.map((label, i) => {
-                  const { icon: Icon, tone } = RATINGS[i]!
-                  return (
-                    <button key={label} type="button" className="btn justify-start !px-3" disabled={locked} onClick={() => answer({ rating: i + 1 })}>
-                      <Icon aria-hidden="true" size={24} className={`shrink-0 ${tone}`} />
-                      <span className="grow text-left">{label}</span>
-                      <kbd aria-hidden="true" className={KEY}>
-                        {i + 1}
-                      </kbd>
-                    </button>
-                  )
-                })}
-              </div>
-            </fieldset>
-          </>
-        ) : (
-          <button type="button" className="btn btn-main min-h-[60px]" disabled={locked} onClick={flip}>
-            {t.reveal}
-          </button>
-        ))}
 
       {(item.activity === 'choice' || item.activity === 'listening') && (
         <ul className="flex flex-col gap-2">
@@ -295,7 +246,7 @@ function Question({ item, sessionId, locked, answer, onProblem }: QuestionProps)
           </button>
         </form>
       )}
-      {(choices > 0 || canFlip) && <p className="text-center text-sm text-muted max-lg:hidden">{canFlip ? t.keyReveal : t.keys}</p>}
+      {choices > 0 && <p className="text-center text-sm text-muted max-lg:hidden">{t.keys}</p>}
     </div>
   )
 }
@@ -324,15 +275,7 @@ function Back({ word, language }: { word: WordFace; language: SessionState['lang
     <div role="status" className="flex animate-pop flex-col gap-2 rounded-card bg-raised p-5 text-center [overflow-wrap:anywhere]">
       <WordPicture picture={word} />
       <p className="text-2xl font-bold">{word.meaning}</p>
-      {word.example && (
-        <>
-          <p lang={language === 'zh' ? 'zh-Hans' : 'en'} className="text-lg">
-            {word.example}
-          </p>
-          {word.exampleReading && <p className="text-muted">{word.exampleReading}</p>}
-          <p className="text-muted">{word.exampleVi}</p>
-        </>
-      )}
+      <WordExample word={word} language={language} />
     </div>
   )
 }

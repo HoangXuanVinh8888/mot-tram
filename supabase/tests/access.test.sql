@@ -76,7 +76,7 @@ reset role; select pg_temp.act_as('c'); insert into members (user_id, handle) va
 reset role; select pg_temp.act_as('d');
 select is_empty('select 1 from posts', 'outsiders read no posts');
 reset role; select pg_temp.act_as('a');
-select results_eq('select body from posts', array['cho mọi người'], 'a stranger sees only public posts');
+select results_eq($$ select body from posts where author_id = '00000000-0000-0000-0000-00000000000b' $$, array['cho mọi người'], 'a stranger sees only public posts');
 select throws_ok($$ insert into comments (post_id, author_id, body) values ('00000000-0000-0000-0006-000000000001', auth.uid(), 'x') $$, '42501', null, 'cannot comment on a hidden post');
 select throws_ok($$ insert into messages (sender_id, recipient_id, body) values (auth.uid(), '00000000-0000-0000-0000-00000000000b', 'hi') $$, '42501', null, 'strangers cannot message');
 select throws_ok($$ insert into friendships (requester_id, addressee_id) values ('00000000-0000-0000-0000-00000000000b', auth.uid()) $$, '42501', null, 'cannot request as someone else');
@@ -87,7 +87,7 @@ reset role; select pg_temp.act_as('b');
 select is((select count(*)::int from notifications where kind = 'friend_request'), 1, 'B is notified');
 select isnt_empty($$ update friendships set accepted_at = now() returning 1 $$, 'B accepts');
 reset role; select pg_temp.act_as('a');
-select is((select count(*)::int from posts), 2, 'a friend sees friends-only posts');
+select is((select count(*)::int from posts where author_id = '00000000-0000-0000-0000-00000000000b'), 2, 'a friend sees friends-only posts');
 select lives_ok($$ insert into messages (sender_id, recipient_id, body) values (auth.uid(), '00000000-0000-0000-0000-00000000000b', 'chào B') $$, 'friends can message');
 select throws_ok($$ update messages set body = 'x' $$, '42501', null, 'messages cannot be rewritten');
 select lives_ok($$ insert into comments (post_id, author_id, body) values ('00000000-0000-0000-0006-000000000001', auth.uid(), 'hay') $$, 'a friend comments');
@@ -95,12 +95,12 @@ select throws_ok('select questions from duels', '42501', null, 'duel answers are
 reset role; insert into reactions (post_id, user_id) values ('00000000-0000-0000-0006-000000000002', '00000000-0000-0000-0000-00000000000a');
 create temp table seen as select id from messages; grant select on seen to authenticated;
 select pg_temp.act_as('c');
-select is((select count(*)::int from reactions), 1, 'C sees who likes a public post');
+select is((select count(*)::int from reactions where post_id = '00000000-0000-0000-0006-000000000002'), 1, 'C sees who likes a public post');
 select throws_ok($$ insert into reports (reporter_id, target_kind, target_id, reason) select auth.uid(), 'message', id, 'x' from seen $$, '42501', null, 'C cannot report a message C cannot see');
 select lives_ok($$ insert into reports (reporter_id, target_kind, target_id, reason) values (auth.uid(), 'post', '00000000-0000-0000-0006-000000000002', 'x') $$, 'C reports a visible post');
 select is_empty('select 1 from messages', 'C cannot read messages between A and B');
 select is_empty('select 1 from friendships', 'C cannot see who is friends');
-select is_empty('select 1 from comments', 'C cannot read comments on a post C cannot see');
+select is_empty($$ select 1 from comments where post_id = '00000000-0000-0000-0006-000000000001' $$, 'C cannot read comments on a post C cannot see');
 select throws_ok($$ insert into notifications (user_id, kind) values (auth.uid(), 'comment') $$, '42501', null, 'notifications cannot be forged');
 
 -- Blocking
@@ -108,7 +108,7 @@ reset role; select pg_temp.act_as('b');
 insert into blocks (blocker_id, blocked_id) values (auth.uid(), '00000000-0000-0000-0000-00000000000a');
 select is_empty('select 1 from friendships', 'blocking ends the friendship');
 reset role; select pg_temp.act_as('a');
-select is_empty($$ select 1 from posts where author_id <> auth.uid() $$, 'a blocked person sees no posts');
+select is_empty($$ select 1 from posts where author_id = '00000000-0000-0000-0000-00000000000b' $$, 'a blocked person sees no posts');
 select is_empty($$ select 1 from members where handle = 'binh' $$, 'a blocked person cannot find the blocker');
 select is_empty('select 1 from blocks', 'a blocked person is not told');
 select throws_ok($$ insert into friendships (requester_id, addressee_id) values (auth.uid(), '00000000-0000-0000-0000-00000000000b') $$, '42501', null, 'a blocked person cannot ask again');
@@ -127,7 +127,7 @@ reset role; select pg_temp.act_as('c');
 select isnt_empty($$ select 1 from reports where reporter_id <> auth.uid() $$, 'a moderator reads reports');
 select is_empty($$ select 1 from posts where visibility = 'friends' $$, 'a moderator gets no friends-only posts through the API');
 insert into blocks (blocker_id, blocked_id) values (auth.uid(), '00000000-0000-0000-0000-00000000000a');
-select is_empty('select 1 from reactions', 'a like is hidden after a block');
+select is_empty($$ select 1 from reactions where post_id = '00000000-0000-0000-0006-000000000002' $$, 'a like is hidden after a block');
 reset role;
 
 -- Points

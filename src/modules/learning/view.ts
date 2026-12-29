@@ -15,7 +15,7 @@ export type WordFace = Face & {
 export type Picture = Pick<WordFace, 'wordId' | 'emoji' | 'photo'>
 
 export type ItemView = { index: number; isNew: boolean; language: LanguageCode } & (
-  | { activity: 'flashcard'; term: string; reading: string }
+  | { activity: 'flashcard'; term: string; reading: string; /** Back at the end of the session because it was starred. */ again: boolean }
   | { activity: 'choice'; term: string; reading: string; options: string[] }
   | { activity: 'reverse'; meaning: string; picture: Picture; options: { term: string; reading: string }[] }
   | { activity: 'typing'; meaning: string; picture: Picture }
@@ -42,4 +42,5 @@ export type SessionState = {
 
 export type Feedback = { correct: boolean; points: number; word: WordFace; activity: Activity }
 
-export type Answer = { choice?: number; text?: string; rating?: number; responseMs?: number }
+/** On a flashcard: `star` means not remembered yet, `known` means the person went on without turning it. */
+export type Answer = { choice?: number; text?: string; star?: boolean; known?: boolean; responseMs?: number }

@@ -43,21 +43,23 @@ async function finishSession(page: Page, shot?: string) {
   const main = page.getByRole('main')
   const seen = new Set<string>()
   for (let turn = 0; turn < 80; turn++) {
-    const reveal = main.getByRole('button', { name: 'Xem nghĩa' })
+    const skip = main.getByRole('button', { name: 'Biết rồi, tiếp' })
     const next = main.getByRole('button', { name: 'Tiếp', exact: true })
     const unknown = main.getByRole('button', { name: 'Không biết' })
     const done = main.getByRole('heading', { name: 'Xong phiên hôm nay' })
     const option = main.locator('ul button:enabled').first()
-    const rate = main.getByRole('button', { name: 'Nhớ được' })
-    await expect(reveal.or(next).or(unknown).or(done).or(option).or(rate).first()).toBeVisible()
+    await expect(skip.or(next).or(unknown).or(done).or(option).first()).toBeVisible()
     if (await done.isVisible()) return
     const before = await main.innerText()
-    const kind = (await next.isVisible()) ? 'result' : ((await main.locator('h1').textContent()) ?? '')
+    const kind = (await next.isVisible()) && !(await main.getByRole('button', { name: 'Lật thẻ' }).isVisible()) ? 'result' : ((await main.locator('h1').textContent()) ?? '')
     if (shot && !seen.has(kind)) await looksRight(page, `${shot}-${seen.size}`)
     seen.add(kind)
     if (await next.isVisible()) await next.click()
-    else if (await reveal.isVisible()) await reveal.click()
-    else if (await rate.isVisible()) await rate.click()
+    else if (await skip.isVisible()) {
+      // Turned first: a word passed unturned counts as known and is not asked again.
+      await main.getByRole('button', { name: 'Lật thẻ' }).click()
+      await expect(next).toBeEnabled()
+    }
     else if (await unknown.isVisible()) await unknown.click()
     else await option.click()
     // Wait for the server: the screen has changed and nothing is being sent any more.
@@ -169,9 +171,10 @@ for (const language of ['en', 'zh'] as const) {
     await expect(page.getByRole('main')).not.toContainText('quả táo')
     expect(await page.content()).not.toContain('quả táo')
 
-    await page.getByRole('button', { name: 'Xem nghĩa' }).click()
+    await page.getByRole('button', { name: 'Lật thẻ' }).click()
+    await expect(page.getByRole('main')).toContainText('quả táo')
     await looksRight(page, `${language}-back`)
-    await page.getByRole('button', { name: 'Nhớ được' }).dblclick()
+    await page.getByRole('button', { name: 'Tiếp', exact: true }).dblclick()
     await expect(page.getByRole('main')).toContainText('Câu 2 trên 4')
     await page.reload()
     await expect(page.getByRole('main')).toContainText('Câu 2 trên 4')
@@ -189,6 +192,41 @@ for (const language of ['en', 'zh'] as const) {
     await expect(page).toHaveURL(/\/hoc\//)
   })
 }
+
+test('a star brings the word back, and a known word is passed with one tap', async ({ page }) => {
+  const email = await newLearner(page)
+  await sql(`update learning_goals set minutes_per_day = 2 where user_id = ${userId(email)};`)
+  await giveDeck(email, 'en')
+  await page.goto('/')
+  await page.getByRole('button', { name: /Học ngay/ }).click()
+  const main = page.getByRole('main')
+  const star = main.getByRole('button', { name: 'Chưa nhớ từ này' })
+  await expect(main).toContainText('Câu 1 trên 4')
+
+  // Known without turning the card: its second question is gone.
+  await main.getByRole('button', { name: 'Biết rồi, tiếp' }).click()
+  await expect(main).toContainText('Câu 2 trên 3')
+
+  // Starred by keyboard: it comes back at the end.
+  await page.keyboard.press('s')
+  await expect(star).toHaveAttribute('aria-pressed', 'true')
+  await looksRight(page, 'star')
+  await page.keyboard.press('ArrowRight')
+  await expect(main).toContainText('Câu 3 trên 4')
+  await main.locator('ul button').first().click()
+  await main.getByRole('button', { name: 'Tiếp', exact: true }).click()
+
+  await expect(main).toContainText('Gặp lại từ này')
+  await expect(star).toHaveAttribute('aria-pressed', 'false')
+  // The last card starred again: the session goes on instead of ending.
+  await star.click()
+  await main.getByRole('button', { name: 'Tiếp', exact: true }).click()
+  await expect(main).toContainText('Câu 5 trên 5')
+  await star.click()
+  await main.getByRole('button', { name: 'Tiếp', exact: true }).click()
+  await expect(main.getByRole('heading', { name: 'Xong phiên hôm nay' })).toBeVisible()
+  expect(await sql(`select string_agg(coalesce(rating::text, '-'), ' ' order by item_index) from attempts where user_id = ${userId(email)} and activity = 'flashcard';`)).toBe('4 1 1 1')
+})
 
 test('every activity can be answered, and a right choice is accepted', async ({ page }) => {
   const email = await newLearner(page)

@@ -23,11 +23,12 @@ export type AnswerResult = { state: SessionState; feedback: Feedback | null } | 
 export async function sendAnswer(id: string, index: number, answer: Answer): Promise<AnswerResult> {
   const user = await requireUser()
   if (!isItem(id, index) || typeof answer !== 'object' || !answer) return { error: 'failed' }
-  const { choice, text, rating, responseMs } = answer
+  const { choice, text, star, known, responseMs } = answer
   const safe: Answer = {
     choice: Number.isInteger(choice) ? choice : undefined,
     text: typeof text === 'string' ? text.slice(0, 200) : undefined,
-    rating: Number.isInteger(rating) ? rating : undefined,
+    star: star === true,
+    known: known === true,
     responseMs: Number.isFinite(responseMs) ? responseMs : undefined,
   }
   try {

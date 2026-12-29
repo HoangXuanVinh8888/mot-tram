@@ -23,6 +23,8 @@ export const LEARNING = {
   weights: { usefulness: 0.5, interest: 0.3, novelty: 0.2 },
   exploreRate: 0.1,
   maxSameActivityInRow: 2,
+  /** A starred flashcard comes back at the end of the session, at most this many times. */
+  starRepeats: 2,
   /** After this many wrong answers in a row comes an easy item. */
   easyAfterWrong: 3,
   /** Away this long: the first session back is 2 minutes of nearly known words. */

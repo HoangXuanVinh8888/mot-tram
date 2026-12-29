@@ -79,3 +79,10 @@ Màu của logo và nhân vật cố định, không đổi theo nền: cam #FF7
 ## Chữ Hán
 
 Chữ Hán trên flashcard và khi luyện viết luôn nằm trong ô tập viết: ô vuông viền liền, hai đường gạch đứt chia giữa.
+
+## Thẻ từ
+
+- Chạm vào thẻ để lật (420ms, chậm hơn chuyển động khác để trông như thẻ thật; tắt chuyển động thì chỉ đổi mặt).
+- Một nút đi tiếp. Chưa lật mà đi tiếp nghĩa là đã biết: từ mới đó không bị hỏi lại trong phiên.
+- Ngôi sao ở góc nghĩa là chưa nhớ: từ lặp lại cuối phiên, tối đa 2 lần, và được ôn sớm hơn.
+- Thẻ không có nút "Nghe chậm": có iPhone đọc hai tốc độ như nhau.

@@ -4,6 +4,7 @@ import { LEARNING, type LanguageCode, type SessionMinutes } from '@/config/learn
 import { homeText } from '@/i18n/home'
 import { ACTIVITIES, chooseActivity, interestFrom, SKILL_OF, usefulness, type Activity } from '@/modules/learning/activity'
 import { checkTyped } from '@/modules/learning/answer'
+import { rateCard, replan } from '@/modules/learning/card'
 import { reviewCard, type Rating, type StoredCard } from '@/modules/learning/fsrs'
 import { pickLanguage } from '@/modules/learning/language'
 import { buildSession, type SessionDraft } from '@/modules/learning/plan'
@@ -20,6 +21,8 @@ export type Item = {
   activity: Activity
   isNew: boolean
   intro: boolean
+  /** Added while studying, because the word was starred. */
+  again?: boolean
   word: WordFace
   options: Face[]
   /** Which option is right. Never leaves the server before the item is answered. */
@@ -235,7 +238,7 @@ function view(row: Row, index: number): ItemView | null {
   const picture = { wordId: word.wordId, emoji: word.emoji, photo: word.photo }
   switch (activity) {
     case 'flashcard':
-      return { ...base, activity, term: word.term, reading: word.reading }
+      return { ...base, activity, term: word.term, reading: word.reading, again: item.again === true }
     case 'choice':
       return { ...base, activity, term: word.term, reading: word.reading, options: options.map((o) => o.meaning) }
     case 'listening':
@@ -314,18 +317,22 @@ export async function revealItem(user: CurrentUser, id: string, index: number): 
   return item.word
 }
 
+async function savePlan(user: CurrentUser, row: Row) {
+  const { error } = await getAdmin().from('study_sessions').update({ plan: row.plan }).eq('user_id', user.id).eq('id', row.id)
+  if (error) throw error
+}
+
 /** After three wrong in a row an easy item comes next: a known word as multiple choice. */
 async function easeNext(user: CurrentUser, row: Row, answered: number, wrongStreak: number) {
   const items = row.plan.items
   if (wrongStreak < LEARNING.easyAfterWrong || answered >= items.length) return
   // A new word must still be met before it is asked, so its first meeting never moves or changes.
-  const from = items.findIndex((item, i) => i >= answered && !item.isNew)
+  const from = items.findIndex((item, i) => i >= answered && !item.isNew && !item.again)
   if (from < 0) return
   const [easy] = items.splice(from, 1)
   if (easy!.options.length > 1) easy!.activity = 'choice'
   items.splice(answered, 0, easy!)
-  const { error } = await getAdmin().from('study_sessions').update({ plan: row.plan }).eq('user_id', user.id).eq('id', row.id)
-  if (error) throw error
+  await savePlan(user, row)
 }
 
 /**
@@ -342,9 +349,15 @@ export async function answerItem(user: CurrentUser, id: string, index: number, a
   let correct: boolean
   let rating: Rating
   if (item.activity === 'flashcard') {
-    if (answer.rating !== 1 && answer.rating !== 2 && answer.rating !== 3 && answer.rating !== 4) return null
-    rating = answer.rating
-    correct = rating > 1
+    const card = { star: answer.star === true, known: answer.known === true }
+    rating = rateCard(card, item.isNew)
+    correct = !card.star
+    // Before the answer is stored: a session whose last card is starred must not count as finished.
+    const items = replan(row.plan.items, index, card)
+    if (items !== row.plan.items) {
+      row.plan.items = items
+      await savePlan(user, row)
+    }
   } else {
     if (item.activity === 'typing') correct = checkTyped(row.language_code, answer.text ?? '', item.word.term, item.word.reading)
     else correct = answer.choice === item.answer
