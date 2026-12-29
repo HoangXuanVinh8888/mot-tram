@@ -1,0 +1,219 @@
+import { randomUUID } from 'node:crypto'
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test, type Page } from '@playwright/test'
+import { newLearner } from './helpers'
+
+const db = async () => (await import('../../scripts/db.mjs' as string)) as { psql: (sql: string, options?: { flags: string[] }) => string }
+
+const WORDS = {
+  en: [['apple', 'ˈæpəl', 'quả táo', '🍎'], ['book', 'bʊk', 'quyển sách', '📘'], ['chair', 'tʃeə', 'cái ghế', '🪑'], ['door', 'dɔː', 'cái cửa', '🚪'], ['egg', 'eɡ', 'quả trứng', '🥚'], ['fish', 'fɪʃ', 'con cá', '🐟'], ['glass', 'ɡlɑːs', 'cái ly', '🥛'], ['house', 'haʊs', 'ngôi nhà', '🏠']],
+  zh: [['苹果', 'píng guǒ', 'quả táo', '🍎'], ['书', 'shū', 'quyển sách', '📘'], ['椅子', 'yǐ zi', 'cái ghế', '🪑'], ['门', 'mén', 'cái cửa', '🚪'], ['鸡蛋', 'jī dàn', 'quả trứng', '🥚'], ['鱼', 'yú', 'con cá', '🐟']],
+} as const
+
+/** A private deck for this learner, so the words are known whatever content is loaded. */
+async function giveDeck(email: string, language: 'en' | 'zh') {
+  const { psql } = await db()
+  const values = WORDS[language].map(([term, reading, meaning, emoji], i) => `('${term}', '${reading}', '${meaning}', '${emoji}', ${i})`).join(', ')
+  psql(`do $$ declare who uuid; deck uuid; word uuid; r record; begin
+    select id into who from auth.users where email = '${email}';
+    insert into decks (owner_id, language_code, title) values (who, '${language}', 'Bộ thử') returning id into deck;
+    for r in select * from (values ${values}) v(term, reading, meaning, emoji, n) loop
+      insert into words (owner_id, language_code, term, reading, meaning_vi, emoji) values (who, '${language}', r.term, r.reading, r.meaning, r.emoji) returning id into word;
+      insert into deck_words (deck_id, word_id, position) values (deck, word, r.n);
+    end loop;
+    insert into user_decks (user_id, deck_id) values (who, deck);
+  end $$;`)
+}
+
+async function sql(query: string): Promise<string> {
+  const { psql } = await db()
+  return psql(query, { flags: ['-t', '-A'] }).trim()
+}
+const userId = (email: string) => `(select id from auth.users where email = '${email}')`
+
+async function looksRight(page: Page, name: string) {
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0)
+  const results = await new AxeBuilder({ page }).exclude('nextjs-portal').analyze()
+  expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`)).toEqual([])
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/${test.info().project.name}-${name}.png`, fullPage: true })
+}
+
+/** Answers whatever is on screen until the session is done. */
+async function finishSession(page: Page, shot?: string) {
+  const main = page.getByRole('main')
+  const seen = new Set<string>()
+  for (let turn = 0; turn < 80; turn++) {
+    const reveal = main.getByRole('button', { name: 'Xem nghĩa' })
+    const next = main.getByRole('button', { name: 'Tiếp', exact: true })
+    const unknown = main.getByRole('button', { name: 'Không biết' })
+    const done = main.getByRole('heading', { name: 'Xong phiên hôm nay' })
+    const option = main.locator('ul button:enabled').first()
+    const rate = main.getByRole('button', { name: 'Nhớ được' })
+    await expect(reveal.or(next).or(unknown).or(done).or(option).or(rate).first()).toBeVisible()
+    if (await done.isVisible()) return
+    const before = await main.innerText()
+    const kind = (await next.isVisible()) ? 'result' : ((await main.locator('h1').textContent()) ?? '')
+    if (shot && !seen.has(kind)) await looksRight(page, `${shot}-${seen.size}`)
+    seen.add(kind)
+    if (await next.isVisible()) await next.click()
+    else if (await reveal.isVisible()) await reveal.click()
+    else if (await rate.isVisible()) await rate.click()
+    else if (await unknown.isVisible()) await unknown.click()
+    else await option.click()
+    // Wait for the server: the screen has changed and nothing is being sent any more.
+    await expect
+      .poll(async () => {
+        const text = await main.innerText()
+        return text !== before && !text.includes('Đang gửi')
+      })
+      .toBe(true)
+  }
+  throw new Error('session never ended')
+}
+
+test('guests sign in first, newcomers make a plan first', async ({ page }) => {
+  await page.goto('/')
+  await expect(page).toHaveURL(/\/dang-nhap$/)
+  await newLearner(page, { level: false })
+  await page.goto('/')
+  await expect(page).toHaveURL(/\/bat-dau/)
+})
+
+for (const language of ['en', 'zh'] as const) {
+  test(`a ${language} session: start, refresh, finish, the day counts`, async ({ page }) => {
+    test.setTimeout(120_000)
+    const email = await newLearner(page)
+    if (language === 'zh') await sql(`delete from user_languages where user_id = ${userId(email)} and language_code = 'en'; update user_languages set is_primary = true, share = 100 where user_id = ${userId(email)};`)
+    await sql(`update learning_goals set minutes_per_day = 2 where user_id = ${userId(email)};`)
+    await giveDeck(email, language)
+
+    await page.goto('/')
+    await expect(page.getByRole('main')).toContainText('Hôm nay học 2 từ mới.')
+    await expect(page.locator('.btn-main')).toHaveCount(1)
+    await looksRight(page, `${language}-home`)
+    await page.getByRole('button', { name: /Học ngay/ }).click()
+    await expect(page).toHaveURL(/\/hoc\//)
+    await expect(page.getByRole('main')).toContainText('Câu 1 trên 4')
+    if (language === 'zh') await expect(page.getByRole('main')).toContainText('píng guǒ')
+    // The meaning is not on the page before it is asked for.
+    await expect(page.getByRole('main')).not.toContainText('quả táo')
+    expect(await page.content()).not.toContain('quả táo')
+
+    await page.getByRole('button', { name: 'Xem nghĩa' }).click()
+    await looksRight(page, `${language}-back`)
+    await page.getByRole('button', { name: 'Nhớ được' }).dblclick()
+    await expect(page.getByRole('main')).toContainText('Câu 2 trên 4')
+    await page.reload()
+    await expect(page.getByRole('main')).toContainText('Câu 2 trên 4')
+
+    await finishSession(page, `${language}-item`)
+    await expect(page.getByRole('main')).toContainText(/Bạn được [1-9]\d* điểm/)
+    await looksRight(page, `${language}-done`)
+    expect(await sql(`select count(*) || ' ' || count(distinct item_index) from attempts where user_id = ${userId(email)};`)).toBe('4 4')
+    expect(await sql(`select count(*) from review_cards where user_id = ${userId(email)};`)).toBe('2')
+
+    await page.getByRole('link', { name: 'Về trang hôm nay' }).click()
+    await expect(page.getByRole('main')).toContainText('Đã học 1 trên 4 ngày.')
+    await looksRight(page, `${language}-home-after`)
+    await page.getByRole('button', { name: /Học ngay/ }).click()
+    await expect(page).toHaveURL(/\/hoc\//)
+  })
+}
+
+test('every activity can be answered, and a right choice is accepted', async ({ page }) => {
+  const email = await newLearner(page)
+  await giveDeck(email, 'en')
+  const face = (term: string, reading: string, meaning: string) => ({ term, reading, meaning })
+  const options = [face('apple', 'a', 'quả táo'), face('book', 'b', 'quyển sách'), face('chair', 'c', 'cái ghế'), face('door', 'd', 'cái cửa')]
+  const [word, emoji] = (await sql(`select id || ' ' || emoji from words where owner_id = ${userId(email)} and term = 'apple';`)).split(' ')
+  const items = ['choice', 'reverse', 'typing', 'listening'].map((activity) => ({
+    activity,
+    isNew: false,
+    intro: false,
+    word: { wordId: word, ...options[0], example: 'I eat an apple.', exampleReading: '', exampleVi: 'Tôi ăn táo.', emoji, photo: false },
+    options,
+    answer: 0,
+  }))
+  const id = randomUUID()
+  await sql(`insert into study_sessions (id, user_id, language_code, minutes, plan, local_day) values ('${id}', ${userId(email)}, 'en', 2, '${JSON.stringify({ level: 'A1', items })}', current_date);`)
+
+  await page.goto(`/hoc/${id}`)
+  const next = page.getByRole('button', { name: 'Tiếp', exact: true })
+  await page.getByRole('button', { name: 'quả táo' }).click()
+  await expect(page.getByRole('heading', { name: /Đúng rồi/ })).toBeVisible()
+  await looksRight(page, 'right')
+  await expect(next).toBeFocused()
+  await page.keyboard.press('Enter')
+
+  await looksRight(page, 'reverse')
+  await page.getByRole('button', { name: 'book' }).click()
+  await expect(page.getByRole('heading', { name: /Chưa đúng/ })).toBeVisible()
+  await next.click()
+
+  await page.locator('#answer').fill('An Apple')
+  await looksRight(page, 'typing')
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('heading', { name: /Đúng rồi/ })).toBeVisible()
+  await next.click()
+
+  await page.getByRole('button', { name: 'Hiện chữ để làm tiếp' }).click()
+  await looksRight(page, 'listening')
+  await page.getByRole('button', { name: 'quả táo' }).click()
+  await next.click()
+  await expect(page.getByRole('main')).toContainText('Đúng 3 trên 4 câu')
+})
+
+test('the matching game checks pairs on the server', async ({ page }) => {
+  const email = await newLearner(page)
+  await giveDeck(email, 'en')
+  await page.goto('/choi')
+  await page.getByRole('button', { name: 'Chơi', exact: true }).click()
+  const terms = page.getByRole('list', { name: 'Từ' }).getByRole('button')
+  const meanings = page.getByRole('list', { name: 'Nghĩa' }).getByRole('button')
+  await expect(terms).toHaveCount(6)
+  await looksRight(page, 'game')
+  const meaningOf = new Map<string, string>(WORDS.en.map((w) => [w[0], w[2]]))
+  const shown = await terms.allInnerTexts()
+  const wrong = meaningOf.get(shown[1]!.trim())!
+  await terms.nth(0).click()
+  await meanings.filter({ hasText: wrong }).click()
+  await expect(page.getByRole('main')).toContainText('Chưa khớp')
+  for (let i = 0; i < 6; i++) {
+    await terms.nth(i).click()
+    await meanings.filter({ hasText: meaningOf.get(shown[i]!.trim())! }).click()
+    await expect(terms.nth(i)).toBeDisabled()
+  }
+  await expect(page.getByRole('main')).toContainText(/Ghép xong trong \d+ giây, được 30 điểm/)
+  await looksRight(page, 'game-done')
+})
+
+test('placement asks at most 15 questions and sets the level', async ({ page }) => {
+  test.setTimeout(120_000)
+  const email = await newLearner(page)
+  const tag = `test:l1:${randomUUID()}`
+  const levels = ['A1', 'A2', 'B1', 'B2']
+  await sql(`insert into words (key, language_code, term, meaning_vi, level) values ${levels
+    .flatMap((level) => [1, 2, 3, 4, 5].map((n) => `('${tag}:${level}:${n}', 'en', 'w${level}${n}', 'nghĩa ${level} số ${n}', '${level}')`))
+    .join(', ')};`)
+  try {
+    await page.goto('/kiem-tra/en')
+    await expect(page.getByRole('button', { name: 'Bắt đầu' })).toBeEnabled()
+    await looksRight(page, 'placement-start')
+    await page.getByRole('button', { name: 'Bắt đầu' }).click()
+    await expect(page.getByRole('main')).toContainText('Câu 1, tối đa 15 câu')
+    await looksRight(page, 'placement-question')
+    await page.reload()
+    await expect(page.getByRole('main')).toContainText('Câu 1, tối đa 15 câu')
+    const result = page.getByText(/Trình độ của bạn khoảng/)
+    for (let n = 1; n <= 15 && !(await result.isVisible()); n++) {
+      await page.getByRole('button', { name: 'Không biết' }).click()
+      await expect(result.or(page.getByText(`Câu ${n + 1}, tối đa`))).toBeVisible()
+    }
+    await expect(result).toContainText('A1')
+    await expect(page.getByRole('main')).toContainText('ước lượng')
+    await looksRight(page, 'placement-result')
+    expect(await sql(`select level from user_languages where user_id = ${userId(email)} and language_code = 'en';`)).toBe('A1')
+  } finally {
+    await sql(`delete from words where key like '${tag}:%';`)
+  }
+})

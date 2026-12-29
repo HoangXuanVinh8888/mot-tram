@@ -1,0 +1,17 @@
+export const placementText = {
+  title: (language: string) => `Kiểm tra trình độ ${language}`,
+  intro: 'Tối đa 15 câu, câu khó dần theo sức bạn. Không biết thì cứ bấm "Không biết", đừng đoán.',
+  start: 'Bắt đầu',
+  again: 'Làm lại bài kiểm tra',
+  question: (n: number, max: number) => `Câu ${n}, tối đa ${max} câu`,
+  ask: 'Từ này nghĩa là gì?',
+  dontKnow: 'Không biết',
+  resultTitle: 'Kết quả',
+  result: (level: string) => `Trình độ của bạn khoảng ${level}.`,
+  estimate: 'Đây chỉ là ước lượng từ vài câu về từ vựng, không phải chứng chỉ. Phiên học sẽ tự chỉnh dần.',
+  go: 'Về trang hôm nay',
+  next: (language: string) => `Tiếp: chọn trình độ ${language}`,
+  noWords: 'Chưa đủ từ để kiểm tra. Bạn cứ học trước, quay lại sau nhé.',
+  failed: 'Chưa gửi được, thử lại nhé.',
+  offline: 'Đang mất mạng. Có mạng lại thì làm tiếp được ngay.',
+} as const

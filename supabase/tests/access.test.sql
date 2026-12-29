@@ -28,6 +28,9 @@ insert into exams (id, slug, kind, language_code, title, minutes) values ('00000
 insert into exam_questions (id, exam_id, key, part, skill, kind, prompt, position) values ('00000000-0000-0000-0005-000000000001', '00000000-0000-0000-0004-000000000001', 'q1', '5', 'reading', 'choice', '?', 1);
 insert into exam_answers (question_id, accepted) values ('00000000-0000-0000-0005-000000000001', '["A"]');
 
+reset role; select pg_temp.act_as('b');
+select is((select minutes from study_sessions)::int, 2, 'B reads their own session');
+select throws_ok('select plan from study_sessions', '42501', null, 'a session plan holds answers, so not even its owner reads it');
 reset role; select pg_temp.act_as('a');
 select results_eq($$ select title from decks where title in ('Bộ của B', 'Bộ chung') $$, array['Bộ chung'], 'A sees shared decks, not B''s');
 select is_empty($$ select 1 from words where term = 'secret' $$, 'A cannot read B''s words');

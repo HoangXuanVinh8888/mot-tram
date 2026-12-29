@@ -1,0 +1,18 @@
+export const gameText = {
+  title: 'Ghép từ',
+  lead: 'Chọn một từ rồi chọn nghĩa của nó. Sai thì ghép lại, không mất gì.',
+  start: 'Chơi',
+  again: 'Chơi lượt nữa',
+  words: 'Từ',
+  meanings: 'Nghĩa',
+  time: (s: number) => `${s} giây`,
+  right: (points: number) => (points ? `Đúng rồi, +${points} điểm` : 'Đúng rồi (từ này hôm nay đã có điểm)'),
+  wrong: 'Chưa khớp, thử cặp khác.',
+  matched: 'đã ghép',
+  done: (s: number, points: number) => `Ghép xong trong ${s} giây, được ${points} điểm.`,
+  empty: 'Cần ít nhất 3 từ mới chơi được. Chọn một bộ từ trước nhé.',
+  chooseWords: 'Chọn bộ từ',
+  failed: 'Chưa gửi được, thử lại nhé.',
+  expired: 'Lượt này đã cũ, mở lượt mới nhé.',
+  offline: 'Đang mất mạng. Có mạng lại thì chơi tiếp được.',
+} as const
