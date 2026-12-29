@@ -1,6 +1,6 @@
 # Một Trạm: kế hoạch web học tiếng Anh và tiếng Trung cá nhân hóa
 
-Trạng thái: **đã chốt** (29/12/2026). Bước tiếp theo: giai đoạn 0, dùng Prompt 1 trong [PROMPT.md](PROMPT.md).
+Trạng thái: **đã chốt** (29/12/2026). **Giai đoạn 0 đã làm xong** (29/12/2026), còn chờ chủ dự án thử trên điện thoại thật. Quyền của DeepSeek chưa thử lại được, xem [WORKFLOW.md](WORKFLOW.md). Bước tiếp theo: giai đoạn 1, bước (a).
 
 **Những gì bạn đã chốt:**
 

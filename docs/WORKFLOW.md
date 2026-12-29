@@ -76,9 +76,9 @@ timeout 300 "$OC" run --standalone --archived --title "task-012" \
 
 Quy tắc khớp cuối cùng được áp dụng. DeepSeek chỉ sửa được ba thư mục được liệt kê, còn màn hình, phần đăng nhập, database và kiểm thử đều bị cấm.
 
-**Vì sao cấm `grep`:** đã thử ngày 29/12/2026, cấm `read` với `.env` là chưa đủ, vì DeepSeek vẫn đọc được khóa giả qua `grep`. Lớp bảo vệ thứ hai: chạy DeepSeek trong một bản sao riêng của dự án (git worktree), nơi không hề có file `.env`. Script ở giai đoạn 0 sẽ làm việc này.
+**Vì sao cấm `grep`:** đã thử ngày 29/12/2026, cấm `read` với `.env` là chưa đủ, vì DeepSeek vẫn đọc được khóa giả qua `grep`. Lớp bảo vệ thứ hai: chạy DeepSeek trong một bản sao riêng của dự án (git worktree), nơi không hề có file `.env`. `scripts/deepseek.mjs` làm việc này và chỉ chép về ba thư mục được phép.
 
-**Bộ quyền trên chưa được thử lại** vì DeepSeek hết lượt miễn phí. Phải thử xong mới được giao việc thật. File này cũng áp dụng khi bạn tự mở dự án bằng OpenCode.
+**Bộ quyền trên chưa được thử lại** vì DeepSeek hết lượt miễn phí suốt giai đoạn 0. Phải thử xong mới được giao việc thật. File này cũng áp dụng khi bạn tự mở dự án bằng OpenCode.
 
 ## 4. Tiết kiệm token Claude
 

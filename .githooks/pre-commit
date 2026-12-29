@@ -1,4 +1,4 @@
 #!/bin/sh
 set -e
 node scripts/scan-secrets.mjs
-npx --no-install vitest run --reporter=dot
+node scripts/test.mjs --reporter=dot

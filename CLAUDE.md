@@ -42,6 +42,8 @@ Email thử (xác nhận, quên mật khẩu) hiện ở http://localhost:54324.
 
 ## Dễ vấp
 
+- Chạy kiểm thử đơn vị bằng `npm test`, không gọi thẳng `npx vitest`: từ đường dẫn `d:\` viết thường nó báo "no tests".
+- Đăng ký không hỏi mật khẩu. Mật khẩu chọn khi mở thư xác nhận, để người lạ không giữ trước được email của người khác.
 - TypeScript 6 và ESLint 9 là cố ý: bản lớn hơn chưa chạy với bộ lint của Next.
 - Next 16 dùng `src/proxy.ts` thay cho `middleware.ts`.
 - Playwright dùng Edge có sẵn, cổng 3100 và 3101. Email thử có đuôi `@e2e-test.local` và tự bị xóa.
