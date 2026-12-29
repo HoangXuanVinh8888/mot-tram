@@ -1,6 +1,8 @@
+import { Gamepad2 } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { redirect } from 'next/navigation'
+import { PageHead, segment } from '@/components/audio/kit'
 import { MatchGame } from '@/components/game/MatchGame'
 import { AppShell } from '@/components/ui/AppShell'
 import { gameText as t } from '@/i18n/game'
@@ -23,17 +25,17 @@ export default async function GamePage({ searchParams }: PageProps<'/choi'>) {
 
   return (
     <AppShell>
-      <h1>{t.title}</h1>
-      <p className="mb-4 text-muted">{t.lead}</p>
+      <PageHead icon={Gamepad2} tone="gold" title={t.title} lead={t.lead} />
       {languages.length > 1 && (
-        <ul className="mb-4 flex gap-2">
+        <ul className="mb-4 flex gap-1 rounded-btn bg-raised p-1">
           {languages.map((l) => (
             <li key={l.code} className="flex-1">
               <Link
                 href={`/choi?ngonngu=${l.code}`}
                 aria-current={l.code === language ? 'true' : undefined}
-                className={`flex min-h-11 items-center justify-center rounded-btn border border-edge font-semibold ${l.code === language ? 'border-brand bg-brand-soft text-brand-ink' : 'bg-surface hover:bg-raised'}`}
+                className={segment(l.code === language)}
               >
+                <span aria-hidden="true" className={`size-3 shrink-0 rounded-full ${l.code === 'en' ? 'bg-en' : 'bg-zh'}`} />
                 {sessionText.languages[l.code]}
               </Link>
             </li>

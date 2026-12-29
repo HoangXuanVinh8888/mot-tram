@@ -1,9 +1,11 @@
 'use client'
 
+import { ChevronDown, CircleCheck, ListChecks, Trash2 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useState, type FormEvent } from 'react'
 import { Alert } from '@/components/ui/Alert'
 import { useHydrated, useOnline } from '@/components/ui/useBrowser'
+import { vi } from '@/i18n/vi'
 import { writingText as t } from '@/i18n/writing'
 import { writingLength } from '@/modules/scripts/count'
 import { buildAiRequest, type PromptMistake } from '@/modules/scripts/prompt'
@@ -37,7 +39,15 @@ export type EditorProps = {
 
 export function NoteEditor(props: EditorProps) {
   // The draft lives in this browser, so the editor only starts once we are in it.
-  return useHydrated() ? <Editor {...props} /> : <p role="status">…</p>
+  return useHydrated() ? (
+    <Editor {...props} />
+  ) : (
+    <div role="status" className="flex flex-col gap-4">
+      <span className="sr-only">{vi.account.loading}</span>
+      <div className="skeleton h-14" />
+      <div className="skeleton h-64 !rounded-card" />
+    </div>
+  )
 }
 
 const same = (a: Fields, b: Fields) => a.title === b.title && a.prompt === b.prompt && a.body === b.body
@@ -121,7 +131,7 @@ function Editor(props: EditorProps) {
 
   const foreign = kind === 'note' ? undefined : language === 'en' ? 'en' : 'zh-Hans'
   const length = writingLength(fields.body, language)
-  const chip = 'min-h-11 cursor-pointer rounded-btn border border-edge bg-surface px-3 py-1 text-left transition-colors hover:bg-raised'
+  const chip = 'min-h-11 cursor-pointer rounded-[12px] border border-edge bg-surface px-3 py-1.5 text-left transition-colors hover:border-line-strong hover:bg-raised'
 
   return (
     <div className="flex flex-col gap-4">
@@ -142,7 +152,7 @@ function Editor(props: EditorProps) {
         </Alert>
       )}
 
-      <form onSubmit={save} className="flex flex-col gap-4">
+      <form onSubmit={save} className="card flex flex-col gap-4 sm:p-6">
         <label className="flex flex-col gap-1.5 font-semibold">
           {labels.title}
           <input className="input font-normal" value={fields.title} maxLength={120} onChange={(e) => change({ title: e.target.value })} />
@@ -151,7 +161,7 @@ function Editor(props: EditorProps) {
           <label className="flex flex-col gap-1.5 font-semibold">
             {labels.prompt}
             <textarea
-              className="card p-4 font-normal"
+              className="input font-normal"
               rows={3}
               maxLength={1000}
               value={fields.prompt}
@@ -160,7 +170,7 @@ function Editor(props: EditorProps) {
           </label>
         ) : (
           fields.prompt && (
-            <p>
+            <p className="rounded-btn bg-brand-soft p-3">
               <strong>{labels.prompt}: </strong>
               {fields.prompt}
             </p>
@@ -173,8 +183,11 @@ function Editor(props: EditorProps) {
         ].map(
           ({ heading, list }) =>
             list && (
-              <details key={heading} className="rounded-btn border border-edge bg-surface px-3">
-                <summary className="flex min-h-11 cursor-pointer items-center font-semibold">{heading}</summary>
+              <details key={heading} className="group rounded-btn bg-raised px-3">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-[10px] font-semibold [&::-webkit-details-marker]:hidden">
+                  {heading}
+                  <ChevronDown aria-hidden="true" size={20} className="shrink-0 text-muted transition-transform group-open:rotate-180" />
+                </summary>
                 <ul className="flex flex-col gap-2 pb-3">
                   {list.map(([text, meaning]) => (
                     <li key={text}>
@@ -182,7 +195,7 @@ function Editor(props: EditorProps) {
                         <span lang={foreign} className="block text-lg">
                           {text}
                         </span>
-                        {meaning && <span className="block text-sm">{meaning}</span>}
+                        {meaning && <span className="block text-sm text-muted">{meaning}</span>}
                       </button>
                     </li>
                   ))}
@@ -198,7 +211,7 @@ function Editor(props: EditorProps) {
           <textarea
             id="note-body"
             lang={foreign}
-            className="card p-4 text-lg"
+            className="input text-lg"
             rows={10}
             maxLength={10000}
             value={fields.body}
@@ -216,21 +229,25 @@ function Editor(props: EditorProps) {
         <button type="submit" className="btn btn-main" disabled={!online || status === 'saving'}>
           {status === 'saving' ? t.saving : t.save}
         </button>
-        <p role="status" className="font-semibold empty:hidden">
+        <p role="status" className="flex items-center justify-center gap-2 font-semibold text-ok empty:hidden">
+          {status === 'saved' && <CircleCheck aria-hidden="true" size={20} className="shrink-0" />}
           {status === 'saved' ? t.savedNow : ''}
         </p>
       </form>
 
       {props.checklist && (
-        <fieldset>
-          <legend className="text-xl font-bold">{t.checklist}</legend>
+        <div role="group" aria-labelledby="note-checklist" className="card">
+          <h2 id="note-checklist" className="mb-1 flex items-center gap-2">
+            <ListChecks aria-hidden="true" size={22} className="shrink-0 text-muted" />
+            {t.checklist}
+          </h2>
           {props.checklist.map((item) => (
             <label key={item} className="flex min-h-11 cursor-pointer items-center gap-3">
-              <input type="checkbox" className="h-5 w-5 shrink-0 accent-brand" />
+              <input type="checkbox" className="h-5 w-5 shrink-0" />
               {item}
             </label>
           ))}
-        </fieldset>
+        </div>
       )}
 
       {kind !== 'note' && (
@@ -241,17 +258,20 @@ function Editor(props: EditorProps) {
 
       {id &&
         (confirming ? (
-          <div role="group" aria-label={t.remove} className="flex flex-col gap-2">
+          <div role="group" aria-label={t.remove} className="card flex flex-col gap-3">
             <p className="font-semibold">{t.removeConfirm}</p>
-            <button type="button" className="btn" onClick={remove} disabled={!online}>
-              {t.removeYes}
-            </button>
-            <button type="button" className="btn" onClick={() => setConfirming(false)}>
-              {t.removeNo}
-            </button>
+            <div className="flex gap-2">
+              <button type="button" className="btn btn-danger btn-sm" onClick={remove} disabled={!online}>
+                {t.removeYes}
+              </button>
+              <button type="button" className="btn btn-sm" onClick={() => setConfirming(false)}>
+                {t.removeNo}
+              </button>
+            </div>
           </div>
         ) : (
-          <button type="button" className="link self-start text-danger" onClick={() => setConfirming(true)}>
+          <button type="button" className="btn btn-ghost btn-sm btn-auto self-start text-danger" onClick={() => setConfirming(true)}>
+            <Trash2 aria-hidden="true" size={18} />
             {t.remove}
           </button>
         ))}

@@ -10,6 +10,9 @@ export const communityText = {
     duels: 'Đấu từ',
     profile: 'Hồ sơ',
     unread: (n: number) => `, ${n} mục mới`,
+    newFriends: (n: number) => `${n} lời mời kết bạn`,
+    newMessages: (n: number) => `${n} tin nhắn mới`,
+    newDuels: (n: number) => `${n} trận đến lượt bạn`,
   },
   errors: {
     invalid: 'Nội dung chưa đúng. Kiểm tra lại độ dài rồi thử lại.',
@@ -29,7 +32,10 @@ export const communityText = {
   someone: 'Một người',
   join: {
     title: 'Tham gia cộng đồng',
-    lead: 'Không tham gia cũng học được bình thường.',
+    lead: 'Học cùng bạn bè cho đỡ lười. Không tham gia cũng học được bình thường.',
+    perks: ['Đăng bài, bình luận', 'Kết bạn, nhắn tin', 'Xếp hạng tuần, đấu từ'],
+    preview: 'Mọi người sẽ thấy bạn là',
+    handlePlaceholder: 'ten_cua_ban',
     visible:
       'Khi tham gia, thành viên khác tìm được bạn và thấy tên hiển thị, tên định danh, hình đại diện, lời giới thiệu cùng các bài bạn đăng cho mọi người.',
     handle: 'Tên định danh',
@@ -44,6 +50,7 @@ export const communityText = {
   leave: {
     title: 'Rời cộng đồng',
     button: 'Rời cộng đồng',
+    lead: 'Rời đi sẽ xóa mọi thứ bạn có trong cộng đồng. Việc học không bị ảnh hưởng.',
     warning:
       'Sẽ xóa hẳn: hồ sơ cộng đồng, bài viết, bình luận, lượt thích, bạn bè, danh sách chặn, tin nhắn (cả ở phía người nhận), trận đấu từ và thông báo. Việc học và điểm của bạn vẫn giữ nguyên. Không khôi phục được.',
     confirm: 'Xóa và rời đi',
@@ -107,7 +114,9 @@ export const communityText = {
     challenge: 'Đấu từ',
     posts: 'Bài viết',
     noPosts: 'Chưa có bài nào bạn xem được.',
-    you: 'Đây là bạn.',
+    you: 'Đây là bạn',
+    isFriend: 'Bạn bè',
+    sent: 'Đã gửi lời mời',
   },
   chat: {
     title: 'Tin nhắn',
@@ -116,6 +125,9 @@ export const communityText = {
     unread: (n: number) => `${n} tin chưa đọc`,
     start: 'Bạn bè',
     with: (name: string) => `Nhắn với ${name}`,
+    withPrefix: 'Nhắn với',
+    placeholder: 'Viết tin nhắn',
+    hint: 'Enter để gửi, Shift và Enter để xuống dòng.',
     log: 'Cuộc trò chuyện',
     noMessages: 'Chưa có tin nào. Gửi lời chào đi.',
     older: 'Xem tin cũ hơn',
@@ -148,6 +160,10 @@ export const communityText = {
     none: 'Chưa bắt đầu tuần này',
     you: '(bạn)',
     alone: 'Mới có mình bạn. Kết bạn để cùng nhau đi tiếp.',
+    quiet: 'Tuần mới, chưa ai có điểm. Học một phiên là bạn đứng đầu.',
+    podium: 'Ba vị trí đầu',
+    youShort: 'Bạn',
+    place: 'Hạng',
   },
   duels: {
     title: 'Đấu từ',
@@ -160,6 +176,10 @@ export const communityText = {
     noFriends: 'Kết bạn trước rồi mới đấu được.',
     list: 'Các trận của bạn',
     empty: 'Chưa có trận nào. Thách một người bạn ở trên.',
+    emptyNoFriends: 'Chưa có trận nào.',
+    another: 'Về danh sách trận',
+    markRight: 'Đáp án đúng',
+    markWrong: 'Bạn chọn sai',
     vs: (name: string) => `Với ${name}`,
     yourTurn: 'Đến lượt bạn',
     waiting: 'Đang chờ bạn kia chơi',

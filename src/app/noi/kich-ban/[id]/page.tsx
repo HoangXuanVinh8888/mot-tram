@@ -1,5 +1,6 @@
+import { ScrollText } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { PageHead } from '@/components/audio/kit'
 import { notFound } from 'next/navigation'
 import { ScriptWorkspace } from '@/components/speaking/ScriptWorkspace'
 import { AppShell } from '@/components/ui/AppShell'
@@ -20,10 +21,7 @@ export default async function ScriptPage({ params }: PageProps<'/noi/kich-ban/[i
 
   return (
     <AppShell>
-      <Link href={`/noi/kich-ban?ngon=${note.language}`} className="link">
-        {t.back}
-      </Link>
-      <h1 className="mb-4 [overflow-wrap:anywhere]">{note.title}</h1>
+      <PageHead icon={ScrollText} title={note.title} back={{ href: `/noi/kich-ban?ngon=${note.language}`, label: t.back }} />
       <ScriptWorkspace
         key={note.id}
         kind="script"

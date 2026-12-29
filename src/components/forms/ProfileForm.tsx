@@ -1,5 +1,6 @@
 'use client'
 
+import { Check } from 'lucide-react'
 import { useState } from 'react'
 import { Field } from '@/components/ui/Field'
 import { vi } from '@/i18n/vi'
@@ -26,10 +27,19 @@ export function ProfileForm({ displayName }: { displayName: string }) {
         error={state.fieldErrors.displayName}
         onChange={() => setEdited(state)}
       />
-      <SubmitButton label={vi.account.save} pending={pending} online={online} />
-      <p role="status" className="min-h-6 font-medium text-ok">
-        {saved ? vi.account.saved : ''}
-      </p>
+      <div className="flex flex-wrap items-center gap-x-4">
+        <div className="max-sm:w-full sm:min-w-40">
+          <SubmitButton label={vi.account.save} pending={pending} online={online} />
+        </div>
+        <p role="status" className={`flex min-h-6 items-center gap-1.5 font-medium text-ok ${saved ? 'animate-pop' : ''}`}>
+          {saved && (
+            <>
+              <Check aria-hidden="true" size={18} strokeWidth={3} />
+              {vi.account.saved}
+            </>
+          )}
+        </p>
+      </div>
     </form>
   )
 }

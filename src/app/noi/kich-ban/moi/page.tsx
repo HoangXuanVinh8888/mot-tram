@@ -1,5 +1,6 @@
+import { ScrollText } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { PageHead } from '@/components/audio/kit'
 import { AppShell } from '@/components/ui/AppShell'
 import { NoteEditor } from '@/components/writing/NoteEditor'
 import { speakingText, TOPICS } from '@/i18n/speaking'
@@ -18,10 +19,7 @@ export default async function NewScriptPage({ searchParams }: PageProps<'/noi/ki
 
   return (
     <AppShell>
-      <Link href={`/noi/kich-ban?ngon=${language}`} className="link">
-        {t.back}
-      </Link>
-      <h1 className="mb-4">{t.newHeading}</h1>
+      <PageHead icon={ScrollText} title={t.newHeading} back={{ href: `/noi/kich-ban?ngon=${language}`, label: t.back }} />
       <NoteEditor
         key={`${language}-${topic?.id ?? 'custom'}`}
         kind="script"

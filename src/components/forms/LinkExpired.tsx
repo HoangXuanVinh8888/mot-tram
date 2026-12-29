@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { vi } from '@/i18n/vi'
 
 export function LinkExpired() {

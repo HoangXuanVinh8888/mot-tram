@@ -10,11 +10,11 @@ function Choices({ level }: { level: string }) {
   const { pending } = useFormStatus()
   const online = useOnline()
   return (
-    <div className="flex flex-col gap-2">
-      <button type="submit" name="answer" value="accept" className="btn" disabled={pending || !online}>
+    <div className="flex flex-wrap gap-2">
+      <button type="submit" name="answer" value="accept" className="btn btn-sm btn-auto grow" disabled={pending || !online}>
         {t.accept(level)}
       </button>
-      <button type="submit" name="answer" value="decline" className="btn" disabled={pending || !online}>
+      <button type="submit" name="answer" value="decline" className="btn btn-sm btn-ghost btn-auto grow" disabled={pending || !online}>
         {t.decline}
       </button>
     </div>

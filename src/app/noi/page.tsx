@@ -1,5 +1,7 @@
+import { ArrowRight, Mic, ScrollText } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
+import { IconTile, PageHead } from '@/components/audio/kit'
 import { LanguageTabs } from '@/components/audio/LanguageTabs'
 import { Shadowing } from '@/components/speaking/Shadowing'
 import { AppShell } from '@/components/ui/AppShell'
@@ -18,15 +20,16 @@ export default async function SpeakingPage({ searchParams }: PageProps<'/noi'>) 
 
   return (
     <AppShell>
-      <h1>{t.title}</h1>
-      <p className="text-muted">{t.lead}</p>
-      <Link href={`/noi/kich-ban?ngon=${language}`} className="link">
-        {t.scriptsLink}
-      </Link>
+      <PageHead icon={Mic} title={t.title} lead={t.lead} />
       <LanguageTabs path="/noi" current={language} />
       <h2 className="mb-2">{t.shadowing}</h2>
-      {!found.length && <p className="mb-2">{t.starterNote}</p>}
+      {!found.length && <p className="mb-3 text-muted">{t.starterNote}</p>}
       <Shadowing key={language} language={language} sentences={sentences} />
+      <Link href={`/noi/kich-ban?ngon=${language}`} className="card card-link mt-4 flex items-center gap-3">
+        <IconTile icon={ScrollText} />
+        <strong className="min-w-0 flex-1 text-lg leading-tight">{t.scriptsLink}</strong>
+        <ArrowRight aria-hidden="true" size={22} className="shrink-0 text-muted" />
+      </Link>
     </AppShell>
   )
 }

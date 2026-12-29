@@ -41,7 +41,7 @@ export function WordForm({ deckId, language, word, onClose }: Props) {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="flex flex-col gap-3 card p-4">
+    <form onSubmit={submit} noValidate className="grid gap-3 rounded-card border border-line bg-raised p-4 sm:grid-cols-2">
       {WORD_FIELDS.map((field, i) => (
         <Input
           key={field}
@@ -55,13 +55,17 @@ export function WordForm({ deckId, language, word, onClose }: Props) {
           onChange={(e) => setDraft({ ...draft, [field]: e.target.value })}
         />
       ))}
-      <Problem online={online} message={error ? t.errors[error] : null} />
-      <button type="submit" className="btn" disabled={!ready}>
-        {pending ? t.saving : t.save}
-      </button>
-      <button type="button" className="btn" onClick={onClose}>
-        {t.cancel}
-      </button>
+      <div className="flex flex-col gap-3 sm:col-span-2">
+        <Problem online={online} message={error ? t.errors[error] : null} />
+        <div className="flex flex-wrap gap-2">
+          <button type="submit" className="btn btn-sm btn-auto grow" disabled={!ready}>
+            {pending ? t.saving : t.save}
+          </button>
+          <button type="button" className="btn btn-sm btn-ghost btn-auto" onClick={onClose}>
+            {t.cancel}
+          </button>
+        </div>
+      </div>
     </form>
   )
 }

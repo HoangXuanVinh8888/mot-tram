@@ -1,4 +1,6 @@
+import { Grid2x2 } from 'lucide-react'
 import type { Metadata } from 'next'
+import { PageHead } from '@/components/audio/kit'
 import { HanziPractice } from '@/components/hanzi/HanziPractice'
 import { AppShell } from '@/components/ui/AppShell'
 import { hanziText as t } from '@/i18n/hanzi'
@@ -29,10 +31,7 @@ export default async function HanziPage({ searchParams }: PageProps<'/viet-chu-h
 
   return (
     <AppShell>
-      <h1>{t.title}</h1>
-      <p className="mb-4 text-muted">
-        {t.lead} {found.length ? t.mine : t.starter}
-      </p>
+      <PageHead icon={Grid2x2} tone="zh" title={t.title} lead={`${t.lead} ${found.length ? t.mine : t.starter}`} />
       <HanziPractice characters={characters} />
     </AppShell>
   )

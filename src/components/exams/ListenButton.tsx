@@ -1,5 +1,6 @@
 'use client'
 
+import { Square, Volume2 } from 'lucide-react'
 import { useState } from 'react'
 import { useSpeech } from '@/components/audio/useSpeech'
 import { EXAM } from '@/config/exams'
@@ -27,10 +28,10 @@ export function ListenButton({ language, text, words, left, onPlay, fallback = t
 
   if (speech.available === false) {
     return (
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col items-start gap-2 rounded-btn bg-raised p-3.5">
         <p>{words.noVoice}</p>
         {fallback && !shown && (
-          <button type="button" className="btn" onClick={() => setShown(true)}>
+          <button type="button" className="btn btn-sm btn-auto" onClick={() => setShown(true)}>
             {words.showScript}
           </button>
         )}
@@ -45,22 +46,24 @@ export function ListenButton({ language, text, words, left, onPlay, fallback = t
 
   const spent = left !== undefined && left <= 0
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
       {playing ? (
         <button
           type="button"
-          className="btn"
+          className="btn btn-auto max-sm:w-full"
+          aria-pressed="true"
           onClick={() => {
             speech.stop()
             setPlaying(false)
           }}
         >
+          <Square aria-hidden="true" size={18} fill="currentColor" />
           {words.stop}
         </button>
       ) : (
         <button
           type="button"
-          className="btn"
+          className="btn btn-auto max-sm:w-full"
           disabled={spent || speech.available === null}
           onClick={() => {
             setPlaying(true)
@@ -68,10 +71,15 @@ export function ListenButton({ language, text, words, left, onPlay, fallback = t
             speech.speak(playableText(text), { rate: EXAM.speechRate, onEnd: () => setPlaying(false) })
           }}
         >
+          <Volume2 aria-hidden="true" size={20} className="shrink-0 text-en" />
           {spent ? words.noPlays : left !== undefined && words.playLeft ? words.playLeft(left) : words.play}
         </button>
       )}
-      {speech.available === null && words.checking && <p role="status">{words.checking}</p>}
+      {speech.available === null && words.checking && (
+        <p role="status" className="text-sm text-muted">
+          {words.checking}
+        </p>
+      )}
     </div>
   )
 }

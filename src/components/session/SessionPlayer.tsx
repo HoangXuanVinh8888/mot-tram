@@ -1,9 +1,12 @@
 'use client'
 
-import Link from 'next/link'
+import { CircleCheck, CircleX, Clock, Frown, Laugh, type LucideIcon, Meh, Smile, Star, X } from 'lucide-react'
+import Link from '@/components/ui/Link'
 import { unstable_rethrow } from 'next/navigation'
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react'
 import { useSpeech } from '@/components/audio/useSpeech'
+import { Mascot } from '@/components/brand/Mascot'
+import { LanguageMark } from '@/components/plan/LanguageMark'
 import { Alert } from '@/components/ui/Alert'
 import { useHydrated, useOnline } from '@/components/ui/useBrowser'
 import { sessionText as t } from '@/i18n/session'
@@ -14,6 +17,15 @@ import { StartButton } from './StartButton'
 import { ForeignWord, WordPicture } from './Word'
 
 type Problem = 'too_fast' | 'failed' | null
+
+const RATINGS: { icon: LucideIcon; tone: string }[] = [
+  { icon: Frown, tone: 'text-danger' },
+  { icon: Meh, tone: 'text-gold-ink' },
+  { icon: Smile, tone: 'text-ok' },
+  { icon: Laugh, tone: 'text-en' },
+]
+const KEY = 'flex size-7 shrink-0 items-center justify-center rounded-lg border border-line bg-raised text-sm font-semibold text-muted max-lg:hidden'
+const typing = (target: EventTarget | null) => target instanceof HTMLElement && target.closest('input, textarea, select, button, a') !== null
 
 export function SessionPlayer({ initial }: { initial: SessionState }) {
   const [state, setState] = useState(initial)
@@ -68,27 +80,36 @@ export function SessionPlayer({ initial }: { initial: SessionState }) {
   if (!item) return <Done state={state} />
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-x-4">
-        <p className="font-semibold">
-          {t.progress(item.index + 1, state.total)}, {t.inSentence[state.language]}
-        </p>
-        <p role="status" className="font-semibold">
-          {gained ? t.points(gained) : ''}
-        </p>
-      </div>
-      <div aria-hidden="true" className="h-3 overflow-hidden rounded-full bg-raised">
-        <div className="h-full rounded-full bg-brand transition-[width] duration-300" style={{ width: `${(item.index / state.total) * 100}%` }} />
-      </div>
-      {item.index === 0 && state.reason && <p className="text-muted">{state.reason}</p>}
+    <div className="flex flex-col gap-5">
+      <Top state={state} at={item.index} gained={gained} />
+      {item.index === 0 && state.reason && <p className="text-center text-muted">{state.reason}</p>}
       <Question key={item.index} item={item} sessionId={state.id} locked={locked} answer={answer} onProblem={setProblem} />
       {status}
       <p role="status" className="sr-only">
         {busy ? t.sending : ''}
       </p>
-      <Link href="/" className="link self-start">
-        {t.quit}
-      </Link>
+    </div>
+  )
+}
+
+/** Where the person is: a way out, the bar, the count and the points just won. */
+function Top({ state, at, gained }: { state: SessionState; at: number; gained?: number | null }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="flex items-center gap-3">
+        <Link href="/" aria-label={t.quit} title={t.quit} className="-ml-2 flex size-11 shrink-0 items-center justify-center rounded-xl text-muted transition-colors hover:bg-raised hover:text-ink">
+          <X aria-hidden="true" size={24} />
+        </Link>
+        <div aria-hidden="true" className="progress grow" style={{ '--value': `${(at / state.total) * 100}%` } as CSSProperties} />
+        <p role="status" className={`chip chip-gold ${gained ? 'animate-pop' : 'invisible'}`}>
+          <Star aria-hidden="true" size={14} fill="currentColor" />
+          {gained ? t.points(gained) : ''}
+        </p>
+      </div>
+      <p className="flex items-center justify-center gap-2 text-sm font-medium text-muted">
+        <LanguageMark language={state.language} />
+        {t.progress(Math.min(at + 1, state.total), state.total)}, {t.inSentence[state.language]}
+      </p>
     </div>
   )
 }
@@ -128,13 +149,34 @@ function Question({ item, sessionId, locked, answer, onProblem }: QuestionProps)
   }
 
   const title = item.activity === 'flashcard' && item.isNew ? t.meet : t.prompts[item.activity]
+  const choices = item.activity === 'flashcard' ? (back ? t.ratings.length : 0) : 'options' in item ? item.options.length : 0
+  const canFlip = item.activity === 'flashcard' && !back
+
+  // Number keys pick an option or a rating; Enter turns the card. Never while typing or on a button.
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (locked || event.ctrlKey || event.metaKey || event.altKey || typing(event.target)) return
+      const n = Number(event.key)
+      if (canFlip && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault()
+        void flip()
+      } else if (Number.isInteger(n) && n >= 1 && n <= choices) {
+        event.preventDefault()
+        answer(item.activity === 'flashcard' ? { rating: n } : { choice: n - 1 })
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  })
 
   return (
-    <div className="flex flex-col gap-4">
-      {item.isNew && <p className="chip chip-brand self-start">{t.newWord}</p>}
-      <h1 ref={heading} tabIndex={-1} className="text-center">
-        {title}
-      </h1>
+    <div className="card flex flex-col gap-5 !px-4 !py-6 sm:!p-8">
+      <div className="flex flex-col items-center gap-2">
+        {item.isNew && <p className="chip chip-brand">{t.newWord}</p>}
+        <h1 ref={heading} tabIndex={-1} className="rounded-lg text-center text-xl font-semibold text-muted">
+          {title}
+        </h1>
+      </div>
 
       {(item.activity === 'flashcard' || item.activity === 'choice') && (
         <>
@@ -145,7 +187,7 @@ function Question({ item, sessionId, locked, answer, onProblem }: QuestionProps)
       {(item.activity === 'reverse' || item.activity === 'typing') && (
         <>
           <WordPicture picture={item.picture} />
-          <p className="text-center text-2xl font-bold">{item.meaning}</p>
+          <p className="text-center text-[1.75rem] leading-tight font-bold">{item.meaning}</p>
         </>
       )}
       {item.activity === 'listening' && <Listen item={item} showText={showText} onShow={() => setShowText(true)} />}
@@ -155,18 +197,25 @@ function Question({ item, sessionId, locked, answer, onProblem }: QuestionProps)
           <>
             <Back word={back} language={language} />
             <fieldset className="flex flex-col gap-2">
-              <legend className="mb-2 font-semibold">{t.howWell}</legend>
-              <div className="grid grid-cols-2 gap-2">
-                {t.ratings.map((label, i) => (
-                  <button key={label} type="button" className="btn" disabled={locked} onClick={() => answer({ rating: i + 1 })}>
-                    {label}
-                  </button>
-                ))}
+              <legend className="mb-3 w-full text-center font-semibold">{t.howWell}</legend>
+              <div className="grid grid-cols-2 gap-x-3 gap-y-2">
+                {t.ratings.map((label, i) => {
+                  const { icon: Icon, tone } = RATINGS[i]!
+                  return (
+                    <button key={label} type="button" className="btn justify-start !px-3" disabled={locked} onClick={() => answer({ rating: i + 1 })}>
+                      <Icon aria-hidden="true" size={24} className={`shrink-0 ${tone}`} />
+                      <span className="grow text-left">{label}</span>
+                      <kbd aria-hidden="true" className={KEY}>
+                        {i + 1}
+                      </kbd>
+                    </button>
+                  )
+                })}
               </div>
             </fieldset>
           </>
         ) : (
-          <button type="button" className="btn btn-main" disabled={locked} onClick={flip}>
+          <button type="button" className="btn btn-main min-h-[60px]" disabled={locked} onClick={flip}>
             {t.reveal}
           </button>
         ))}
@@ -175,19 +224,22 @@ function Question({ item, sessionId, locked, answer, onProblem }: QuestionProps)
         <ul className="flex flex-col gap-2">
           {item.options.map((option, i) => (
             <li key={option}>
-              <button type="button" className="btn" disabled={locked} onClick={() => answer({ choice: i })}>
-                {option}
+              <button type="button" className="btn justify-start !px-3 text-left [overflow-wrap:anywhere]" disabled={locked} onClick={() => answer({ choice: i })}>
+                <kbd aria-hidden="true" className={KEY}>
+                  {i + 1}
+                </kbd>
+                <span className="grow max-lg:px-2">{option}</span>
               </button>
             </li>
           ))}
         </ul>
       )}
       {item.activity === 'reverse' && (
-        <ul className="grid grid-cols-2 gap-2">
+        <ul className="grid grid-cols-2 gap-x-3 gap-y-2">
           {item.options.map((option, i) => (
             <li key={option.term}>
               <button type="button" className="btn h-full flex-col gap-0 [overflow-wrap:anywhere]" disabled={locked} onClick={() => answer({ choice: i })}>
-                <span lang={language === 'zh' ? 'zh-Hans' : 'en'} className={language === 'zh' ? "text-3xl font-normal font-han" : ''}>
+                <span lang={language === 'zh' ? 'zh-Hans' : 'en'} className={language === 'zh' ? 'font-han text-3xl font-normal' : 'text-lg'}>
                   {option.term}
                 </span>
                 {language === 'zh' && <span className="text-sm font-normal">{option.reading}</span>}
@@ -204,13 +256,14 @@ function Question({ item, sessionId, locked, answer, onProblem }: QuestionProps)
             if (text.trim() && !locked) answer({ text })
           }}
         >
-          <label htmlFor="answer" className="font-semibold">
+          <label htmlFor="answer" className="font-medium">
             {t.typeLabel}
           </label>
           <input
             id="answer"
-            className="input"
+            className="input !h-[60px] text-center !text-xl"
             value={text}
+            autoFocus
             onChange={(event) => setText(event.target.value)}
             maxLength={200}
             autoComplete="off"
@@ -224,14 +277,15 @@ function Question({ item, sessionId, locked, answer, onProblem }: QuestionProps)
               {t.typeHintZh}
             </p>
           )}
-          <button type="submit" className="btn btn-main" disabled={locked || !text.trim()}>
+          <button type="submit" className="btn btn-main min-h-[60px]" disabled={locked || !text.trim()}>
             {t.check}
           </button>
-          <button type="button" className="link self-center" disabled={locked} onClick={() => answer({ text: '' })}>
+          <button type="button" className="link cursor-pointer self-center" disabled={locked} onClick={() => answer({ text: '' })}>
             {t.dontKnow}
           </button>
         </form>
       )}
+      {(choices > 0 || canFlip) && <p className="text-center text-sm text-muted max-lg:hidden">{canFlip ? t.keyReveal : t.keys}</p>}
     </div>
   )
 }
@@ -247,7 +301,7 @@ function Listen({ item, showText, onShow }: { item: Extract<ItemView, { activity
       {showText ? (
         <ForeignWord language={item.language} term={item.term} reading={item.reading} />
       ) : (
-        <button type="button" className={available === false ? 'btn' : 'link self-center'} onClick={onShow}>
+        <button type="button" className={available === false ? 'btn' : 'link cursor-pointer self-center'} onClick={onShow}>
           {t.showText}
         </button>
       )}
@@ -257,7 +311,7 @@ function Listen({ item, showText, onShow }: { item: Extract<ItemView, { activity
 
 function Back({ word, language }: { word: WordFace; language: SessionState['language'] }) {
   return (
-    <div role="status" className="flex flex-col gap-2 card p-4 text-center">
+    <div role="status" className="flex animate-pop flex-col gap-2 rounded-card bg-raised p-5 text-center [overflow-wrap:anywhere]">
       <WordPicture picture={word} />
       <p className="text-2xl font-bold">{word.meaning}</p>
       {word.example && (
@@ -276,19 +330,30 @@ function Back({ word, language }: { word: WordFace; language: SessionState['lang
 function Result({ feedback, state, onNext }: { feedback: Feedback; state: SessionState; onNext: () => void }) {
   const next = useFocusOnMount<HTMLButtonElement>()
   const { word, correct, points } = feedback
+  const Icon = correct ? CircleCheck : CircleX
+  const at = state.item ? state.item.index : state.total
   return (
-    <div className="flex flex-col gap-4">
-      <div role="status">
-        <h1 className="text-center">{correct ? `✓ ${t.right}` : `✗ ${t.wrong}`}</h1>
+    <div className="flex flex-col gap-5">
+      <Top state={state} at={at} />
+      <div className="card flex flex-col gap-5 !px-4 !py-6 sm:!p-8">
+        <div role="status" className={`flex animate-pop items-center gap-3 rounded-btn border p-4 ${correct ? 'border-ok/40 bg-ok-soft' : 'border-danger/40 bg-danger-soft'}`}>
+          <Icon aria-hidden="true" size={36} className={`shrink-0 ${correct ? 'text-ok' : 'text-danger'}`} />
+          <h1 className="grow text-xl">{correct ? t.right : t.wrong}</h1>
+          {points > 0 && (
+            <p className="chip chip-gold shrink-0">
+              <Star aria-hidden="true" size={14} fill="currentColor" />
+              {t.points(points)}
+            </p>
+          )}
+        </div>
+        <p className="text-center text-sm font-medium text-muted">{correct ? t.answerWas : t.rightAnswer}</p>
+        <ForeignWord language={state.language} term={word.term} reading={word.reading} />
+        <Speak language={state.language} text={word.term} />
+        <Back word={word} language={state.language} />
+        <button ref={next} type="button" className="btn btn-main min-h-[60px]" onClick={onNext}>
+          {t.next}
+        </button>
       </div>
-      {points > 0 && <p className="text-center text-xl font-bold">{t.points(points)}</p>}
-      <p className="text-center font-semibold">{t.answerWas}</p>
-      <ForeignWord language={state.language} term={word.term} reading={word.reading} />
-      <Speak language={state.language} text={word.term} />
-      <Back word={word} language={state.language} />
-      <button ref={next} type="button" className="btn btn-main" onClick={onNext}>
-        {t.next}
-      </button>
     </div>
   )
 }
@@ -297,34 +362,55 @@ function Done({ state }: { state: SessionState }) {
   const heading = useFocusOnMount<HTMLHeadingElement>()
   const summary = state.summary!
   return (
-    <div className="flex flex-col gap-4">
-      <h1 ref={heading} tabIndex={-1}>
-        {t.done}
-      </h1>
-      <p className="text-[2rem] font-bold">{t.donePoints(summary.points)}</p>
-      <p>{t.doneRight(summary.right, summary.total)}</p>
-      <p className="font-semibold">{t.dueSoon(summary.dueSoon)}</p>
+    <div className="flex flex-col gap-6">
+      <div className="card flex flex-col items-center gap-3 bg-linear-to-b from-gold-soft to-surface to-60% !px-4 !py-8 text-center sm:!p-8">
+        <Mascot mood="happy" size={132} className="animate-pop" />
+        <h1 ref={heading} tabIndex={-1} className="rounded-lg">
+          {t.done}
+        </h1>
+        <p className="flex items-center gap-2 text-[2rem] leading-tight font-extrabold text-gold-ink">
+          <Star aria-hidden="true" size={30} fill="currentColor" className="shrink-0" />
+          {t.donePoints(summary.points)}
+        </p>
+        <ul aria-label={t.yourScore} className="mt-2 grid w-full gap-3 text-left sm:grid-cols-2">
+          <li className="flex items-center gap-3 rounded-btn border border-line bg-surface p-3.5">
+            <CircleCheck aria-hidden="true" size={24} className="shrink-0 text-ok" />
+            <span>
+              <strong className="block font-semibold">{t.doneRight(summary.right, summary.total)}</strong>
+              <span className="text-sm text-muted">{t.dayCounted}</span>
+            </span>
+          </li>
+          <li className="flex items-center gap-3 rounded-btn border border-line bg-surface p-3.5">
+            <Clock aria-hidden="true" size={24} className="shrink-0 text-en" />
+            <span className="font-semibold">{t.dueSoon(summary.dueSoon)}</span>
+          </li>
+        </ul>
+      </div>
       {summary.next.length > 0 && (
-        <section>
-          <h2 className="mb-2">{t.nextTitle}</h2>
-          <ul className="border-t border-line">
+        <section aria-labelledby="next-title" className="card">
+          <h2 id="next-title" className="mb-1">
+            {t.nextTitle}
+          </h2>
+          <ul className="divide-y divide-line">
             {summary.next.map((word) => (
-              <li key={word.term} className="flex flex-wrap justify-between gap-x-4 border-b border-line py-2">
+              <li key={word.term} className="flex flex-wrap items-baseline justify-between gap-x-4 py-2.5 [overflow-wrap:anywhere]">
                 <span>
                   <strong lang={state.language === 'zh' ? 'zh-Hans' : 'en'}>{word.term}</strong>: {word.meaning}
                 </span>
-                <span className="text-muted">{t.inDays(word.days)}</span>
+                <span className="text-sm text-muted">{t.inDays(word.days)}</span>
               </li>
             ))}
           </ul>
         </section>
       )}
-      <StartButton minutes={state.minutes} main>
-        {t.more}
-      </StartButton>
-      <Link href="/" className="link self-center">
-        {t.home}
-      </Link>
+      <div className="flex flex-col gap-2">
+        <StartButton minutes={state.minutes} main>
+          {t.more}
+        </StartButton>
+        <Link href="/" className="link self-center">
+          {t.home}
+        </Link>
+      </div>
     </div>
   )
 }

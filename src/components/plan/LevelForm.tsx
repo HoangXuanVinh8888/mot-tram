@@ -1,6 +1,7 @@
 'use client'
 
-import Link from 'next/link'
+import { ClipboardCheck } from 'lucide-react'
+import Link from '@/components/ui/Link'
 import { useState, type FormEvent } from 'react'
 import type { LanguageCode } from '@/config/learning'
 import { planText as t } from '@/i18n/plan'
@@ -22,12 +23,16 @@ export function LevelForm({ language, level, next }: Props) {
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <p className="font-semibold">{t.nowAt(level)}</p>
-      <Link href={`/kiem-tra/${language}${next ? `?tiep=${next}` : ''}`} className="btn">
-        {t.takeTest}
-      </Link>
-      <form onSubmit={submit} className="flex flex-col gap-4">
+    <div className="flex flex-col gap-5">
+      <div className="card flex flex-col gap-3">
+        <p className="chip self-start">{t.nowAt(level)}</p>
+        <p className="text-muted">{t.testLead}</p>
+        <Link href={`/kiem-tra/${language}${next ? `?tiep=${next}` : ''}`} className="btn">
+          <ClipboardCheck aria-hidden="true" size={20} />
+          {t.takeTest}
+        </Link>
+      </div>
+      <form onSubmit={submit} className="card flex flex-col gap-4">
         <Choices
           legend={t.orPick}
           name="level"

@@ -1,5 +1,6 @@
 'use client'
 
+import { Check, ChevronDown } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { Alert } from '@/components/ui/Alert'
 import type { LanguageCode } from '@/config/learning'
@@ -70,8 +71,8 @@ export function ConfirmCard({ guesses, labels, languages, online, focusOnMount, 
           setQuery('')
           heading.current?.focus()
         }}
-        className={`min-h-11 cursor-pointer rounded-btn border border-edge px-3 font-semibold ${
-          chosen?.index === label.index ? 'border-brand bg-brand-soft text-brand-ink' : 'bg-surface hover:bg-raised'
+        className={`min-h-11 cursor-pointer rounded-full border-2 px-4 font-semibold transition-colors ${
+          chosen?.index === label.index ? 'border-brand bg-brand-soft text-brand-ink' : 'border-edge bg-surface hover:bg-raised'
         }`}
       >
         {label.vi}
@@ -80,13 +81,14 @@ export function ConfirmCard({ guesses, labels, languages, online, focusOnMount, 
   )
 
   return (
-    <section aria-labelledby={`${id}-ask`} className="flex flex-col gap-4">
-      <h2 id={`${id}-ask`} ref={heading} tabIndex={-1}>
+    <section aria-labelledby={`${id}-ask`} className="card flex flex-col gap-4 sm:p-6">
+      <h2 id={`${id}-ask`} ref={heading} tabIndex={-1} className="rounded-md text-2xl">
         {chosen ? t.ask(chosen.vi) : t.askUnknown}
       </h2>
       {error && <Alert tone="error">{t.errors[error]}</Alert>}
       {chosen && (
         <button type="button" className="btn btn-main" disabled={pending || !online} onClick={() => void send({ label: String(chosen.index) })}>
+          <Check aria-hidden="true" size={22} strokeWidth={3} className="shrink-0" />
           {pending ? t.saving : t.yes}
         </button>
       )}
@@ -120,9 +122,12 @@ export function ConfirmCard({ guesses, labels, languages, online, focusOnMount, 
         </div>
       </div>
 
-      <details open={guesses.length === 0}>
-        <summary className="flex min-h-11 cursor-pointer items-center font-semibold underline">{t.typeOwn}</summary>
-        <form onSubmit={sendTyped} className="flex flex-col gap-3 pt-2">
+      <details open={guesses.length === 0} className="group rounded-btn bg-raised px-3">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-[10px] font-semibold [&::-webkit-details-marker]:hidden">
+          {t.typeOwn}
+          <ChevronDown aria-hidden="true" size={20} className="shrink-0 text-muted transition-transform group-open:rotate-180" />
+        </summary>
+        <form onSubmit={sendTyped} className="flex flex-col gap-3 pt-1 pb-3">
           {field('vi', t.typeVi, 'vi', 160)}
           {languages.includes('en') && field('en', t.typeEn, 'en', 80)}
           {languages.includes('zh') && field('zh', t.typeZh, 'zh-Hans', 80)}

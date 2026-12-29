@@ -1,5 +1,6 @@
 'use client'
 
+import { Ear, Square } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Alert } from '@/components/ui/Alert'
 import { useHydrated } from '@/components/ui/useBrowser'
@@ -89,8 +90,11 @@ function Listening({ language }: { language: 'en' | 'zh' }) {
   }
 
   return (
-    <section className="mt-6 flex flex-col gap-3">
-      <h2>{t.hearTitle}</h2>
+    <section className="card flex flex-col gap-3">
+      <h2 className="flex items-center gap-2">
+        <Ear aria-hidden="true" size={22} className="shrink-0 text-muted" />
+        {t.hearTitle}
+      </h2>
       {!Recogniser ? (
         <p>{t.noRecognition}</p>
       ) : !agreed ? (
@@ -103,9 +107,10 @@ function Listening({ language }: { language: 'en' | 'zh' }) {
       ) : (
         <>
           <button type="button" className="btn" onClick={listening ? () => current.current?.stop() : listen}>
+            {listening ? <Square aria-hidden="true" size={16} fill="currentColor" className="shrink-0" /> : <Ear aria-hidden="true" size={20} className="shrink-0" />}
             {listening ? t.stopListening : t.listen}
           </button>
-          <p role="status" className="empty:hidden">
+          <p role="status" className="text-center font-semibold empty:hidden">
             {listening ? t.listening : ''}
           </p>
           {heard && (
@@ -118,7 +123,7 @@ function Listening({ language }: { language: 'en' | 'zh' }) {
           )}
           {error && <Alert tone="error">{t.hearErrors[error]}</Alert>}
           <p className="text-sm text-muted">{t.notScore}</p>
-          <button type="button" className="link self-start" onClick={() => consent(false)}>
+          <button type="button" className="btn btn-ghost btn-sm btn-auto -ml-3 self-start text-muted" onClick={() => consent(false)}>
             {t.revoke}
           </button>
         </>

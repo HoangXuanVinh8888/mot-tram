@@ -7,15 +7,27 @@ const band = (value: number | null) => (value === null ? 'dưới 4.0' : value.t
 
 export const examText = {
   title: 'Luyện đề',
-  lead: 'Đề mô phỏng ngắn. Làm có tính giờ, hoặc luyện thoải mái.',
+  lead: 'Đề mô phỏng ngắn theo dạng TOEIC, IELTS và HSK. Thi thử có đồng hồ, hoặc luyện thoải mái.',
   kinds: KINDS,
-  unreviewed: 'Đề tự soạn, chưa có người duyệt',
+  kindLeads: {
+    toeic: 'Tiếng Anh công việc, nghe và đọc',
+    ielts: 'Tiếng Anh học thuật, nghe và đọc',
+    hsk: 'Tiếng Trung, nghe và đọc',
+  } satisfies Record<ExamKind, string>,
+  unreviewed: 'Đề mô phỏng do AI soạn, chưa có người duyệt',
   notOfficial: 'Đây không phải điểm chính thức. Trang này không liên kết với ETS, IELTS hay HSK. Đề ngắn nên con số chỉ để tham khảo.',
   emptyTitle: 'Chưa có đề nào',
   emptyBody: 'Đề thi không đi kèm mã nguồn công khai. Đặt file đề vào content/private/exams rồi chạy npm run db:seed. Trong lúc chờ, bạn có thể luyện từ vựng.',
   emptyLink: 'Đi tới phần luyện tập',
+  firstTitle: 'Lần đầu luyện đề?',
+  firstBody: 'Chọn một đề rồi làm kiểu luyện thoải mái để làm quen. Không tính giờ, sai cũng không sao.',
+  resumeTitle: 'Bạn đang làm dở một đề',
+  resume: 'Làm tiếp',
   meta: (minutes: number, questions: number) => `${minutes} phút, ${questions} câu`,
+  minutes: (minutes: number) => `${minutes} phút`,
+  questions: (questions: number) => `${questions} câu`,
   best: (text: string) => `Ước tính tốt nhất: ${text}`,
+  bestLabel: 'Lần tốt nhất của bạn',
   noResult: 'Bạn chưa làm đề này.',
   inProgress: 'Đang làm dở',
   estimated: 'Ước tính',
@@ -26,7 +38,15 @@ export const examText = {
     if (one.scale === 'ielts') return `${SKILLS[one.skill]}: band ${one.low === one.high ? band(one.low) : `${band(one.low)}–${band(one.high)}`}`
     return `${one.percent}% (mốc đạt ${one.passMark}%: ${one.passed ? 'đạt' : 'chưa đạt'})`
   },
+  /** The same estimate in pieces, for a tile: whose it is, the number, and what the number is measured on. */
+  estimateParts(one: Estimate): { label: string; value: string; unit: string } {
+    if (one.scale === 'toeic') return { label: SKILLS[one.skill]!, value: one.low === one.high ? `${one.low}` : `${one.low}–${one.high}`, unit: 'trên 495' }
+    if (one.scale === 'ielts') return { label: SKILLS[one.skill]!, value: one.low === one.high ? band(one.low) : `${band(one.low)}–${band(one.high)}`, unit: 'band' }
+    return { label: 'Cả bài', value: `${one.percent}%`, unit: `Mốc đạt ${one.passMark}%: ${one.passed ? 'đạt' : 'chưa đạt'}` }
+  },
   skill: (name: string) => SKILLS[name] ?? name,
+  notebookTitle: 'Sổ lỗi',
+  notebookBody: 'Câu sai trong đề tự vào sổ để bạn làm lại.',
 
   chooseMode: 'Bạn muốn làm kiểu nào?',
   examMode: 'Thi thử',
@@ -36,6 +56,7 @@ export const examText = {
   start: 'Bắt đầu',
   history: 'Các lượt đã làm',
   historyItem: (date: string, correct: number, total: number, mode: string) => `${date}, đúng ${correct}/${total}, ${mode}`,
+  historyScore: (correct: number, total: number) => `Đúng ${correct}/${total}`,
   back: 'Về danh sách đề',
 
   timeLeft: 'Còn lại',
@@ -46,9 +67,10 @@ export const examText = {
   unsaved: 'Chưa gửi được. Câu trả lời vẫn được giữ trên máy và sẽ gửi lại.',
   offline: 'Mất mạng. Cứ làm tiếp, câu trả lời được giữ lại.',
   question: (number: number, total: number) => `Câu ${number} / ${total}`,
+  passage: 'Bài đọc',
   navigator: 'Danh sách câu',
   navItem: (number: number, done: boolean) => `Câu ${number}, ${done ? 'đã trả lời' : 'chưa trả lời'}`,
-  navLegend: 'Ô đen: đã trả lời. Ô nét đứt: chưa.',
+  navLegend: 'Ô màu cam: đã trả lời. Ô nét đứt: chưa. Bấm vào ô để tới câu đó.',
   previous: 'Câu trước',
   next: 'Câu sau',
   yourAnswer: 'Câu trả lời của bạn',
@@ -69,6 +91,7 @@ export const examText = {
   timeUp: 'Hết giờ, đang nộp bài.',
   abandon: 'Bỏ lượt này',
   abandonConfirm: 'Bỏ lượt này và xóa câu trả lời?',
+  abandonBody: 'Lượt này không được chấm và không vào lịch sử.',
   abandonYes: 'Xóa lượt này',
   errors: {
     gone: 'Lượt làm này không còn nữa. Tải lại trang nhé.',
@@ -79,14 +102,20 @@ export const examText = {
 
   resultTitle: (title: string) => `Kết quả: ${title}`,
   correctCount: (correct: number, total: number) => `Đúng ${correct}/${total} câu`,
+  percentRight: (percent: number) => `${percent}%`,
   points: (points: number, first: boolean) => (first ? `+${points} điểm` : 'Lượt này không cộng điểm thêm (chỉ lần nộp đầu của mỗi đề).'),
   byPart: 'Theo từng phần',
   part: 'Phần',
   right: 'Đúng',
   review: 'Xem lại từng câu',
-  markRight: '✓ Đúng',
-  markWrong: '✗ Sai',
-  markBlank: '✗ Bỏ trống',
+  reviewFilter: 'Lọc câu xem lại',
+  reviewAll: (count: number) => `Tất cả (${count})`,
+  reviewWrong: (count: number) => `Chưa đúng (${count})`,
+  allRight: 'Lượt này không có câu nào sai.',
+  explanation: 'Giải thích',
+  markRight: 'Đúng',
+  markWrong: 'Sai',
+  markBlank: 'Bỏ trống',
   given: 'Bạn chọn',
   blank: 'Chưa trả lời',
   expected: 'Đáp án',

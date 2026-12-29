@@ -1,5 +1,6 @@
+import { ArrowLeft } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { PostCard } from '@/components/community/PostCard'
 import { CommunityShell } from '@/components/community/Shell'
 import { communityText as t } from '@/i18n/community'
@@ -15,11 +16,12 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
   const post = isUuid(id) ? (await listPosts({ id })).posts[0] : undefined
   return (
     <CommunityShell>
-      <h1 className="mb-4">{t.feed.postTitle}</h1>
-      {post ? <PostCard post={post} me={user.id} timezone={user.timezone} open /> : <p>{t.errors.gone}</p>}
-      <Link href="/cong-dong" className="link mt-4">
+      <Link href="/cong-dong" className="link mb-1">
+        <ArrowLeft aria-hidden="true" size={18} />
         {t.feed.newest}
       </Link>
+      <h1 className="mb-4">{t.feed.postTitle}</h1>
+      {post ? <PostCard post={post} me={user.id} timezone={user.timezone} open /> : <p className="card text-muted">{t.errors.gone}</p>}
     </CommunityShell>
   )
 }

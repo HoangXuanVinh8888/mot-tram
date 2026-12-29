@@ -1,8 +1,10 @@
 'use client'
 
-import Link from 'next/link'
+import { CircleHelp, RotateCcw } from 'lucide-react'
+import Link from '@/components/ui/Link'
 import { unstable_rethrow } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { Mascot } from '@/components/brand/Mascot'
 import { ForeignWord } from '@/components/session/Word'
 import { Alert } from '@/components/ui/Alert'
 import { useHydrated, useOnline } from '@/components/ui/useBrowser'
@@ -52,53 +54,62 @@ export function PlacementTest({ language, initial, next }: { language: LanguageC
   return (
     <div className="flex flex-col gap-4">
       {!view && (
-        <>
-          <p>{t.intro}</p>
-          <button type="button" className="btn btn-main" disabled={locked} onClick={() => run(() => beginPlacement(language), 'noWords')}>
+        <div className="card flex flex-col items-center gap-4 py-8 text-center sm:!p-8">
+          <Mascot mood="hello" size={112} />
+          <p className="max-w-[28rem] text-lg">{t.intro}</p>
+          <button type="button" className="btn btn-main min-h-[60px]" disabled={locked} onClick={() => run(() => beginPlacement(language), 'noWords')}>
             {t.start}
           </button>
-        </>
+        </div>
       )}
       {view?.kind === 'question' && (
-        <>
-          <p ref={top} tabIndex={-1} className="font-semibold">
-            {t.question(view.step + 1, view.max)}
-          </p>
-          <h2 className="text-center">{t.ask}</h2>
+        <div className="card flex flex-col gap-5 !px-4 !py-6 sm:!p-8">
+          <div className="flex flex-col gap-2">
+            <p ref={top} tabIndex={-1} className="rounded-lg text-sm font-medium text-muted">
+              {t.question(view.step + 1, view.max)}
+            </p>
+            <div aria-hidden="true" className="progress !h-2" style={{ '--value': `${(view.step / view.max) * 100}%` } as CSSProperties} />
+          </div>
+          <h2 className="text-center text-xl font-semibold text-muted">{t.ask}</h2>
           <ForeignWord language={language} term={view.term} reading={view.reading} />
           <ul className="flex flex-col gap-2">
             {view.options.map((option, i) => (
               <li key={`${view.step} ${option}`}>
-                <button type="button" className="btn" disabled={locked} onClick={() => run(() => answerPlacement(view.testId, view.step, i), 'failed')}>
+                <button type="button" className="btn [overflow-wrap:anywhere]" disabled={locked} onClick={() => run(() => answerPlacement(view.testId, view.step, i), 'failed')}>
                   {option}
                 </button>
               </li>
             ))}
           </ul>
-          <button type="button" className="btn" disabled={locked} onClick={() => run(() => answerPlacement(view.testId, view.step, null), 'failed')}>
+          <button type="button" className="btn btn-ghost" disabled={locked} onClick={() => run(() => answerPlacement(view.testId, view.step, null), 'failed')}>
+            <CircleHelp aria-hidden="true" size={20} />
             {t.dontKnow}
           </button>
-        </>
+        </div>
       )}
       {view?.kind === 'result' && (
-        <>
-          <p ref={top} tabIndex={-1} className="font-semibold">
+        <div className="card flex flex-col items-center gap-3 bg-linear-to-b from-gold-soft to-surface to-60% py-8 text-center sm:!p-8">
+          <Mascot mood="happy" size={120} className="animate-pop" />
+          <p ref={top} tabIndex={-1} className="rounded-lg font-medium text-muted">
             {t.resultTitle}
           </p>
-          <p className="text-[2rem] leading-tight font-bold">{t.result(view.level)}</p>
-          <p>{t.estimate}</p>
-          {next && (
-            <Link href={`/bat-dau/trinh-do?ngon-ngu=${next}`} className="btn btn-main">
-              {t.next(sessionText.inSentence[next])}
+          <p className="text-[1.75rem] leading-tight font-bold">{t.result(view.level)}</p>
+          <p className="max-w-[28rem] text-muted">{t.estimate}</p>
+          <div className="mt-2 flex w-full flex-col gap-2">
+            {next && (
+              <Link href={`/bat-dau/trinh-do?ngon-ngu=${next}`} className="btn btn-main min-h-[60px]">
+                {t.next(sessionText.inSentence[next])}
+              </Link>
+            )}
+            <Link href="/" className={next ? 'btn' : 'btn btn-main min-h-[60px]'}>
+              {t.go}
             </Link>
-          )}
-          <Link href="/" className={next ? 'btn' : 'btn btn-main'}>
-            {t.go}
-          </Link>
-          <button type="button" className="btn" disabled={locked} onClick={() => run(() => beginPlacement(language), 'noWords')}>
-            {t.again}
-          </button>
-        </>
+            <button type="button" className="btn btn-ghost" disabled={locked} onClick={() => run(() => beginPlacement(language), 'noWords')}>
+              <RotateCcw aria-hidden="true" size={18} />
+              {t.again}
+            </button>
+          </div>
+        </div>
       )}
       {!online && <Alert tone="offline">{t.offline}</Alert>}
       {problem && <Alert tone={problem === 'failed' ? 'error' : 'info'}>{problem === 'failed' ? t.failed : t.noWords}</Alert>}

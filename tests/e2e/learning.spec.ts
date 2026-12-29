@@ -82,6 +82,73 @@ test('guests see the landing page and sign in for the rest, newcomers make a pla
   await expect(page).toHaveURL(/\/bat-dau/)
 })
 
+test('a newcomer sees where to press first, and the search box leads to the lookup', async ({ page }) => {
+  const email = await newLearner(page)
+  await giveDeck(email, 'en')
+  await page.goto('/')
+  const main = page.getByRole('main')
+  await expect(main.getByRole('heading', { level: 1 })).toContainText('An Nguyễn')
+  await expect(main).toContainText('Bấm vào đây trước')
+  await expect(main.getByRole('heading', { name: 'Ba bước đầu tiên' })).toBeVisible()
+  // No wall of zeros, and no streak anywhere.
+  await expect(main).not.toContainText('0 điểm')
+  await expect(main).not.toContainText(/chuỗi/i)
+  await expect(page.locator('.btn-main')).toHaveCount(1)
+  await expect(main.getByRole('link', { name: /Nghe chép/ })).toHaveAttribute('href', '/nghe-chep')
+  await expect(main.getByRole('link', { name: /Bộ thử/ })).toBeVisible()
+  await looksRight(page, 'home-new')
+
+  await main.getByRole('searchbox', { name: 'Tra từ' }).fill('qua tao')
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/\/tra-tu\?q=qua(\+|%20)tao$/)
+  await expect(page.getByRole('main')).toContainText('apple')
+})
+
+test('lookup answers while typing, and an unknown word can be added to an own deck', async ({ page }) => {
+  const email = await newLearner(page)
+  await giveDeck(email, 'en')
+  await page.goto('/tra-tu')
+  const main = page.getByRole('main')
+  const box = main.getByRole('searchbox', { name: 'Từ cần tra' })
+  await expect(main).toContainText('Bạn muốn tra từ gì?')
+  await expect(main.getByRole('button', { name: 'Tra', exact: true })).toBeEnabled()
+  await box.pressSequentially('cai ghe')
+  // The seeded content may know the word too; this is the person's own.
+  const own = main.getByRole('listitem').filter({ hasText: 'chair' }).filter({ hasText: 'Từ của bạn' })
+  await expect(own).toContainText('cái ghế')
+  await expect(page).toHaveURL(/\/tra-tu\?q=cai%20ghe$/)
+  await expect(own.getByRole('button', { name: 'Nghe chair' })).toBeVisible()
+  await looksRight(page, 'lookup')
+  // The address alone brings the same answer back.
+  await page.reload()
+  await expect(box).toHaveValue('cai ghe')
+  await expect(main).toContainText('chair')
+
+  const word = `zq${randomUUID().slice(0, 8)}`
+  await box.fill(word)
+  await expect(main.getByRole('heading', { name: new RegExp(`Chưa có “${word}”`) })).toBeVisible()
+  for (const name of ['Wiktionary', 'Google Dịch']) {
+    const link = main.getByRole('link', { name: new RegExp(name) })
+    await expect(link).toHaveAttribute('target', '_blank')
+    await expect(link).toHaveAttribute('rel', /noopener/)
+    await expect(link).toHaveAttribute('href', new RegExp(word))
+  }
+  await looksRight(page, 'lookup-none')
+  await main.getByRole('button', { name: 'Thêm từ' }).click()
+  await expect(main).toContainText('Cần điền nghĩa.')
+  await main.getByLabel('Nghĩa tiếng Việt').fill('từ thử')
+  await page.context().setOffline(true)
+  await expect(main.getByRole('button', { name: 'Thêm từ' })).toBeDisabled()
+  await page.context().setOffline(false)
+  await main.getByRole('button', { name: 'Thêm từ' }).click()
+  await expect(main).toContainText('Đã thêm vào bộ “Bộ thử”.')
+  expect(await sql(`select meaning_vi from words where owner_id = ${userId(email)} and term = '${word}';`)).toBe('từ thử')
+
+  await box.fill('')
+  await expect(main).toContainText('Bạn muốn tra từ gì?')
+  await expect(page).toHaveURL(/\/tra-tu$/)
+})
+
 for (const language of ['en', 'zh'] as const) {
   test(`a ${language} session: start, refresh, finish, the day counts`, async ({ page }) => {
     test.setTimeout(120_000)

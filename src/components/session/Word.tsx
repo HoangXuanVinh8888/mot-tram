@@ -17,7 +17,7 @@ export function ForeignWord({ language, term, reading }: { language: LanguageCod
   }
   return (
     <div className="flex flex-col items-center gap-1 text-center">
-      <p lang="en" className="text-[2.5rem] leading-tight font-bold [overflow-wrap:anywhere]">
+      <p lang="en" className="text-[2.75rem] leading-tight font-extrabold tracking-tight [overflow-wrap:anywhere]">
         {term}
       </p>
       {reading && <p className="text-lg text-muted">/{reading}/</p>}
@@ -29,7 +29,7 @@ export function WordPicture({ picture }: { picture: Picture }) {
   if (picture.photo) {
     // The photo is private and served by our own route, so the image optimiser must not fetch it.
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={`/anh/${picture.wordId}`} alt={sessionText.pictureOf} className="mx-auto max-h-48 rounded-btn border border-edge" />
+    return <img src={`/anh/${picture.wordId}`} alt={sessionText.pictureOf} className="mx-auto max-h-48 rounded-card border border-line" />
   }
   if (!picture.emoji) return null
   return (

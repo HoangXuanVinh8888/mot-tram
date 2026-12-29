@@ -1,8 +1,8 @@
-# Một Trạm
+# Chemistry
 
 Web học tiếng Anh và tiếng Trung cho người lười, cần lộ trình rõ. Người dùng đầu tiên là chủ dự án. Trả lời bằng tiếng Việt, ngắn, dễ hiểu.
 
-Đọc khi cần: `docs/PLAN.md` (phạm vi, giai đoạn), `docs/DESIGN.md` (giao diện), `docs/WORKFLOW.md` (chia việc cho các model), `docs/LICENSES.md`.
+Đọc khi cần: `docs/PLAN.md` (phạm vi, giai đoạn), `docs/DESIGN.md` (giao diện), `docs/WORKFLOW.md` (chia việc cho các model), `docs/DEPLOY.md` (web công khai), `docs/LICENSES.md`.
 
 ## Lệnh
 
@@ -17,6 +17,7 @@ Web học tiếng Anh và tiếng Trung cho người lười, cần lộ trình 
 | `npm run db:seed` | Nạp từ vựng, tên đồ vật, đề thi từ `content/` |
 | `npm run db:moderator -- add <email>` | Thêm người kiểm duyệt cộng đồng |
 | `npm run db:backup` / `db:restore -- <file>` | Sao lưu, khôi phục |
+| `npm run web:up` / `web:open` / `web:close` / `web:down` | Web công khai: chạy riêng, mở ra Internet, đóng, tắt |
 
 Email thử (xác nhận, quên mật khẩu) hiện ở http://localhost:54324.
 
@@ -28,6 +29,7 @@ Email thử (xác nhận, quên mật khẩu) hiện ở http://localhost:54324.
 - `src/components/`, `src/app/`: giao diện. Chữ hiển thị nằm trong `src/i18n/`.
 - `content/`: bộ từ và tên đồ vật. `content/private/` là đề thi, không bao giờ commit.
 - `supabase/migrations/`: mọi thay đổi database. Không sửa migration đã commit.
+- `deploy/`: Docker và Tailscale của web công khai. Database riêng (`chemistry-public`); đặt `STACK=public` để lệnh `db:*` trỏ vào đó.
 - `tests/`: kiểm thử đơn vị và trình duyệt; `supabase/tests/`: phân quyền.
 
 ## Quy tắc bắt buộc

@@ -1,5 +1,6 @@
+import { PenLine } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { PageHead } from '@/components/audio/kit'
 import { notFound } from 'next/navigation'
 import { AppShell } from '@/components/ui/AppShell'
 import { NoteEditor } from '@/components/writing/NoteEditor'
@@ -21,10 +22,7 @@ export default async function SavedWritingPage({ params }: PageProps<'/viet/[id]
 
   return (
     <AppShell>
-      <Link href={`/viet?ngon=${note.language}`} className="link">
-        {t.back}
-      </Link>
-      <h1 className="mb-4 [overflow-wrap:anywhere]">{note.title}</h1>
+      <PageHead icon={PenLine} tone="zh" title={note.title} back={{ href: `/viet?ngon=${note.language}`, label: t.back }} />
       <NoteEditor
         key={note.id}
         kind="writing"

@@ -1,5 +1,6 @@
 'use client'
 
+import { ClipboardCopy } from 'lucide-react'
 import { useState } from 'react'
 import { writingText } from '@/i18n/writing'
 
@@ -23,15 +24,16 @@ export function CopyForAi({ build }: { build: () => string }) {
   }
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="card flex flex-col gap-2">
       <button type="button" className="btn" onClick={copy}>
+        <ClipboardCopy aria-hidden="true" size={20} className="shrink-0" />
         {t.button}
       </button>
       <p className="text-sm text-muted">{t.explain}</p>
-      <p role="status" className="font-semibold empty:hidden">
+      <p role="status" className={`font-semibold empty:hidden ${state === 'done' ? 'text-ok' : ''}`}>
         {state === 'done' ? t.done : state === 'manual' ? t.manual : ''}
       </p>
-      <button type="button" className="link self-start" aria-expanded={shown !== null} onClick={() => setShown(shown === null ? build() : null)}>
+      <button type="button" className="btn btn-ghost btn-sm btn-auto -ml-3 self-start text-muted" aria-expanded={shown !== null} onClick={() => setShown(shown === null ? build() : null)}>
         {t.show}
       </button>
       {shown !== null && (
@@ -41,7 +43,7 @@ export function CopyForAi({ build }: { build: () => string }) {
           value={shown}
           rows={10}
           onFocus={(event) => event.target.select()}
-          className="w-full card p-4"
+          className="input text-base"
         />
       )}
     </div>

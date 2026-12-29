@@ -1,11 +1,14 @@
 'use client'
 
+import { ChevronRight, Eye, RotateCcw, Star, Turtle, Volume2 } from 'lucide-react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { Feedback, MascotCard, Position } from '@/components/audio/kit'
 import { useSpeech } from '@/components/audio/useSpeech'
 import { Alert } from '@/components/ui/Alert'
 import { useOnline } from '@/components/ui/useBrowser'
 import type { LanguageCode } from '@/config/learning'
 import { dictationText as t } from '@/i18n/dictation'
+import { Diff } from './Diff'
 import { checkDictation, nextRound, type Checked } from '@/server/dictation/actions'
 import type { Sentence } from '@/server/dictation/sentences'
 
@@ -103,7 +106,7 @@ export function Dictation({ language, first }: { language: LanguageCode; first: 
   }
 
   const problems = (
-    <div className="mt-4 flex flex-col gap-3">
+    <div className="flex flex-col gap-3 empty:hidden">
       {!online && <Alert tone="offline">{t.offline}</Alert>}
       {failed && <Alert tone="error">{t.error}</Alert>}
     </div>
@@ -111,62 +114,71 @@ export function Dictation({ language, first }: { language: LanguageCode; first: 
 
   if (!item) {
     return (
-      <div>
-        <p className="my-6 text-lg font-semibold" role="status">
-          {t.done}
-        </p>
-        <button type="button" className="btn btn-main" onClick={more} disabled={busy || !online}>
-          {t.more}
-        </button>
+      <div className="flex flex-col gap-4">
+        <MascotCard mood="happy" title={t.done} live>
+          <button type="button" className="btn btn-main btn-auto" onClick={more} disabled={busy || !online}>
+            <RotateCcw aria-hidden="true" size={20} />
+            {t.more}
+          </button>
+        </MascotCard>
         {problems}
       </div>
     )
   }
 
   return (
-    <div>
-      <p className="mb-2 font-semibold text-muted">{t.position(index + 1, round.length)}</p>
+    <div className="card flex flex-col gap-4 sm:p-6">
+      <Position text={t.position(index + 1, round.length)} at={index} of={round.length} tone={language} />
 
       <div className="flex gap-2">
-        <button type="button" className="btn" onClick={() => play(1)} disabled={speech.available !== true}>
+        <button type="button" className="btn px-3" onClick={() => play(1)} disabled={speech.available !== true}>
+          <Volume2 aria-hidden="true" size={20} className="shrink-0" />
           {played ? t.replay : t.play}
         </button>
-        <button type="button" className="btn" onClick={() => play(0.6)} disabled={speech.available !== true}>
+        <button type="button" className="btn px-3" onClick={() => play(0.6)} disabled={speech.available !== true}>
+          <Turtle aria-hidden="true" size={20} className="shrink-0" />
           {t.slow}
         </button>
       </div>
       {speech.available === null && (
-        <p role="status" className="mt-2 text-muted">
+        <p role="status" className="text-muted">
           {t.finding}
         </p>
       )}
       {speech.available === false && !result && (
-        <div className="mt-3 flex flex-col gap-2">
+        <div className="flex flex-col gap-3">
           <Alert tone="info">{t.noVoice}</Alert>
           <button type="button" className="btn" onClick={() => setLook('showing')} disabled={look !== 'no'}>
+            <Eye aria-hidden="true" size={20} className="shrink-0" />
             {t.look}
           </button>
           {look === 'showing' && (
             <>
-              <p role="status">{t.looking}</p>
-              <p lang={LANG[language]} className="card p-4 text-2xl">
+              <p role="status" className="font-semibold">
+                {t.looking}
+              </p>
+              <p lang={LANG[language]} className={`rounded-btn p-4 text-2xl ${language === 'zh' ? 'bg-zh-soft' : 'bg-en-soft'}`}>
                 {item.sentence}
               </p>
             </>
           )}
-          {look === 'hidden' && <p role="status">{t.hidden}</p>}
+          {look === 'hidden' && (
+            <p role="status" className="font-semibold">
+              {t.hidden}
+            </p>
+          )}
         </div>
       )}
 
       {!result && (
-        <form onSubmit={submit} className="mt-4 flex flex-col gap-3">
+        <form onSubmit={submit} className="flex flex-col gap-3">
           {language === 'zh' && look === 'no' && speech.available !== false && (
             <fieldset>
               <legend className="font-semibold">{t.mode}</legend>
               <div className="flex flex-wrap gap-x-6">
                 {(['text', 'pinyin'] as const).map((value) => (
                   <label key={value} className="flex min-h-11 cursor-pointer items-center gap-2">
-                    <input type="radio" name="mode" className="h-5 w-5 accent-brand" checked={mode === value} onChange={() => setMode(value)} />
+                    <input type="radio" name="mode" className="h-5 w-5" checked={mode === value} onChange={() => setMode(value)} />
                     {t.modes[value]}
                   </label>
                 ))}
@@ -190,58 +202,53 @@ export function Dictation({ language, first }: { language: LanguageCode; first: 
               disabled={look === 'showing'}
             />
           </label>
+          {problems}
           <button type="submit" className="btn btn-main" disabled={busy || !online || !typed.trim() || look === 'showing'}>
             {busy ? t.checking : t.check}
           </button>
-          <button type="button" className="link self-center" onClick={() => check('')} disabled={busy || !online || look === 'showing'}>
+          <button type="button" className="btn btn-ghost btn-sm btn-auto self-center text-muted" onClick={() => check('')} disabled={busy || !online || look === 'showing'}>
+            <Eye aria-hidden="true" size={18} />
             {t.giveUp}
           </button>
         </form>
       )}
 
       {result && (
-        <section className="mt-6">
-          <h2 ref={resultHeading} tabIndex={-1}>
-            {result.correct ? t.correct : t.wrong}
-          </h2>
-          {result.points > 0 && <p className="font-semibold">{t.points(result.points)}</p>}
-          {!result.correct && typed.trim() && (
-            <>
-              <p className="mt-3 [overflow-wrap:anywhere]">
-                <strong>{t.yours}</strong> {typed.trim()}
+        <>
+          <Feedback ok={result.correct} title={result.correct ? t.correct : t.wrong} headingRef={resultHeading}>
+            {result.points > 0 && (
+              <p className="chip chip-gold mb-3">
+                <Star aria-hidden="true" size={16} fill="currentColor" />
+                {t.points(result.points)}
               </p>
-              <h3 className="mt-3 font-semibold">{t.diff}</h3>
-              <ul className="mt-1 flex flex-wrap items-start gap-2 text-xl">
-                {result.parts.map((part, i) => (
-                  <li
-                    key={i}
-                    className={`flex flex-col items-center rounded-btn px-2 ${
-                      part.status === 'ok' ? '' : part.status === 'missing' ? 'border-2 border-danger bg-danger-soft' : 'border-2 border-dashed border-line-strong'
-                    }`}
-                  >
-                    <span className={part.status === 'extra' ? 'line-through' : ''}>{part.text}</span>
-                    {part.status !== 'ok' && <span className="text-sm font-semibold">{t[part.status]}</span>}
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-          <h3 className="mt-4 font-semibold">{t.answer}</h3>
-          <p lang={LANG[language]} className="text-2xl">
-            {result.expected}
-          </p>
-          {result.reading && (
-            <p lang="zh-Latn" className="text-muted">
-              {result.reading}
+            )}
+            {!result.correct && typed.trim() && (
+              <>
+                <p className="[overflow-wrap:anywhere]">
+                  <strong>{t.yours}</strong> {typed.trim()}
+                </p>
+                <h3 className="mt-3 font-semibold">{t.diff}</h3>
+                <Diff parts={result.parts} labels={t} />
+              </>
+            )}
+            <h3 className="mt-3 font-semibold">{t.answer}</h3>
+            <p lang={LANG[language]} className="text-2xl [overflow-wrap:anywhere]">
+              {result.expected}
             </p>
-          )}
-          {result.meaning && <p>{result.meaning}</p>}
-          <button type="button" className="btn btn-main mt-4" onClick={next}>
+            {result.reading && (
+              <p lang="zh-Latn" className="text-muted">
+                {result.reading}
+              </p>
+            )}
+            {result.meaning && <p>{result.meaning}</p>}
+          </Feedback>
+          {problems}
+          <button type="button" className="btn btn-main" onClick={next}>
             {t.next}
+            <ChevronRight aria-hidden="true" size={22} />
           </button>
-        </section>
+        </>
       )}
-      {problems}
     </div>
   )
 }

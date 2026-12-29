@@ -1,7 +1,9 @@
 'use client'
 
 import HanziWriter, { type CharacterJson } from 'hanzi-writer'
+import { Check, ChevronLeft, ChevronRight, Play, RotateCcw, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { Mascot } from '@/components/brand/Mascot'
 import { Alert } from '@/components/ui/Alert'
 import { hanziText as t } from '@/i18n/hanzi'
 import { OUTLINE_SHADES, READY_FOR_MEMORY } from '@/modules/hanzi/characters'
@@ -58,7 +60,7 @@ export function Writer({ character, mode, onMemory }: { character: string; mode:
 
   if (data === 'loading')
     return (
-      <p role="status" className="grid aspect-square w-full place-items-center rounded-btn bg-raised font-semibold">
+      <p role="status" className="skeleton mx-auto grid aspect-square w-full max-w-[26rem] place-items-center font-semibold text-muted">
         {t.loading}
       </p>
     )
@@ -90,7 +92,7 @@ function Board({ character, data, mode, onMemory }: { character: string; data: C
   /** Strokes shown while stepping through, or null when not stepping. */
   const [step, setStep] = useState<number | null>(null)
   const [round, setRound] = useState(0)
-  const [message, setMessage] = useState('')
+  const [note, setNote] = useState<{ text: string; tone: 'ok' | 'bad' | 'done' } | null>(null)
   const [done, setDone] = useState<number | null>(null)
   const total = data.strokes.length
   const ready = size > 0
@@ -124,11 +126,11 @@ function Board({ character, data, mode, onMemory }: { character: string; data: C
     writer.current = next
     if (mode !== 'watch')
       void next.quiz({
-        onMistake: () => setMessage(t.mistake),
-        onCorrectStroke: (stroke) => setMessage(t.progress(stroke.strokesRemaining)),
+        onMistake: () => setNote({ text: t.mistake, tone: 'bad' }),
+        onCorrectStroke: (stroke) => setNote({ text: t.progress(stroke.strokesRemaining), tone: 'ok' }),
         onComplete: (summary) => {
           addSuccess(character)
-          setMessage(t.complete(summary.totalMistakes))
+          setNote({ text: t.complete(summary.totalMistakes), tone: 'done' })
           setDone(successesOf(character))
         },
       })
@@ -160,14 +162,14 @@ function Board({ character, data, mode, onMemory }: { character: string; data: C
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-muted">{mode === 'watch' ? t.strokes(total) : mode === 'trace' ? t.traceHint : t.memoryHint}</p>
+      <p className="text-center text-muted">{mode === 'watch' ? t.strokes(total) : mode === 'trace' ? t.traceHint : t.memoryHint}</p>
       {mode !== 'watch' && <p className="sr-only">{t.keyboard}</p>}
       <div
         ref={box}
         data-testid="board"
         aria-label={`${t.write}: ${character}`}
         role="img"
-        className={`relative mx-auto aspect-square w-full max-w-[26rem] overflow-hidden rounded-btn border-2 border-line-strong bg-surface select-none ${mode === 'watch' ? '' : 'touch-none'}`}
+        className={`relative mx-auto aspect-square w-full max-w-[26rem] overflow-hidden rounded-[18px] border-2 border-line-strong bg-surface select-none ${mode === 'watch' ? '' : 'touch-none'}`}
       >
         <GridLines />
         {/* Positioned so it sits above the grid lines. */}
@@ -186,14 +188,17 @@ function Board({ character, data, mode, onMemory }: { character: string; data: C
       {mode === 'watch' ? (
         <>
           <button type="button" className="btn btn-main" onClick={animate}>
+            <Play aria-hidden="true" size={20} fill="currentColor" className="shrink-0" />
             {t.animate}
           </button>
           <div className="flex gap-2">
             <button type="button" className="btn" disabled={(step ?? 0) <= 0} onClick={() => goTo((step ?? 0) - 1)}>
+              <ChevronLeft aria-hidden="true" size={20} className="shrink-0" />
               {t.previous}
             </button>
             <button type="button" className="btn" disabled={(step ?? 0) >= total} onClick={() => goTo((step ?? 0) + 1)}>
               {t.nextStroke}
+              <ChevronRight aria-hidden="true" size={20} className="shrink-0" />
             </button>
           </div>
           <p role="status" className="text-center font-semibold empty:hidden">
@@ -202,18 +207,27 @@ function Board({ character, data, mode, onMemory }: { character: string; data: C
         </>
       ) : (
         <>
-          <p role="status" className="min-h-6 text-center font-semibold">
-            {message}
+          <p
+            role="status"
+            className={`flex min-h-14 items-center justify-center gap-2 rounded-btn px-3 py-2 text-center font-semibold ${
+              !note ? '' : note.tone === 'bad' ? 'bg-danger-soft text-danger' : 'bg-ok-soft text-ok'
+            }`}
+          >
+            {note?.tone === 'done' && <Mascot mood="happy" size={40} still className="shrink-0" />}
+            {note?.tone === 'ok' && <Check aria-hidden="true" size={20} strokeWidth={3} className="shrink-0" />}
+            {note?.tone === 'bad' && <X aria-hidden="true" size={20} strokeWidth={3} className="shrink-0" />}
+            {note?.text}
           </p>
           <button
             type="button"
             className="btn"
             onClick={() => {
-              setMessage('')
+              setNote(null)
               setDone(null)
               setRound(round + 1)
             }}
           >
+            <RotateCcw aria-hidden="true" size={20} className="shrink-0" />
             {t.again}
           </button>
           {mode === 'trace' && done !== null && done >= READY_FOR_MEMORY && (

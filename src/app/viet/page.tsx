@@ -1,5 +1,7 @@
+import { ChevronRight, PenLine } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
+import { MascotCard, PageHead } from '@/components/audio/kit'
 import { LanguageTabs } from '@/components/audio/LanguageTabs'
 import { AppShell } from '@/components/ui/AppShell'
 import { NoteList } from '@/components/writing/NoteList'
@@ -18,22 +20,30 @@ export default async function WritingPage({ searchParams }: PageProps<'/viet'>) 
 
   return (
     <AppShell>
-      <h1>{t.title}</h1>
-      <p className="text-muted">{t.lead}</p>
+      <PageHead icon={PenLine} tone="zh" title={t.title} lead={t.lead} />
       <LanguageTabs path="/viet" current={language} />
       <h2>{t.promptsTitle(level)}</h2>
-      <ul className="mt-2 mb-8 flex flex-col gap-2">
+      <ul className="mt-3 mb-8 grid gap-3 sm:grid-cols-2">
         {prompts.map((prompt) => (
           <li key={prompt.id}>
-            <Link href={`/viet/moi?ngon=${language}&de=${prompt.id}`} className="card card-link p-4">
-              <strong className="block">{prompt.title}</strong>
-              <span className="text-muted">{prompt.task}</span>
+            <Link href={`/viet/moi?ngon=${language}&de=${prompt.id}`} className="card card-link flex h-full items-center gap-2 p-4">
+              <span className="min-w-0 flex-1">
+                <strong className="block text-lg leading-tight">{prompt.title}</strong>
+                <span className="mt-1 block text-muted">{prompt.task}</span>
+              </span>
+              <ChevronRight aria-hidden="true" size={20} className="shrink-0 text-muted" />
             </Link>
           </li>
         ))}
       </ul>
       <h2>{t.saved}</h2>
-      {notes.length ? <NoteList notes={notes} path="/viet" /> : <p className="mt-2">{t.empty}</p>}
+      {notes.length ? (
+        <NoteList notes={notes} path="/viet" />
+      ) : (
+        <div className="mt-3">
+          <MascotCard mood="hello" title={t.empty} />
+        </div>
+      )}
     </AppShell>
   )
 }

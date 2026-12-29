@@ -58,6 +58,11 @@ export async function recordAttempt(user: CurrentUser, attempt: Attempt): Promis
     local_day: day,
   }
   let { error } = await db.from('attempts').insert({ ...row, points })
+  // The word was deleted between the question and this moment: the answer still counts.
+  if (error?.code === '23503' && error.message.includes('attempts_word_id_fkey')) {
+    row.word_id = null
+    ;({ error } = await db.from('attempts').insert({ ...row, points }))
+  }
   // This word was already rewarded today: keep the answer, without points.
   if (error?.code === '23505' && error.message.includes('attempts_rewarded_once')) {
     points = 0

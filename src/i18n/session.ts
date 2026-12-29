@@ -34,7 +34,8 @@ export const sessionText = {
   offline: 'Đang mất mạng. Có mạng lại thì làm tiếp được ngay.',
   done: 'Xong phiên hôm nay',
   donePoints: (n: number) => `Bạn được ${n} điểm`,
-  doneRight: (right: number, total: number) => `Đúng ${right} trên ${total} câu. Ngày hôm nay đã được tính.`,
+  doneRight: (right: number, total: number) => `Đúng ${right} trên ${total} câu`,
+  dayCounted: 'Ngày hôm nay đã được tính vào nhịp tuần.',
   dueSoon: (n: number) => (n ? `${n} từ cần ôn trong một ngày tới` : 'Chưa có từ nào phải ôn trong một ngày tới'),
   nextTitle: 'Sắp ôn',
   inDays: (days: number) => (days <= 0 ? 'hôm nay' : days === 1 ? 'ngày mai' : `${days} ngày nữa`),
@@ -42,4 +43,8 @@ export const sessionText = {
   home: 'Về trang hôm nay',
   quit: 'Để sau, về trang hôm nay',
   pictureOf: 'Ảnh của từ',
+  keys: 'Bàn phím: bấm số 1 đến 4 để chọn.',
+  keyReveal: 'Bàn phím: bấm Enter để xem nghĩa.',
+  rightAnswer: 'Đáp án đúng',
+  yourScore: 'Kết quả phiên này',
 } as const

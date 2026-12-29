@@ -29,7 +29,7 @@ import {
   Users,
   X,
 } from 'lucide-react'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { LogoLockup } from '@/components/brand/Logo'

@@ -28,7 +28,7 @@ export function OwnDeck({ deckId, title, description }: { deckId: string; title:
   }
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex min-w-0 grow flex-col gap-3">
       <div className="flex flex-wrap gap-x-6">
         <button type="button" className="link cursor-pointer" aria-expanded={mode === 'rename'} onClick={() => open(mode === 'rename' ? 'none' : 'rename')}>
           {t.rename}
@@ -39,7 +39,7 @@ export function OwnDeck({ deckId, title, description }: { deckId: string; title:
       </div>
       {mode !== 'none' && <Problem online={online} message={error ? t.errors[error] : null} />}
       {mode === 'rename' && (
-        <form onSubmit={rename} noValidate className="flex flex-col gap-3 card p-4">
+        <form onSubmit={rename} noValidate className="flex flex-col gap-3 rounded-card border border-line bg-raised p-4">
           <Input
             id="rename-title"
             label={t.deckName}
@@ -63,9 +63,9 @@ export function OwnDeck({ deckId, title, description }: { deckId: string; title:
         </form>
       )}
       {mode === 'delete' && (
-        <div role="group" aria-label={t.delete} className="flex flex-col gap-3 card border-danger p-4">
+        <div role="group" aria-label={t.delete} className="flex flex-col gap-3 rounded-card border border-danger bg-danger-soft p-4">
           <p className="font-semibold">{t.deleteConfirm(title)}</p>
-          <button type="button" className="btn" disabled={!ready} onClick={() => run(() => deleteDeck(deckId))}>
+          <button type="button" className="btn btn-danger" disabled={!ready} onClick={() => run(() => deleteDeck(deckId))}>
             {pending ? t.saving : t.deleteYes}
           </button>
           <button type="button" className="btn" autoFocus onClick={() => open('none')}>

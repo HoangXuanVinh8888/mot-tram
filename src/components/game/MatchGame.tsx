@@ -1,8 +1,10 @@
 'use client'
 
-import Link from 'next/link'
+import { Check, Play, RotateCcw, Timer, X } from 'lucide-react'
+import Link from '@/components/ui/Link'
 import { unstable_rethrow } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
+import { MascotCard } from '@/components/audio/kit'
 import { Alert } from '@/components/ui/Alert'
 import { useHydrated, useOnline } from '@/components/ui/useBrowser'
 import type { LanguageCode } from '@/config/learning'
@@ -18,7 +20,7 @@ const NONE: Pick = { term: null, meaning: null }
 export function MatchGame({ language }: { language: LanguageCode }) {
   const [round, setRound] = useState<Round | null>(null)
   const [pick, setPick] = useState<Pick>(NONE)
-  const [message, setMessage] = useState('')
+  const [message, setMessage] = useState<{ text: string; ok: boolean } | null>(null)
   const [problem, setProblem] = useState<'failed' | 'expired' | 'empty' | null>(null)
   const [busy, setBusy] = useState(false)
   const [now, setNow] = useState(0)
@@ -57,7 +59,7 @@ export function MatchGame({ language }: { language: LanguageCode }) {
       const started = Date.now()
       setNow(started)
       setPick(NONE)
-      setMessage('')
+      setMessage(null)
       setRound({ ...deal, started, matchedTerms: [], matchedMeanings: [], points: 0, finishedIn: null })
     })
 
@@ -71,8 +73,8 @@ export function MatchGame({ language }: { language: LanguageCode }) {
       const result = await guessPair(round.token, term, meaning)
       setPick(NONE)
       if (!result) return setProblem('expired')
-      if (!result.correct) return setMessage(t.wrong)
-      setMessage(t.right(result.points))
+      if (!result.correct) return setMessage({ text: t.wrong, ok: false })
+      setMessage({ text: t.right(result.points), ok: true })
       const matchedTerms = [...round.matchedTerms, term]
       setRound({
         ...round,
@@ -85,13 +87,37 @@ export function MatchGame({ language }: { language: LanguageCode }) {
   }
 
   const tile = (selected: boolean, matched: boolean) =>
-    `flex h-full min-h-14 w-full flex-col items-center justify-center rounded-btn border-2 px-2 py-1 transition-colors text-center font-semibold [overflow-wrap:anywhere] ${
-      matched ? 'border-transparent bg-raised text-muted' : selected ? 'cursor-pointer border-brand bg-brand-soft text-brand-ink' : 'cursor-pointer border-edge bg-surface hover:bg-raised'
+    `flex h-full min-h-16 w-full flex-col items-center justify-center rounded-btn border-2 px-2 py-1.5 text-center font-semibold transition-[background-color,border-color,transform] [overflow-wrap:anywhere] ${
+      matched
+        ? 'border-transparent bg-ok-soft text-ok'
+        : selected
+          ? 'cursor-pointer border-brand bg-brand-soft text-brand-ink'
+          : 'cursor-pointer border-edge bg-surface shadow-[0_3px_0_var(--color-edge)] hover:-translate-y-px hover:bg-raised active:translate-y-[3px] active:shadow-none'
     }`
+
+  const done = (
+    <span className="flex items-center gap-1 text-sm">
+      <Check aria-hidden="true" size={16} strokeWidth={3} />
+      {t.matched}
+    </span>
+  )
 
   return (
     <div className="flex flex-col gap-4">
-      {running && <p className="font-semibold">{t.time(Math.max(0, Math.floor((now - round.started) / 1000)))}</p>}
+      {!round && (
+        <MascotCard mood="hello" title={t.ready}>
+          <button type="button" className="btn btn-main btn-auto min-w-40" disabled={locked} onClick={start}>
+            <Play aria-hidden="true" size={20} fill="currentColor" className="shrink-0" />
+            {t.start}
+          </button>
+        </MascotCard>
+      )}
+      {running && (
+        <p className="chip chip-gold self-start text-base">
+          <Timer aria-hidden="true" size={18} />
+          {t.time(Math.max(0, Math.floor((now - round.started) / 1000)))}
+        </p>
+      )}
       {round && (
         <div className="grid grid-cols-2 gap-2">
           <ul aria-label={t.words} className="flex flex-col gap-2">
@@ -104,7 +130,7 @@ export function MatchGame({ language }: { language: LanguageCode }) {
                       {word.term}
                     </span>
                     {language === 'zh' && <span className="text-sm font-normal">{word.reading}</span>}
-                    {matched && <span className="text-sm">✓ {t.matched}</span>}
+                    {matched && done}
                   </button>
                 </li>
               )
@@ -117,7 +143,7 @@ export function MatchGame({ language }: { language: LanguageCode }) {
                 <li key={meaning} className="flex-1">
                   <button type="button" className={tile(pick.meaning === i, matched)} aria-pressed={pick.meaning === i} disabled={matched} onClick={() => choose({ meaning: i })}>
                     {meaning}
-                    {matched && <span className="text-sm">✓ {t.matched}</span>}
+                    {matched && done}
                   </button>
                 </li>
               )
@@ -125,13 +151,23 @@ export function MatchGame({ language }: { language: LanguageCode }) {
           </ul>
         </div>
       )}
-      <p role="status" className="font-semibold">
-        {round?.finishedIn !== null && round ? t.done(round.finishedIn!, round.points) : message}
-      </p>
-      {!running && (
-        <button type="button" className="btn btn-main" disabled={locked} onClick={start}>
-          {round ? t.again : t.start}
-        </button>
+      {round && round.finishedIn !== null ? (
+        <MascotCard mood="happy" title={t.done(round.finishedIn, round.points)} live>
+          <button type="button" className="btn btn-main btn-auto" disabled={locked} onClick={start}>
+            <RotateCcw aria-hidden="true" size={20} className="shrink-0" />
+            {t.again}
+          </button>
+        </MascotCard>
+      ) : (
+        <p
+          role="status"
+          className={`flex min-h-12 items-center justify-center gap-2 rounded-btn px-3 text-center font-semibold ${
+            !message ? '' : message.ok ? 'bg-ok-soft text-ok' : 'bg-danger-soft text-danger'
+          }`}
+        >
+          {message && (message.ok ? <Check aria-hidden="true" size={20} strokeWidth={3} className="shrink-0" /> : <X aria-hidden="true" size={20} strokeWidth={3} className="shrink-0" />)}
+          {message?.text}
+        </p>
       )}
       {running && problem === 'expired' && (
         <button type="button" className="btn" disabled={locked} onClick={start}>

@@ -1,6 +1,6 @@
 import '@fontsource/noto-sans-sc/400.css'
 import { Camera, ClipboardList, Gamepad2, Grid2x2, Headphones, Layers, type LucideIcon, Mic, Users } from 'lucide-react'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { LogoLockup } from '@/components/brand/Logo'
 import { Mascot } from '@/components/brand/Mascot'
 import { PageShell } from '@/components/ui/PageShell'

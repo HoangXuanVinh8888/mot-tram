@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Chat } from '@/components/community/Chat'
 import { CommunityShell } from '@/components/community/Shell'
@@ -16,12 +15,19 @@ export default async function ChatPage({ params }: { params: Promise<{ handle: s
   if (!person) notFound()
   const [{ messages, more }, canSend] = await Promise.all([history(person.id), isFriend(person.id)])
   return (
-    <CommunityShell>
-      <Link href="/cong-dong/tin-nhan" className="link">
-        {t.chat.back}
-      </Link>
-      <h1 className="mb-3 [overflow-wrap:anywhere]">{t.chat.with(person.name)}</h1>
-      <Chat key={person.id} other={person.id} name={person.name} initial={messages} more={more} canSend={canSend} timezone={user.timezone} />
+    <CommunityShell bare>
+      <Chat
+        key={person.id}
+        other={person.id}
+        name={person.name}
+        handle={person.handle}
+        avatar={person.avatar}
+        profile={canSend}
+        initial={messages}
+        more={more}
+        canSend={canSend}
+        timezone={user.timezone}
+      />
     </CommunityShell>
   )
 }

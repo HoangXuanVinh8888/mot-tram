@@ -1,7 +1,9 @@
 'use client'
 
-import Link from 'next/link'
+import { Volume2 } from 'lucide-react'
+import Link from '@/components/ui/Link'
 import { useEffect, useRef } from 'react'
+import { Feedback } from '@/components/audio/kit'
 import { useSpeech } from '@/components/audio/useSpeech'
 import { HanziGrid } from '@/components/hanzi/HanziGrid'
 import { visionText as t } from '@/i18n/vision'
@@ -13,11 +15,8 @@ function Word({ card }: { card: Card }) {
   const name = t.languages[card.language]
   return (
     // A coloured edge says which language: blue for English, green for Chinese.
-    <li className={`flex flex-col items-start gap-2 pl-4 border-l-4 ${chinese ? 'border-zh' : 'border-en'}`}>
-      <p className="flex items-center gap-2 text-sm font-semibold">
-        <span aria-hidden="true" className={`size-3 rounded-full ${chinese ? 'bg-zh' : 'bg-en'}`} />
-        {name}
-      </p>
+    <li className="flex flex-col items-start gap-2 rounded-btn bg-surface p-4">
+      <p className={`chip ${chinese ? 'chip-zh' : 'chip-en'}`}>{name}</p>
       {chinese ? (
         <HanziGrid text={card.term} size="sm" />
       ) : (
@@ -30,7 +29,8 @@ function Word({ card }: { card: Card }) {
           {card.reading}
         </p>
       )}
-      <button type="button" className="btn !w-auto !min-h-11" disabled={available === false} aria-label={t.listenTo(card.term)} onClick={() => speak(card.term)}>
+      <button type="button" className="btn btn-sm btn-auto" disabled={available === false} aria-label={t.listenTo(card.term)} onClick={() => speak(card.term)}>
+        <Volume2 aria-hidden="true" size={18} className="shrink-0" />
         {t.listen}
       </button>
       {available === false && <p className="text-sm text-muted">{t.noVoice(name.replace('Tiếng', 'tiếng'))}</p>}
@@ -43,21 +43,20 @@ export function SavedCard({ meaning, cards }: { meaning: string; cards: Card[] }
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => heading.current?.focus(), [])
   return (
-    <section className="flex flex-col gap-4">
-      <h2 ref={heading} tabIndex={-1}>
-        {t.savedTitle(meaning)}
-      </h2>
-      {/* eslint-disable-next-line @next/next/no-img-element -- private bytes, the optimiser must not copy them */}
-      <img src={`/anh/${cards[0]!.wordId}`} alt={t.savedAlt(meaning)} className="max-h-40 self-start border border-line bg-surface" />
-      <ul className="flex flex-col gap-6">
-        {cards.map((card) => (
-          <Word key={card.wordId} card={card} />
-        ))}
-      </ul>
-      <p>{t.savedWhere}</p>
-      <Link href="/tu-vung" className="link self-start">
-        {t.seeWords}
-      </Link>
-    </section>
+    <Feedback ok title={t.savedTitle(meaning)} headingRef={heading}>
+      <div className="flex flex-col gap-4">
+        {/* eslint-disable-next-line @next/next/no-img-element -- private bytes, the optimiser must not copy them */}
+        <img src={`/anh/${cards[0]!.wordId}`} alt={t.savedAlt(meaning)} className="max-h-40 self-start rounded-[14px] border border-line bg-surface" />
+        <ul className="flex flex-col gap-3">
+          {cards.map((card) => (
+            <Word key={card.wordId} card={card} />
+          ))}
+        </ul>
+        <p>{t.savedWhere}</p>
+        <Link href="/tu-vung" className="link self-start">
+          {t.seeWords}
+        </Link>
+      </div>
+    </Feedback>
   )
 }

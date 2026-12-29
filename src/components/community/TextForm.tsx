@@ -1,9 +1,11 @@
 'use client'
 
+import { Send } from 'lucide-react'
 import { useId, useState } from 'react'
 import { communityText as t } from '@/i18n/community'
 import type { ActionResult } from '@/server/community/common'
 import { createComment, createPost } from '@/server/community/actions'
+import { Avatar } from './Avatar'
 import { Problem } from './Problem'
 import { area, small } from './styles'
 import { useAction } from './useAction'
@@ -23,25 +25,38 @@ function useDraft(send: (text: string) => Promise<ActionResult>) {
   }
 }
 
-export function PostComposer({ max }: { max: number }) {
+export function PostComposer({ max, avatar }: { max: number; avatar: string }) {
   const [visibility, setVisibility] = useState('friends')
   const draft = useDraft((text) => createPost(text, visibility))
   return (
-    <form onSubmit={draft.submit} className="flex flex-col gap-3">
+    <form onSubmit={draft.submit} className="card flex flex-col gap-3 p-4">
       <Problem error={draft.error} online={draft.online} />
-      <label htmlFor="post" className="font-semibold">
-        {t.feed.write}
-      </label>
-      <textarea id="post" className={area} maxLength={max} value={draft.text} onChange={(e) => draft.setText(e.target.value)} />
-      <div className="flex flex-wrap items-end gap-3">
-        <label className="flex flex-col font-semibold">
-          {t.feed.audience}
-          <select className="input" value={visibility} onChange={(e) => setVisibility(e.target.value)}>
+      <div className="flex items-start gap-3">
+        <Avatar avatar={avatar} size={44} className="max-[359px]:hidden" />
+        <div className="min-w-0 flex-1">
+          <label htmlFor="post" className="sr-only">
+            {t.feed.write}
+          </label>
+          <textarea
+            id="post"
+            className={`${area} !min-h-20`}
+            placeholder={t.feed.write}
+            maxLength={max}
+            value={draft.text}
+            onChange={(e) => draft.setText(e.target.value)}
+          />
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center justify-end gap-3">
+        <label className="flex min-w-0 flex-1 basis-48 items-center gap-2 text-sm font-medium text-muted">
+          <span className="shrink-0">{t.feed.audience}</span>
+          <select className="input !h-11 !w-auto min-w-0 flex-1 !text-base font-normal text-ink" value={visibility} onChange={(e) => setVisibility(e.target.value)}>
             <option value="friends">{t.feed.friends}</option>
             <option value="everyone">{t.feed.everyone}</option>
           </select>
         </label>
-        <button type="submit" className="btn btn-main !w-auto min-w-32 grow" disabled={!draft.ready || !draft.text.trim()}>
+        <button type="submit" className="btn btn-main btn-auto min-w-28 max-[400px]:w-full" disabled={!draft.ready || !draft.text.trim()}>
+          <Send aria-hidden="true" size={18} />
           {draft.pending ? t.pending : t.feed.submit}
         </button>
       </div>
@@ -55,11 +70,19 @@ export function CommentForm({ postId, max }: { postId: string; max: number }) {
   return (
     <form onSubmit={draft.submit} className="flex flex-col gap-2">
       <Problem error={draft.error} />
-      <label htmlFor={id} className="font-semibold">
+      <label htmlFor={id} className="sr-only">
         {t.feed.comment}
       </label>
       <div className="flex items-start gap-2">
-        <textarea id={id} rows={2} className={`${area} !min-h-14`} maxLength={max} value={draft.text} onChange={(e) => draft.setText(e.target.value)} />
+        <textarea
+          id={id}
+          rows={1}
+          className={`${area} !min-h-[46px]`}
+          placeholder={t.feed.comment}
+          maxLength={max}
+          value={draft.text}
+          onChange={(e) => draft.setText(e.target.value)}
+        />
         <button type="submit" className={`${small} shrink-0`} disabled={!draft.ready || !draft.text.trim()}>
           {draft.pending ? t.pending : t.feed.send}
         </button>

@@ -1,5 +1,6 @@
+import { MessageCircle, Search, Swords } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import type { ReactNode } from 'react'
 import { ActionButton } from '@/components/community/ActionButton'
 import { PersonLine } from '@/components/community/PersonLine'
@@ -12,21 +13,24 @@ import { blockedIds, friendLinks, namesFromHistory, peopleByIds, searchMembers }
 
 export const metadata: Metadata = { title: t.friends.title }
 
-type GroupProps = { title: string; people: Person[]; empty?: string; actions: (p: Person) => ReactNode; link?: boolean }
+type GroupProps = { title: string; people: Person[]; empty?: string; actions: (p: Person) => ReactNode; link?: boolean; highlight?: boolean }
 
-function Group({ title, people, empty, actions, link }: GroupProps) {
+function Group({ title, people, empty, actions, link, highlight }: GroupProps) {
   if (people.length === 0 && !empty) return null
   return (
-    <section className="mt-6">
-      <h2 className="mb-2">{title}</h2>
+    <section className="mt-7">
+      <h2 className="mb-3 flex items-center gap-2">
+        {title}
+        {people.length > 0 && <span className={`chip ${highlight ? 'chip-brand' : ''}`}>{people.length}</span>}
+      </h2>
       {people.length === 0 ? (
-        <p>{empty}</p>
+        <p className="card text-muted">{empty}</p>
       ) : (
-        <ul className="flex flex-col gap-2">
+        <ul className={`card divide-y divide-line !py-1 ${highlight ? 'border-brand/50' : ''}`}>
           {people.map((person) => (
-            <li key={person.id} className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2">
+            <li key={person.id} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2.5">
               <PersonLine person={person} link={link} />
-              <div className="flex flex-wrap gap-2">{actions(person)}</div>
+              <div className="flex flex-wrap items-start gap-2">{actions(person)}</div>
             </li>
           ))}
         </ul>
@@ -49,7 +53,7 @@ export default async function FriendsPage({ searchParams }: { searchParams: Prom
     links.friends.includes(id) ? 'friend' : links.outgoing.includes(id) ? 'outgoing' : links.incoming.includes(id) ? 'incoming' : 'none'
 
   const unfriend = (p: Person) => (
-    <ActionButton action={removeFriend.bind(null, p.id)} confirm={t.friends.unfriendAsk}>
+    <ActionButton action={removeFriend.bind(null, p.id)} confirm={t.friends.unfriendAsk} quiet>
       {t.friends.unfriend}
     </ActionButton>
   )
@@ -57,25 +61,38 @@ export default async function FriendsPage({ searchParams }: { searchParams: Prom
   const answer = (p: Person) => (
     <>
       <ActionButton action={addFriend.bind(null, p.id)}>{t.friends.accept}</ActionButton>
-      <ActionButton action={removeFriend.bind(null, p.id)}>{t.friends.decline}</ActionButton>
+      <ActionButton action={removeFriend.bind(null, p.id)} quiet>
+        {t.friends.decline}
+      </ActionButton>
     </>
   )
-  const cancel = (p: Person) => <ActionButton action={removeFriend.bind(null, p.id)}>{t.friends.cancel}</ActionButton>
+  const cancel = (p: Person) => (
+    <ActionButton action={removeFriend.bind(null, p.id)} quiet>
+      {t.friends.cancel}
+    </ActionButton>
+  )
 
   return (
     <CommunityShell>
       <h1 className="mb-4">{t.friends.title}</h1>
-      <form role="search" className="flex items-end gap-2">
-        <label className="flex min-w-0 grow flex-col font-semibold">
+      <form role="search" className="card flex flex-col gap-1.5 p-4">
+        <label htmlFor="tim" className="font-medium">
           {t.friends.search}
-          <input name="tim" type="search" className="input" defaultValue={term} maxLength={21} autoCapitalize="none" spellCheck={false} />
         </label>
-        <button type="submit" className="btn btn-main !w-auto shrink-0">
-          {t.friends.searchButton}
-        </button>
+        <div className="flex items-start gap-2">
+          <div className="relative min-w-0 flex-1">
+            <Search aria-hidden="true" size={19} className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-muted" />
+            <input id="tim" name="tim" type="search" className="input !pl-11" defaultValue={term} maxLength={21} autoCapitalize="none" spellCheck={false} aria-describedby="tim-hint" />
+          </div>
+          <button type="submit" className="btn btn-main btn-auto shrink-0">
+            {t.friends.searchButton}
+          </button>
+        </div>
+        <p id="tim-hint" className={`text-sm ${found === null ? 'font-medium text-danger' : 'text-muted'}`}>
+          {t.friends.searchShort}
+        </p>
       </form>
 
-      {found === null && <p className="mt-3">{t.friends.searchShort}</p>}
       {found && (
         <Group
           title={t.friends.results}
@@ -84,7 +101,7 @@ export default async function FriendsPage({ searchParams }: { searchParams: Prom
           actions={(p) => ({ friend: unfriend, outgoing: cancel, incoming: answer, none: add })[relation(p.id)](p)}
         />
       )}
-      <Group title={t.friends.incoming} people={pick(links.incoming)} actions={answer} />
+      <Group title={t.friends.incoming} people={pick(links.incoming)} actions={answer} highlight />
       <Group title={t.friends.outgoing} people={pick(links.outgoing)} actions={cancel} />
       <Group
         title={t.friends.list}
@@ -93,7 +110,12 @@ export default async function FriendsPage({ searchParams }: { searchParams: Prom
         actions={(p) => (
           <>
             <Link href={`/cong-dong/tin-nhan/${p.handle}`} className={small}>
+              <MessageCircle aria-hidden="true" size={17} />
               {t.friends.message}
+            </Link>
+            <Link href={`/cong-dong/dau-tu?ban=${p.id}`} className={small}>
+              <Swords aria-hidden="true" size={17} />
+              {t.friends.challenge}
             </Link>
             {unfriend(p)}
           </>

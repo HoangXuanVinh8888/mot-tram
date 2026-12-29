@@ -1,5 +1,6 @@
 'use client'
 
+import { Plus } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Problem } from '@/components/plan/Problem'
 import { useAction } from '@/components/plan/useAction'
@@ -25,12 +26,13 @@ export function CreateDeck({ language }: { language: LanguageCode }) {
   if (!open)
     return (
       <button type="button" className="btn btn-main" onClick={() => setOpen(true)} disabled={!ready}>
+        <Plus aria-hidden="true" size={20} strokeWidth={2.5} />
         {t.create}
       </button>
     )
 
   return (
-    <form onSubmit={submit} noValidate className="flex flex-col gap-3 card p-4">
+    <form onSubmit={submit} noValidate className="card flex flex-col gap-3">
       <Input
         id="deck-title"
         label={t.deckName}
@@ -69,7 +71,7 @@ export function CreateDeck({ language }: { language: LanguageCode }) {
       <button type="submit" className="btn btn-main" disabled={!ready}>
         {pending ? t.saving : t.createSubmit}
       </button>
-      <button type="button" className="btn" onClick={() => setOpen(false)}>
+      <button type="button" className="btn btn-ghost" onClick={() => setOpen(false)}>
         {t.cancel}
       </button>
     </form>

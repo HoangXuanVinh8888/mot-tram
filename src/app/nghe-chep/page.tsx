@@ -1,5 +1,7 @@
+import { Headphones } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
+import { MascotCard, PageHead } from '@/components/audio/kit'
 import { LanguageTabs } from '@/components/audio/LanguageTabs'
 import { Dictation } from '@/components/dictation/Dictation'
 import { AppShell } from '@/components/ui/AppShell'
@@ -17,11 +19,10 @@ export default async function DictationPage({ searchParams }: PageProps<'/nghe-c
 
   return (
     <AppShell>
-      <h1>{t.title}</h1>
-      <p className="text-muted">{t.lead}</p>
+      <PageHead icon={Headphones} tone="en" title={t.title} lead={t.lead} />
       <LanguageTabs path="/nghe-chep" current={language} />
       {!planned && (
-        <p className="mb-2">
+        <p className="mb-3">
           {t.plan}{' '}
           <Link href="/bat-dau" className="link">
             {t.planLink}
@@ -31,12 +32,11 @@ export default async function DictationPage({ searchParams }: PageProps<'/nghe-c
       {sentences.length ? (
         <Dictation key={language} language={language} first={sentences} />
       ) : (
-        <>
-          <p>{t.empty}</p>
+        <MascotCard mood="sleepy" title={t.empty}>
           <Link href="/tu-vung" className="link">
             {t.emptyLink}
           </Link>
-        </>
+        </MascotCard>
       )}
     </AppShell>
   )

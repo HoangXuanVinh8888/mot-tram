@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { useState, type FormEvent } from 'react'
 import { Problem } from '@/components/plan/Problem'
 import { useAction } from '@/components/plan/useAction'
@@ -47,7 +47,7 @@ export function ImportForm({ deckId, existing }: { deckId: string; existing: str
         </label>
         <textarea
           id="paste"
-          className="input h-auto! py-2"
+          className="input"
           rows={8}
           value={text}
           spellCheck={false}
@@ -64,8 +64,8 @@ export function ImportForm({ deckId, existing }: { deckId: string; existing: str
       </form>
       <Problem online={online} message={error ? t.errors[error] : null} />
       {saved !== null && (
-        <div role="status">
-          <p className="font-bold">{t.imported(saved)}</p>
+        <div role="status" className="rounded-btn border border-ok/40 bg-ok-soft px-4 py-2">
+          <p className="font-semibold">{t.imported(saved)}</p>
           <Link href={`/tu-vung/${deckId}`} className="link">
             {t.backDeck}
           </Link>
@@ -83,7 +83,7 @@ export function ImportForm({ deckId, existing }: { deckId: string; existing: str
             {t.previewSummary(preview.words.length, preview.problems.length)}
           </p>
           {preview.problems.length > 0 && (
-            <ul className="max-h-60 overflow-auto card border-danger p-4" tabIndex={0}>
+            <ul className="card max-h-60 overflow-auto border-danger !p-4" tabIndex={0}>
               {preview.problems.map((problem) => (
                 <li key={problem.line}>
                   <strong>{t.line(problem.line)}:</strong> {describe(problem)}
@@ -93,9 +93,9 @@ export function ImportForm({ deckId, existing }: { deckId: string; existing: str
           )}
           {preview.words.length > 0 && (
             <>
-              <ul aria-label={t.previewTable} className="border-t border-line">
+              <ul aria-label={t.previewTable} className="card divide-y divide-line !py-1">
                 {preview.words.slice(0, SHOWN).map(({ line, word }) => (
-                  <li key={line} className="border-b border-line py-2 [overflow-wrap:anywhere]">
+                  <li key={line} className="py-2.5 [overflow-wrap:anywhere]">
                     <strong>{word.term}</strong> <span className="text-muted">{word.reading}</span>
                     <span className="block">{word.meaning}</span>
                     {word.example && <span className="block text-sm text-muted">{word.example}</span>}

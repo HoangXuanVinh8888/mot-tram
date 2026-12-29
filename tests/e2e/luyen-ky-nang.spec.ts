@@ -264,3 +264,51 @@ test('watch the strokes, then write a character with the mouse', async ({ page }
   await expect(board.locator('svg').last()).toBeVisible()
   await looksRight(page, 'hanzi-other')
 })
+
+test('hands-free listening reads the word, then its meaning, and stops when asked', async ({ page }) => {
+  await fakeVoices(page, ['en-US', 'zh-CN', 'vi-VN'])
+  await ownWords(await newLearner(page))
+  await page.goto('/nghe-thu-dong')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nghe thụ động')
+  const main = page.locator('main')
+  const term = (await page.getByTestId('term').innerText()).trim()
+  const meaning = (await page.getByTestId('meaning').innerText()).trim()
+  expect(await lastSpoken(page)).toBe('')
+
+  await page.getByRole('button', { name: 'Bắt đầu nghe' }).click()
+  // While the word is being read its meaning waits.
+  await expect(page.getByTestId('meaning')).toHaveText('Nghĩa sẽ hiện sau khi đọc từ')
+  await expect(page.getByTestId('meaning')).toHaveText(meaning)
+  const spoken = () => page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken)
+  await expect.poll(spoken).toEqual(expect.arrayContaining([term, meaning]))
+  expect((await spoken())[0]).toBe(term)
+
+  await page.getByRole('button', { name: 'Tạm dừng' }).click()
+  await expect(page.getByRole('button', { name: 'Nghe tiếp' })).toBeVisible()
+  const said = (await spoken()).length
+  await page.waitForTimeout(1500)
+  expect((await spoken()).length).toBe(said)
+
+  await page.getByRole('button', { name: 'Từ sau' }).click()
+  await expect(main).toContainText('Từ 2/')
+  await page.getByRole('button', { name: '2 lần' }).click()
+  await page.getByRole('button', { name: '5', exact: true }).click()
+  await page.getByRole('button', { name: 'Nghe tiếp' }).click()
+  await expect(main).toContainText(/Tự tắt sau [45]:\d\d\./)
+  const second = (await page.getByTestId('term').innerText()).trim()
+  await expect.poll(async () => (await spoken()).slice(said).filter((text) => text === second).length).toBe(2)
+  await page.getByRole('button', { name: 'Tạm dừng' }).click()
+  await looksRight(page, 'passive')
+})
+
+test('hands-free listening says so when the device has no voice', async ({ page }) => {
+  await fakeVoices(page, [])
+  await newLearner(page)
+  await page.goto('/nghe-thu-dong?ngon=zh')
+  // By role: while the page streams in, its hidden copy is a second <main>.
+  await expect(page.getByRole('main')).toContainText('chỉ lật chữ, không có tiếng')
+  await page.getByRole('button', { name: 'Bắt đầu nghe' }).click()
+  await expect(page.getByRole('button', { name: 'Tạm dừng' })).toBeVisible()
+  await expect(page.locator('main')).toContainText('Từ 2/', { timeout: 15_000 })
+  expect(await lastSpoken(page)).toBe('')
+})

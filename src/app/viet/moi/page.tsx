@@ -1,5 +1,6 @@
+import { PenLine } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { PageHead } from '@/components/audio/kit'
 import { AppShell } from '@/components/ui/AppShell'
 import { NoteEditor } from '@/components/writing/NoteEditor'
 import { PROMPTS, writingText as t } from '@/i18n/writing'
@@ -19,10 +20,7 @@ export default async function NewWritingPage({ searchParams }: PageProps<'/viet/
 
   return (
     <AppShell>
-      <Link href={`/viet?ngon=${language}`} className="link">
-        {t.back}
-      </Link>
-      <h1 className="mb-4">{t.newHeading}</h1>
+      <PageHead icon={PenLine} tone="zh" title={t.newHeading} back={{ href: `/viet?ngon=${language}`, label: t.back }} />
       <NoteEditor
         key={`${language}-${prompt?.id ?? 'free'}`}
         kind="writing"

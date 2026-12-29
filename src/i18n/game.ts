@@ -1,6 +1,7 @@
 export const gameText = {
   title: 'Ghép từ',
   lead: 'Chọn một từ rồi chọn nghĩa của nó. Sai thì ghép lại, không mất gì.',
+  ready: 'Sẵn sàng chưa? Đồng hồ chạy ngay khi bạn bấm Chơi.',
   start: 'Chơi',
   again: 'Chơi lượt nữa',
   words: 'Từ',

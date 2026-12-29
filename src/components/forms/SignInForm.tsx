@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { Field } from '@/components/ui/Field'
 import { vi } from '@/i18n/vi'
 import { signIn } from '@/server/auth/actions'

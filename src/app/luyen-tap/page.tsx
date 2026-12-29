@@ -1,27 +1,81 @@
+import { ArrowRight, AudioLines, Camera, Dumbbell, Gamepad2, Grid2x2, Headphones, Mic, MonitorPlay, PenLine, ScrollText, StickyNote, type LucideIcon } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
+import { IconTile, PageHead, type Tone } from '@/components/audio/kit'
+import { Mascot } from '@/components/brand/Mascot'
 import { AppShell } from '@/components/ui/AppShell'
-import { practiceText } from '@/i18n/nav'
+import { practiceText as t } from '@/i18n/nav'
 import { requireUser } from '@/server/auth/session'
 
-export const metadata: Metadata = { title: practiceText.title }
+export const metadata: Metadata = { title: t.title }
+
+const ICONS: Record<string, LucideIcon> = {
+  '/nghe-chep': Headphones,
+  '/video': MonitorPlay,
+  '/nghe-thu-dong': AudioLines,
+  '/noi': Mic,
+  '/noi/kich-ban': ScrollText,
+  '/viet': PenLine,
+  '/viet-chu-han': Grid2x2,
+  '/ghi-chu': StickyNote,
+  '/choi': Gamepad2,
+  '/chup': Camera,
+}
+const TONES: Record<string, Tone> = { listen: 'en', speak: 'brand', write: 'zh', play: 'gold' }
 
 export default async function PracticePage() {
   await requireUser()
   return (
-    <AppShell>
-      <h1>{practiceText.title}</h1>
-      <p className="mb-6 text-muted">{practiceText.lead}</p>
-      <ul className="border-t border-line">
-        {practiceText.items.map((item) => (
-          <li key={item.href} className="border-b border-line">
-            <Link href={item.href} className="block px-2 py-4 transition-colors hover:bg-raised">
-              <strong className="block text-xl">{item.title}</strong>
-              <span className="text-muted">{item.body}</span>
-            </Link>
-          </li>
+    <AppShell wide>
+      <PageHead icon={Dumbbell} title={t.title} lead={t.lead} />
+
+      <section aria-labelledby="first-title" className="card mb-8 flex flex-col items-center gap-4 border-brand/40 bg-brand-soft sm:flex-row sm:gap-6 sm:p-6">
+        <Mascot mood="hello" size={96} className="shrink-0" />
+        <div className="min-w-0 flex-1 text-center sm:text-left">
+          <h2 id="first-title">{t.first.title}</h2>
+          <p className="mt-1">{t.first.body}</p>
+        </div>
+        <Link href={t.first.href} className="btn btn-main sm:w-auto sm:shrink-0">
+          {t.first.action}
+          <ArrowRight aria-hidden="true" size={20} />
+        </Link>
+      </section>
+
+      <div className="flex flex-col gap-8">
+        {t.groups.map((group) => (
+          <section key={group.id} aria-labelledby={`group-${group.id}`}>
+            <h2 id={`group-${group.id}`} className="mb-3">
+              {group.title}
+            </h2>
+            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {group.items.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="card card-link flex h-full flex-col gap-3">
+                    <span className="flex items-center gap-3">
+                      <IconTile icon={ICONS[item.href]!} tone={TONES[group.id]} />
+                      <strong className="text-lg leading-tight">{item.title}</strong>
+                    </span>
+                    <span className="text-muted">{item.body}</span>
+                    {item.tag && <span className="chip mt-auto self-start">{item.tag}</span>}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
         ))}
-      </ul>
+      </div>
+
+      <p className="mt-8 text-muted">
+        {t.more}{' '}
+        <Link href="/luyen-de" className="link">
+          {t.exams}
+        </Link>{' '}
+        {t.or}{' '}
+        <Link href="/so-loi" className="link">
+          {t.mistakes}
+        </Link>
+        .
+      </p>
     </AppShell>
   )
 }

@@ -1,6 +1,8 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react'
+import { Camera, Check, ImagePlus, Lock, RotateCcw } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type CSSProperties } from 'react'
+import { MascotCard, Note } from '@/components/audio/kit'
 import { Alert } from '@/components/ui/Alert'
 import { useHydrated, useOnline } from '@/components/ui/useBrowser'
 import type { LanguageCode } from '@/config/learning'
@@ -97,30 +99,36 @@ export function Chup({ labels, languages }: { labels: ObjectLabel[]; languages: 
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-5">
       {!online && <Alert tone="offline">{t.offline}</Alert>}
 
-      <div className="flex flex-col gap-3">
+      <div className="card flex flex-col gap-3 sm:p-6">
         <input ref={camera} type="file" name="camera" accept="image/*" capture="environment" onChange={open} hidden />
         <input ref={files} type="file" name="file" accept="image/*" onChange={open} hidden />
         <button type="button" className={`btn ${photo ? '' : 'btn-main'}`} disabled={!hydrated || opening} onClick={() => camera.current?.click()}>
+          <Camera aria-hidden="true" size={22} className="shrink-0" />
           {photo ? t.another : t.take}
         </button>
         <button type="button" className="btn" disabled={!hydrated || opening} onClick={() => files.current?.click()}>
+          <ImagePlus aria-hidden="true" size={20} className="shrink-0" />
           {t.choose}
         </button>
-        <p className="text-sm text-muted">{t.privacy}</p>
+        <Note icon={Lock}>{t.privacy}</Note>
       </div>
 
-      {opening && <p role="status" className="font-semibold">{t.reading}</p>}
+      {opening && (
+        <p role="status" className="text-center font-semibold">
+          {t.reading}
+        </p>
+      )}
       {badPhoto && <Alert tone="error">{t.badPhoto}</Alert>}
-      {!photo && !opening && <p>{t.empty}</p>}
+      {!photo && !opening && <MascotCard mood="hello" title={t.empty} />}
 
       {photo && (
         <>
           <div className="relative self-center">
             {/* eslint-disable-next-line @next/next/no-img-element -- a blob that exists only on this device */}
-            <img src={photo.url} alt={t.photoAlt} className="block max-h-[70vh] max-w-full border border-line bg-surface" />
+            <img src={photo.url} alt={t.photoAlt} className="block max-h-[70vh] max-w-full rounded-[14px] border border-line bg-surface" />
             {/* Pointer shortcuts only: the list below is the way in for keyboards and screen readers. */}
             <div aria-hidden="true" className="absolute inset-[3px]">
               {objects
@@ -152,16 +160,21 @@ export function Chup({ labels, languages }: { labels: ObjectLabel[]; languages: 
           </div>
 
           {state.step === 'loading' && (
-            <div role="status">
+            <div role="status" className="card">
               <p className="mb-2 font-semibold">{t.downloading(megabytes(state.bytes), megabytes(VISION.downloadBytes))}</p>
-              <progress className="h-4 w-full accent-brand" max={VISION.downloadBytes} value={Math.min(state.bytes, VISION.downloadBytes)} />
+              <div aria-hidden="true" className="progress" style={{ '--value': `${Math.min(100, (state.bytes / VISION.downloadBytes) * 100)}%` } as CSSProperties} />
             </div>
           )}
-          {state.step === 'running' && <p role="status" className="font-semibold">{t.detecting}</p>}
+          {state.step === 'running' && (
+            <p role="status" className="skeleton p-4 text-center font-semibold">
+              {t.detecting}
+            </p>
+          )}
           {state.step === 'failed' && (
             <Alert tone="error">
               <p className="mb-2">{online ? t.modelFailed : t.modelOffline}</p>
-              <button type="button" className="btn" onClick={() => look(photo)}>
+              <button type="button" className="btn btn-sm btn-auto" onClick={() => look(photo)}>
+                <RotateCcw aria-hidden="true" size={18} className="shrink-0" />
                 {t.retry}
               </button>
             </Alert>
@@ -173,26 +186,31 @@ export function Chup({ labels, languages }: { labels: ObjectLabel[]; languages: 
             </p>
           )}
           {objects.length > 0 && (
-            <ol aria-label={t.listTitle} className="border-t border-line">
+            <ol aria-label={t.listTitle} className="flex flex-col gap-1 rounded-btn bg-raised p-1">
               {[...objects.keys(), WHOLE].map((number) => (
-                <li key={number} className="border-b border-line">
+                <li key={number}>
                   <button
                     type="button"
                     aria-pressed={selected === number}
                     onClick={() => setPicked(number)}
-                    className={`flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-lg px-2 text-left transition-colors ${selected === number ? 'bg-brand-soft text-brand-ink' : 'hover:bg-raised'}`}
+                    className={`flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-[10px] border px-3 text-left font-semibold transition-colors ${selected === number ? 'border-brand bg-brand-soft text-brand-ink' : 'border-transparent hover:bg-surface'}`}
                   >
                     {number === WHOLE ? (
                       t.wholePhoto
                     ) : (
                       <>
-                        <span aria-hidden="true" className="font-bold">
+                        <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-surface text-sm font-bold text-ink">
                           {number + 1}
                         </span>
                         {t.boxName(number + 1, objects[number]!.guesses[0]?.vi ?? '')}
                       </>
                     )}
-                    {saved[number] && <span className="ml-auto text-sm font-semibold">✓ {t.savedMark}</span>}
+                    {saved[number] && (
+                      <span className="ml-auto flex shrink-0 items-center gap-1 text-sm text-ok">
+                        <Check aria-hidden="true" size={16} strokeWidth={3} />
+                        {t.savedMark}
+                      </span>
+                    )}
                   </button>
                 </li>
               ))}

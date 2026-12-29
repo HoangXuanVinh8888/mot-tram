@@ -1,5 +1,6 @@
 import 'server-only'
 import type { LanguageCode } from '@/config/learning'
+import { LOOKUP_PAGES } from '@/config/limits'
 import { countStatuses, type WordStatus } from '@/modules/decks/status'
 import { getSupabase } from '@/server/auth/session'
 import { chunks, fetchAll, isUuid } from './all'
@@ -146,8 +147,8 @@ export async function allWords(language: LanguageCode | null): Promise<(WordRow 
   const db = await getSupabase()
   const rows = await fetchAll<WordRecord>((from, to) => {
     const query = db.from('words').select(WORD_COLUMNS)
-    return (language ? query.eq('language_code', language) : query).order('id').range(from, to)
-  })
+    return (language ? query.eq('language_code', language) : query).order('owner_id', { nullsFirst: true }).order('id').range(from, to)
+  }, LOOKUP_PAGES)
   return rows.map((row) => ({ ...toWord(row), language: row.language_code as LanguageCode }))
 }
 

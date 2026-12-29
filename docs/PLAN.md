@@ -1,6 +1,8 @@
-# Một Trạm: kế hoạch web học tiếng Anh và tiếng Trung cá nhân hóa
+# Chemistry: kế hoạch web học tiếng Anh và tiếng Trung cá nhân hóa
 
 Trạng thái: **đã chốt** (29/12/2026). Phần mềm của giai đoạn 0 đến 4 đã viết xong và qua kiểm thử tự động. Còn chờ dùng thật để đạt điều kiện "xong" của từng giai đoạn, và chờ người giỏi ngoại ngữ duyệt đề. Giai đoạn 5 (AI trả phí) và 6 chưa làm.
+
+Cập nhật cùng ngày: đổi tên thành **Chemistry**, làm lại toàn bộ giao diện ([DESIGN.md](DESIGN.md)); thêm học từ video YouTube, nghe thụ động, tra từ; chuẩn bị đưa web lên mạng bằng Tailscale ([DEPLOY.md](DEPLOY.md)).
 
 **Những gì bạn đã chốt:**
 
@@ -195,7 +197,7 @@ Nếu sau này bật AI: một người dùng nhiều tốn khoảng $1,3–1,6 
 
 ## 10. Giao diện và an toàn
 
-- **Frontend Design** làm chính, đi cùng **Superpowers**. Chưa cài UI UX Pro Max: hai công cụ cùng chọn màu và font sẽ thiếu nhất quán, và nó cần Python mà máy bạn chưa có.
+- **Frontend Design** làm chính, đi cùng **Superpowers**. Đã xem lại UI UX Pro Max: không cài, vì nó cần Python và cũng tự chọn màu, font như Frontend Design. Các quy tắc chất lượng hữu ích của nó (tương phản, vùng chạm, chuyển động) đã có trong DESIGN.md.
 - Chữ Hán, pinyin có dấu và tiếng Việt đều phải hiển thị đẹp. Đây là tiêu chí chọn font đầu tiên.
 - Ảnh chụp để học: nhận diện trên máy người dùng, chỉ tải lên khi bấm lưu thẻ. Xóa được bất cứ lúc nào.
 - Khi mở cho người khác: cần chính sách quyền riêng tư theo [Luật Bảo vệ dữ liệu cá nhân](https://luattri.com/library/luat/91-2025-qh15-bao-ve-du-lieu-ca-nhan), chức năng xóa tài khoản và tải dữ liệu.
@@ -211,4 +213,4 @@ Theo cách hiểu thận trọng, toàn bộ web dùng giấy phép AGPL-3.0. Đ
 - Mọi thư viện thêm vào phải tương thích với AGPL-3.0.
 - Muốn đóng mã nguồn sau này thì phải mua giấy phép của Ultralytics hoặc đổi sang YOLOX. Phần nhận diện nằm sau một lớp riêng để đổi được, nhưng phần mã đã công khai thì không thu hồi được.
 
-Tên sản phẩm: **Một Trạm** (mỗi ngày chỉ cần đi một trạm). Cần tra cứu nhãn hiệu trước khi kinh doanh.
+Tên sản phẩm: **Chemistry**, do bạn chọn. Vì tên này nghĩa là Hóa học, chỗ người lạ thấy lần đầu luôn ghi rõ là học tiếng Anh và tiếng Trung. Cần tra cứu nhãn hiệu trước khi kinh doanh.

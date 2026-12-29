@@ -73,7 +73,7 @@ async function setOpen(open) {
 
 async function up({ keepOpen = false } = {}) {
   const env = ensureEnv()
-  if (!keepOpen) writeServe(false)
+  if (!keepOpen || !existsSync(serveFile)) writeServe(false)
   compose(['up', '-d', 'tailscale'])
   let me = {}
   for (let i = 0; i < 30; i++) {

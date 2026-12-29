@@ -1,6 +1,7 @@
 'use server'
 
 import type { LanguageCode } from '@/config/learning'
+import { LOOKUP_PAGES } from '@/config/limits'
 import { search } from '@/modules/decks/search'
 import { getSupabase, requireUser } from '@/server/auth/session'
 import { fetchAll } from '@/server/decks/all'
@@ -29,8 +30,11 @@ export async function lookup(query: string): Promise<FoundWord[]> {
     db
       .from('words')
       .select('id, owner_id, language_code, term, reading, meaning_vi, example, example_reading, example_vi, emoji, level')
+      // Shared words first: they have no owner.
+      .order('owner_id', { nullsFirst: true })
       .order('id')
       .range(from, to),
+    LOOKUP_PAGES,
   )
   const words = rows.map((row) => ({
     id: row.id!,

@@ -1,7 +1,9 @@
+import { ArrowDown, Ban, MessageCircle, Pencil, Swords, UserCheck, UserPlus } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { notFound } from 'next/navigation'
 import { ActionButton } from '@/components/community/ActionButton'
+import { Avatar } from '@/components/community/Avatar'
 import { PostCard } from '@/components/community/PostCard'
 import { ReportButton } from '@/components/community/ReportButton'
 import { CommunityShell } from '@/components/community/Shell'
@@ -25,66 +27,93 @@ export default async function PersonPage({ params, searchParams }: Props) {
   const before = parseCursor((await searchParams).truoc)
   const [links, { posts, next }] = await Promise.all([friendLinks(), listPosts({ author: person.id, before })])
   const friend = links.friends.includes(person.id)
+  const self = person.id === user.id
 
   return (
     <CommunityShell>
-      <h1 className="[overflow-wrap:anywhere]">
-        <span aria-hidden="true">{person.avatar} </span>
-        {person.name}
-      </h1>
-      <p className="text-muted">@{person.handle}</p>
-      {person.bio && <p className={`mt-2 ${userText}`}>{person.bio}</p>}
+      <section className="card flex flex-col gap-4 p-5 sm:p-6">
+        <div className="flex items-center gap-4">
+          <Avatar avatar={person.avatar} size={76} />
+          <div className="min-w-0">
+            <h1 className="!text-2xl [overflow-wrap:anywhere]">{person.name}</h1>
+            <p className="flex flex-wrap items-center gap-x-2 text-muted [overflow-wrap:anywhere]">
+              @{person.handle}
+              {friend && (
+                <span className="chip chip-ok">
+                  <UserCheck aria-hidden="true" size={15} />
+                  {t.friends.isFriend}
+                </span>
+              )}
+              {self && <span className="chip">{t.friends.you}</span>}
+            </p>
+          </div>
+        </div>
+        {person.bio && <p className={userText}>{person.bio}</p>}
 
-      {person.id === user.id ? (
-        <p className="mt-3">
-          {t.friends.you}{' '}
-          <Link href="/cong-dong/ho-so" className="link">
+        {self ? (
+          <Link href="/cong-dong/ho-so" className={`${small} self-start`}>
+            <Pencil aria-hidden="true" size={17} />
             {t.join.editTitle}
           </Link>
-        </p>
-      ) : (
-        <div className="mt-4 flex flex-wrap items-start gap-2">
-          {friend ? (
-            <>
-              <Link href={`/cong-dong/tin-nhan/${person.handle}`} className="btn btn-main !w-auto">
-                {t.friends.message}
-              </Link>
-              <Link href={`/cong-dong/dau-tu?ban=${person.id}`} className={small}>
-                {t.friends.challenge}
-              </Link>
-              <ActionButton action={removeFriend.bind(null, person.id)} confirm={t.friends.unfriendAsk}>
-                {t.friends.unfriend}
+        ) : (
+          <div className="flex flex-col gap-2 border-t border-line pt-4">
+            <div className="flex flex-wrap items-start gap-2">
+              {friend ? (
+                <>
+                  <Link href={`/cong-dong/tin-nhan/${person.handle}`} className="btn btn-main btn-auto">
+                    <MessageCircle aria-hidden="true" size={19} />
+                    {t.friends.message}
+                  </Link>
+                  <Link href={`/cong-dong/dau-tu?ban=${person.id}`} className="btn btn-auto">
+                    <Swords aria-hidden="true" size={19} />
+                    {t.friends.challenge}
+                  </Link>
+                </>
+              ) : links.outgoing.includes(person.id) ? (
+                <>
+                  <span className="chip min-h-11">{t.friends.sent}</span>
+                  <ActionButton action={removeFriend.bind(null, person.id)}>{t.friends.cancel}</ActionButton>
+                </>
+              ) : links.incoming.includes(person.id) ? (
+                <>
+                  <ActionButton action={addFriend.bind(null, person.id)} main>
+                    <UserCheck aria-hidden="true" size={19} />
+                    {t.friends.accept}
+                  </ActionButton>
+                  <ActionButton action={removeFriend.bind(null, person.id)}>{t.friends.decline}</ActionButton>
+                </>
+              ) : (
+                <ActionButton action={addFriend.bind(null, person.id)} main>
+                  <UserPlus aria-hidden="true" size={19} />
+                  {t.friends.add}
+                </ActionButton>
+              )}
+            </div>
+            <div className="flex flex-wrap items-start gap-x-1 gap-y-2">
+              {friend && (
+                <ActionButton action={removeFriend.bind(null, person.id)} confirm={t.friends.unfriendAsk} quiet>
+                  {t.friends.unfriend}
+                </ActionButton>
+              )}
+              <ActionButton action={setBlock.bind(null, person.id, true)} confirm={t.friends.blockAsk} then="/cong-dong/ban-be" quiet>
+                <Ban aria-hidden="true" size={16} />
+                {t.friends.block}
               </ActionButton>
-            </>
-          ) : links.outgoing.includes(person.id) ? (
-            <ActionButton action={removeFriend.bind(null, person.id)}>{t.friends.cancel}</ActionButton>
-          ) : links.incoming.includes(person.id) ? (
-            <>
-              <ActionButton action={addFriend.bind(null, person.id)} main>
-                {t.friends.accept}
-              </ActionButton>
-              <ActionButton action={removeFriend.bind(null, person.id)}>{t.friends.decline}</ActionButton>
-            </>
-          ) : (
-            <ActionButton action={addFriend.bind(null, person.id)} main>
-              {t.friends.add}
-            </ActionButton>
-          )}
-          <ActionButton action={setBlock.bind(null, person.id, true)} confirm={t.friends.blockAsk} then="/cong-dong/ban-be">
-            {t.friends.block}
-          </ActionButton>
-          <ReportButton kind="member" targetId={person.id} max={COMMUNITY.reasonMax} />
-        </div>
-      )}
+              <ReportButton kind="member" targetId={person.id} max={COMMUNITY.reasonMax} />
+            </div>
+          </div>
+        )}
+      </section>
 
-      <h2 className="mt-6 mb-3">{t.friends.posts}</h2>
+      <h2 className="mt-7 mb-3">{t.friends.posts}</h2>
       <div className="flex flex-col gap-4">
-        {posts.length === 0 && <p>{t.friends.noPosts}</p>}
+        {posts.length === 0 && <p className="card text-muted">{t.friends.noPosts}</p>}
         {posts.map((post) => (
           <PostCard key={post.id} post={post} me={user.id} timezone={user.timezone} />
         ))}
         {next && (
-          <Link href={`/cong-dong/nguoi/${person.handle}?truoc=${encodeURIComponent(next)}`} className="link">
+          <Link href={`/cong-dong/nguoi/${person.handle}?truoc=${encodeURIComponent(next)}`} className="btn btn-auto self-center">
+            <ArrowDown aria-hidden="true" size={18} />
             {t.feed.older}
           </Link>
         )}

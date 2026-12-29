@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import type { ReactNode } from 'react'
 import { LogoLockup } from '@/components/brand/Logo'
 import { vi } from '@/i18n/vi'

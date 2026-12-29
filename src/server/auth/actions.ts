@@ -2,8 +2,11 @@
 
 import { randomBytes } from 'node:crypto'
 import { revalidatePath } from 'next/cache'
+import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
+import { LIMITS } from '@/config/limits'
 import type { FormErrorCode, FormState } from '@/modules/account/form-state'
+import { Limiter } from '@/modules/account/limiter'
 import {
   validateEmailOnly,
   validateNewPassword,
@@ -11,6 +14,7 @@ import {
   validateSignIn,
   validateSignUp,
 } from '@/modules/account/validation'
+import { clientIp } from '@/server/client-ip'
 import { isBadEmail, isUnavailable, toFormError } from './errors'
 import { canSetNewPassword, getSupabase, getUser } from './session'
 
@@ -38,6 +42,18 @@ const succeeded = (values: FormState['values'] = {}): FormState => ({
   formError: null,
 })
 
+const mail = new Limiter(LIMITS.mailPerVisitor)
+const wrongPasswords = new Limiter(LIMITS.wrongPasswordsPerAccount)
+
+/** Without this, one visitor could use up all the emails the site may send, and nobody else could sign up. */
+async function tooMuchMail(): Promise<boolean> {
+  const visitor = clientIp(await headers())
+  if (!visitor) return false
+  if (mail.blocked(visitor, Date.now())) return true
+  mail.add(visitor, Date.now())
+  return false
+}
+
 /**
  * For actions that send an email, the answer must be the same whether or not the address has an
  * account. Only a broken connection is reported, because it says nothing about the address.
@@ -59,6 +75,7 @@ export async function signUp(_previous: FormState, data: FormData): Promise<Form
   const result = validateSignUp(values)
   if (!result.ok) return invalid(values, result.errors)
 
+  if (await tooMuchMail()) return failed(values, 'too_many_requests')
   const supabase = await getSupabase()
   const { error } = await supabase.auth.signUp({
     email: result.value.email,
@@ -73,6 +90,7 @@ export async function resendConfirmation(_previous: FormState, data: FormData): 
   const result = validateEmailOnly(values)
   if (!result.ok) return invalid(values, result.errors)
 
+  if (await tooMuchMail()) return failed(values, 'too_many_requests')
   const supabase = await getSupabase()
   const { error } = await supabase.auth.resend({ type: 'signup', email: result.value.email })
   return sent(result.value.email, error, values)
@@ -85,8 +103,14 @@ export async function signIn(_previous: FormState, data: FormData): Promise<Form
   if (!result.ok) return invalid(values, result.errors)
 
   const supabase = await getSupabase()
+  const account = result.value.email.toLowerCase()
+  if (wrongPasswords.blocked(account, Date.now())) return failed(values, 'too_many_requests')
   const { error } = await supabase.auth.signInWithPassword(result.value)
-  if (error) return failed(values, toFormError(error))
+  if (error) {
+    if (error.code === 'invalid_credentials') wrongPasswords.add(account, Date.now())
+    return failed(values, toFormError(error))
+  }
+  wrongPasswords.clear(account)
   redirect('/')
 }
 
@@ -95,6 +119,7 @@ export async function requestPasswordReset(_previous: FormState, data: FormData)
   const result = validateEmailOnly(values)
   if (!result.ok) return invalid(values, result.errors)
 
+  if (await tooMuchMail()) return failed(values, 'too_many_requests')
   const supabase = await getSupabase()
   const { error } = await supabase.auth.resetPasswordForEmail(result.value.email)
   return sent(result.value.email, error, values)

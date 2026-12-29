@@ -1,5 +1,7 @@
 import '@fontsource/noto-sans-sc/400.css'
+import { Camera } from 'lucide-react'
 import type { Metadata } from 'next'
+import { PageHead } from '@/components/audio/kit'
 import { AppShell } from '@/components/ui/AppShell'
 import { Chup } from '@/components/vision/Chup'
 import { visionText } from '@/i18n/vision'
@@ -13,8 +15,7 @@ export default async function CapturePage() {
   const [labels, languages] = await Promise.all([objectLabels(), learningLanguages(user)])
   return (
     <AppShell>
-      <h1>{visionText.title}</h1>
-      <p className="mb-6 text-muted">{visionText.lead}</p>
+      <PageHead icon={Camera} tone="gold" title={visionText.title} lead={visionText.lead} />
       <Chup labels={labels} languages={languages} />
     </AppShell>
   )

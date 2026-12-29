@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { Mascot } from '@/components/brand/Mascot'
 import { Column } from '@/components/ui/PageShell'
 import { vi } from '@/i18n/vi'

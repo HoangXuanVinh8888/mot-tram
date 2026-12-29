@@ -1,5 +1,6 @@
+import { StickyNote } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { PageHead } from '@/components/audio/kit'
 import { AppShell } from '@/components/ui/AppShell'
 import { NoteEditor } from '@/components/writing/NoteEditor'
 import { notesText as t } from '@/i18n/notes'
@@ -13,10 +14,7 @@ export default async function NewNotePage({ searchParams }: PageProps<'/ghi-chu/
   const { language, level } = await studyLanguage(user, (await searchParams).ngon)
   return (
     <AppShell>
-      <Link href={`/ghi-chu?ngon=${language}`} className="link">
-        {t.back}
-      </Link>
-      <h1 className="mb-4 [overflow-wrap:anywhere]">{t.add}</h1>
+      <PageHead icon={StickyNote} tone="gold" title={t.add} back={{ href: `/ghi-chu?ngon=${language}`, label: t.back }} />
       <NoteEditor
         key={language}
         kind="note"

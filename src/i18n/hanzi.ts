@@ -3,6 +3,7 @@ export const hanziText = {
   lead: 'Tập từng nét trong ô ly.',
   mine: 'Đây là chữ trong các từ của bạn.',
   starter: 'Bạn chưa có từ tiếng Trung nào, đây là vài chữ để bắt đầu.',
+  pick: 'Chọn chữ để tập',
   typeLabel: 'Hoặc gõ chữ muốn tập',
   typeSubmit: 'Tập chữ này',
   typeError: 'Hãy gõ ít nhất một chữ Hán.',

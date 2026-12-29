@@ -43,7 +43,7 @@ test('a paper is taken, survives refresh and network loss, and fills the noteboo
 
   await page.goto('/luyen-de')
   const card = page.getByRole('link', { name: new RegExp(slug) })
-  await expect(card).toContainText('Đề tự soạn, chưa có người duyệt')
+  await expect(card).toContainText('Đề mô phỏng do AI soạn, chưa có người duyệt')
   await expect(card).toContainText('2 câu')
   await accessible(page)
   await card.click()
@@ -99,11 +99,11 @@ test('a paper is taken, survives refresh and network loss, and fills the noteboo
 
   const other = page.getByRole('listitem').filter({ hasText: 'Where is the meeting' })
   await other.getByRole('button', { name: 'Tôi đã hiểu' }).click()
-  await expect(other.getByText('✓ Đã hiểu')).toBeVisible()
+  await expect(other.getByText('Đã hiểu', { exact: true })).toBeVisible()
   await page.reload()
   await expect(page.getByText('Sổ đang trống')).toBeVisible()
   await page.getByRole('link', { name: 'Hiện cả câu đã hiểu' }).click()
-  await expect(page.getByText('✓ Đã hiểu')).toHaveCount(2)
+  await expect(page.getByText('Đã hiểu', { exact: true })).toHaveCount(2)
 
   // A second go at the same paper gives no more points, and running out of time submits it.
   await page.goto(`/luyen-de/${slug}`)

@@ -34,16 +34,51 @@ export const navText = {
 
 export const practiceText = {
   title: 'Luyện tập',
-  lead: 'Chọn một thứ bạn thấy muốn làm.',
-  items: [
-    { href: '/chup', title: 'Chụp để học', body: 'Chụp đồ vật quanh bạn, lưu thành thẻ từ.' },
-    { href: '/nghe-chep', title: 'Nghe chép', body: 'Nghe một câu rồi gõ lại.' },
-    { href: '/noi', title: 'Luyện nói', body: 'Nói theo mẫu, thu âm, tập kịch bản của bạn.' },
-    { href: '/viet', title: 'Luyện viết', body: 'Viết theo đề ngắn, lưu lại để xem tiến bộ.' },
-    { href: '/viet-chu-han', title: 'Viết chữ Hán', body: 'Tập từng nét trong ô ly.' },
-    { href: '/choi', title: 'Chơi ghép từ', body: 'Ghép từ với nghĩa, tính giờ.' },
-    { href: '/luyen-de', title: 'Luyện đề', body: 'Đề mô phỏng TOEIC, IELTS và HSK.' },
-    { href: '/so-loi', title: 'Sổ lỗi', body: 'Xem lại những câu bạn từng sai.' },
-    { href: '/ghi-chu', title: 'Ghi chú', body: 'Ghi lại điều muốn nhớ, chỉ mình bạn đọc được.' },
+  lead: 'Chọn một thứ bạn thấy muốn làm. Không có thứ tự bắt buộc.',
+  first: {
+    title: 'Chưa biết bắt đầu từ đâu?',
+    body: 'Nghe một câu ngắn rồi gõ lại. Dễ vào nhất, làm đúng là có điểm.',
+    action: 'Nghe chép một câu',
+    href: '/nghe-chep',
+  },
+  groups: [
+    {
+      id: 'listen',
+      title: 'Nghe',
+      items: [
+        { href: '/nghe-chep', title: 'Nghe chép', body: 'Nghe một câu rồi gõ lại, máy chỉ ra từng chỗ khác.', tag: 'Có điểm' },
+        { href: '/video', title: 'Học qua video', body: 'Dán một video YouTube bạn thích, luyện từng câu trong đó.', tag: 'Video của bạn' },
+        { href: '/nghe-thu-dong', title: 'Nghe thụ động', body: 'Máy tự đọc từ, nghĩa và câu ví dụ. Bạn chỉ việc nghe.', tag: 'Rảnh tay' },
+      ],
+    },
+    {
+      id: 'speak',
+      title: 'Nói',
+      items: [
+        { href: '/noi', title: 'Đọc theo mẫu', body: 'Nghe mẫu, đọc theo, thu âm rồi nghe lại chính mình.', tag: 'Thu âm ở lại máy bạn' },
+        { href: '/noi/kich-ban', title: 'Kịch bản của tôi', body: 'Viết lời cho một tình huống, tập đến khi không cần nhìn.', tag: '' },
+      ],
+    },
+    {
+      id: 'write',
+      title: 'Viết',
+      items: [
+        { href: '/viet', title: 'Luyện viết', body: 'Viết vài câu theo đề ngắn, lưu lại để xem mình tiến bộ.', tag: 'Không chấm điểm' },
+        { href: '/viet-chu-han', title: 'Viết chữ Hán', body: 'Tập từng nét trong ô ly, bằng ngón tay hoặc chuột.', tag: 'Tiếng Trung' },
+        { href: '/ghi-chu', title: 'Ghi chú', body: 'Ghi lại điều muốn nhớ. Chỉ mình bạn đọc được.', tag: '' },
+      ],
+    },
+    {
+      id: 'play',
+      title: 'Chơi',
+      items: [
+        { href: '/choi', title: 'Chơi ghép từ', body: 'Ghép từ với nghĩa, có bấm giờ.', tag: 'Có điểm' },
+        { href: '/chup', title: 'Chụp để học', body: 'Chụp đồ vật quanh bạn, lưu thành thẻ từ có ảnh.', tag: '' },
+      ],
+    },
   ],
+  more: 'Muốn thử sức thật? Sang',
+  exams: 'Luyện đề',
+  or: 'hoặc xem lại',
+  mistakes: 'Sổ lỗi',
 } as const

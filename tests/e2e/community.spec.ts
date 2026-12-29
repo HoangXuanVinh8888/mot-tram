@@ -117,6 +117,9 @@ test('friends share posts, chat and duel; a third person sees nothing private', 
   const duel = new URL(a.page.url()).pathname
   await play(a.page)
   await expect(a.page.locator('main')).toContainText('Bạn đã chơi xong')
+  // A word deleted while the duel is open must not stop the result.
+  const { psql } = (await import('../../scripts/db.mjs' as string)) as { psql: (sql: string) => string }
+  psql(`update duels set questions = jsonb_set(questions, '{questions,0,wordId}', to_jsonb(gen_random_uuid())) where id = '${duel.split('/').pop()}';`)
   await open(b.page, duel)
   await expect(b.page.locator('main')).not.toContainText(/đúng \d\/8/)
   await play(b.page)

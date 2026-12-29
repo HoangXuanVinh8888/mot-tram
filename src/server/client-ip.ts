@@ -1,4 +1,5 @@
 import 'server-only'
+import { visitorKey } from '@/modules/account/limiter'
 import { env } from './env'
 
 /**
@@ -7,5 +8,6 @@ import { env } from './env'
  */
 export function clientIp(headers: { get(name: string): string | null }): string | null {
   if (!env.trustProxy) return null
-  return headers.get('x-forwarded-for')?.split(',').at(-1)?.trim() || null
+  const address = headers.get('x-forwarded-for')?.split(',').at(-1)?.trim()
+  return address ? visitorKey(address) : null
 }
