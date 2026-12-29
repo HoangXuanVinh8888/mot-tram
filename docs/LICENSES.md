@@ -14,6 +14,10 @@ Dự án `mot-tram` dùng giấy phép AGPL-3.0-only (xem `LICENSE`). Kiểm tra
 | server-only | 0.0.1 | MIT | Chặn import code server vào client |
 | @fontsource/overpass | 6.0.1 | OFL-1.1 | Font chữ Latin |
 | @fontsource/noto-sans-sc | 6.0.0 | OFL-1.1 | Font chữ Hán |
+| ts-fsrs | 6.0.1 | MIT | Tính lịch ôn |
+| onnxruntime-web | 1.31.1 | MIT | Chạy model nhận đồ vật trong trình duyệt |
+| hanzi-writer | 3.7.3 | MIT | Vẽ và chấm nét chữ Hán |
+| hanzi-writer-data | 2.0.1 | Arphic Public License | Dữ liệu nét chữ Hán, xem mục 6 |
 
 ## 2. Phụ thuộc trực tiếp (dev)
 
@@ -32,6 +36,7 @@ Dự án `mot-tram` dùng giấy phép AGPL-3.0-only (xem `LICENSE`). Kiểm tra
 
 ## 3. Gói gián tiếp theo giấy phép
 
+- Số liệu dưới đây đếm trước khi thêm bốn gói ts-fsrs, onnxruntime-web, hanzi-writer, hanzi-writer-data; chưa đếm lại.
 - Runtime (84 gói gồm 8 trực tiếp, kể cả `@playwright/test`: peer tùy chọn của next, thực tế là gói dev): MIT 35, Apache-2.0 19, LGPL-3.0-or-later 10, Apache-2.0 AND LGPL-3.0-or-later 3, ISC 2, CC-BY-4.0 1, BSD-3-Clause 1, 0BSD 1, không rõ 4.
 - Dev (457 gói gồm 11 trực tiếp): MIT 366, Apache-2.0 17, ISC 12, MPL-2.0 13, BSD-2-Clause 9, BlueOak-1.0.0 3, CC0-1.0 1, BSD-3-Clause 1, Python-2.0 1, PSF-2.0 1, không rõ 22.
 
@@ -56,11 +61,15 @@ Danh sách cho phép: MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, 0BSD, CC
 | mailpit:v1.31.3 | axllent/mailpit | MIT | |
 | caddy:2-alpine | caddyserver/caddy | Apache-2.0 | Base image Alpine: chưa xác minh |
 
-## 6. Dự kiến, chưa dùng
+## 6. Model và dữ liệu
 
-- Ultralytics YOLOv8, trọng số oiv7 (601 lớp): AGPL-3.0. Cần xác minh điều kiện trước khi dùng.
-- CC-CEDICT (từ điển Trung-Anh): CC BY-SA. Nguồn ghi 3.0 hoặc 4.0, cần kiểm lại.
-- Pexels API: điều khoản riêng, chưa đọc, chưa xác minh.
+| Thứ | Nguồn | Giấy phép | Ghi chú |
+|---|---|---|---|
+| `public/models/yolov8n-oiv7.onnx` | Trọng số YOLOv8n Open Images V7 của Ultralytics, bản phát hành v8.3.0, đổi sang ONNX bằng `scripts/model/export.mjs` | AGPL-3.0 | Lý do cả dự án dùng AGPL-3.0. Tên 601 lớp lấy từ Open Images V7 (nhãn: CC BY 4.0) |
+| Nét chữ Hán trong `hanzi-writer-data` | Dự án Make Me a Hanzi, phông của Arphic | Arphic Public License (`ARPHICPL.TXT` trong gói) | Giấy phép riêng cho phông, ngoài danh sách cho phép ở mục 4. Dùng nguyên bản, không sửa, không chép vào kho mã |
+| Bộ từ trong `content/decks`, tên đồ vật trong `content/object-labels.json` | Tự soạn bằng AI | AGPL-3.0 theo dự án | Chưa có người duyệt |
+
+Chỉ dùng khi làm việc, không phân phối: CC-CEDICT (CC BY-SA, để dò lỗi pinyin); image Docker `python:3.12-slim` cùng các gói Python trong `scripts/model` (để đổi model, giấy phép chưa đối chiếu).
 
 ## 7. Quy tắc thêm thư viện, model, image, dataset
 

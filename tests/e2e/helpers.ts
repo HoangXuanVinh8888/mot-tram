@@ -5,6 +5,9 @@ const MAILBOX = 'http://127.0.0.1:54324/api/v1'
 export const TEST_DOMAIN = 'e2e-test.local'
 export const PASSWORD = 'mat khau thu 1'
 
+/** Where signing in leads: today's page, or choosing a goal for someone new. */
+export const HOME = /:\d+\/(bat-dau)?$/
+
 export const newEmail = () => `${randomUUID()}@${TEST_DOMAIN}`
 
 type Message = { ID: string; Subject: string }
@@ -44,11 +47,13 @@ export async function register(page: Page, email: string, name = 'An Nguyễn') 
   await expect(page.locator('main')).toContainText(email)
 }
 
+/** Ends on the account page of the new account. */
 export async function confirm(page: Page, email: string) {
   await page.goto(await linkFromMail(email, 'email'))
   await page.locator('[name="password"]').fill(PASSWORD)
   await submit(page, 'ma').click()
-  await expect(page).toHaveURL(/\/tai-khoan$/)
+  await expect(page).toHaveURL(/\/bat-dau$/)
+  await page.goto('/tai-khoan')
 }
 
 export async function signIn(page: Page, email: string, password = PASSWORD) {

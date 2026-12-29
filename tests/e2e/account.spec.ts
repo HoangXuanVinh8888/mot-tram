@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
-import { PASSWORD, confirm, linkFromMail, messagesFor, newEmail, register, signIn, submit } from './helpers'
+import { HOME, PASSWORD, confirm, linkFromMail, messagesFor, newEmail, register, signIn, submit } from './helpers'
 
 const alert = 'main [role="alert"]'
 
@@ -17,7 +17,8 @@ test('sign up, confirm, rename, sign out, sign in again', async ({ page }) => {
   await expect(page.locator('[name="password"]')).toHaveAttribute('aria-invalid', 'true')
   await page.locator('[name="password"]').fill(PASSWORD)
   await submit(page, 'ma').click()
-  await expect(page).toHaveURL(/\/tai-khoan$/)
+  await expect(page).toHaveURL(HOME)
+  await page.goto('/tai-khoan')
   await expect(page.locator('main')).toContainText(email)
   await expect(page.locator('[name="displayName"]')).toHaveValue('An Nguyễn')
 
@@ -33,7 +34,7 @@ test('sign up, confirm, rename, sign out, sign in again', async ({ page }) => {
   await page.goto('/tai-khoan')
   await expect(page).toHaveURL(/\/dang-nhap$/)
   await signIn(page, email)
-  await expect(page).toHaveURL(/\/tai-khoan$/)
+  await expect(page).toHaveURL(HOME)
 })
 
 test('a used confirmation link explains itself', async ({ page, browser }) => {
@@ -50,7 +51,7 @@ test('a used confirmation link explains itself', async ({ page, browser }) => {
 
   // Someone already signed in goes to their own account, whoever sent the link.
   await page.goto(link)
-  await expect(page).toHaveURL(/\/tai-khoan$/)
+  await expect(page).toHaveURL(HOME)
 })
 
 test('sign in: unconfirmed, wrong password, unknown address', async ({ page }) => {
@@ -104,14 +105,14 @@ test('password reset signs other devices out and works once', async ({ page, bro
   await phone.locator('[name="password"]').fill('mat khau moi 2')
   await phone.locator('[name="confirmation"]').fill('mat khau moi 2')
   await submit(phone, 'confirmation').click()
-  await expect(phone).toHaveURL(/\/tai-khoan$/)
+  await expect(phone).toHaveURL(HOME)
 
   await page.reload()
   await expect(page, 'the old device is signed out').toHaveURL(/\/dang-nhap$/)
   await signIn(page, email, PASSWORD)
   await expect(page.locator(alert)).toBeVisible()
   await signIn(page, email, 'mat khau moi 2')
-  await expect(page).toHaveURL(/\/tai-khoan$/)
+  await expect(page).toHaveURL(HOME)
 
   const again = await browser.newPage()
   await again.goto(link)
@@ -137,7 +138,7 @@ test('a normal sign-in cannot open the new password form', async ({ page }) => {
   await page.getByRole('button', { name: 'Đăng xuất' }).click()
   await expect(page).toHaveURL(/\/dang-nhap$/)
   await signIn(page, email)
-  await expect(page).toHaveURL(/\/tai-khoan$/)
+  await expect(page).toHaveURL(HOME)
   await page.goto('/dat-lai-mat-khau')
   await expect(page.locator('[name="confirmation"]')).toHaveCount(0)
   await expect(page.locator('main a[href="/quen-mat-khau"]')).toBeVisible()
@@ -150,7 +151,7 @@ test('the new password action refuses a normal session even when the form is alr
   await page.getByRole('button', { name: 'Đăng xuất' }).click()
   await expect(page).toHaveURL(/\/dang-nhap$/)
   await signIn(page, email)
-  await expect(page).toHaveURL(/\/tai-khoan$/)
+  await expect(page).toHaveURL(HOME)
   const normal = await context.cookies()
 
   await context.clearCookies()
@@ -169,7 +170,7 @@ test('the new password action refuses a normal session even when the form is alr
   await expect(page.locator('main a[href="/quen-mat-khau"]')).toBeVisible()
   await context.clearCookies()
   await signIn(page, email, PASSWORD)
-  await expect(page, 'the password did not change').toHaveURL(/\/tai-khoan$/)
+  await expect(page, 'the password did not change').toHaveURL(HOME)
 })
 
 test('a stranger who registered the address first is locked out once its owner confirms', async ({ page, browser }) => {
@@ -187,7 +188,7 @@ test('a stranger who registered the address first is locked out once its owner c
   await signIn(stranger, email, 'mat khau ke la')
   await expect(stranger.locator(alert)).toBeVisible()
   await signIn(stranger, email, PASSWORD)
-  await expect(stranger).toHaveURL(/\/tai-khoan$/)
+  await expect(stranger).toHaveURL(HOME)
   await stranger.close()
 })
 

@@ -87,7 +87,7 @@ export async function signIn(_previous: FormState, data: FormData): Promise<Form
   const supabase = await getSupabase()
   const { error } = await supabase.auth.signInWithPassword(result.value)
   if (error) return failed(values, toFormError(error))
-  redirect('/tai-khoan')
+  redirect('/')
 }
 
 export async function requestPasswordReset(_previous: FormState, data: FormData): Promise<FormState> {
@@ -109,7 +109,7 @@ export async function confirmLink(_previous: FormState, data: FormData): Promise
   const password = text(data, 'password')
   if (type === 'email') {
     // A stranger's link must not swap the account of someone who is already signed in.
-    if (await getUser()) redirect('/tai-khoan')
+    if (await getUser()) redirect('/')
     const result = validateNewPassword({ password, confirmation: password })
     if (!result.ok) return invalid({}, result.errors)
   }
@@ -121,7 +121,7 @@ export async function confirmLink(_previous: FormState, data: FormData): Promise
 
   const update = await supabase.auth.updateUser({ password })
   // The link is used up by now, but this session may still choose a password on that page.
-  redirect(update.error ? '/dat-lai-mat-khau' : '/tai-khoan')
+  redirect(update.error ? '/dat-lai-mat-khau' : '/')
 }
 
 export async function updatePassword(_previous: FormState, data: FormData): Promise<FormState> {
@@ -133,7 +133,7 @@ export async function updatePassword(_previous: FormState, data: FormData): Prom
   // Supabase signs every other device out as part of this call (covered by the password reset browser test).
   const { error } = await supabase.auth.updateUser({ password: result.value.password })
   if (error) return failed({}, toFormError(error))
-  redirect('/tai-khoan')
+  redirect('/')
 }
 
 export async function updateProfile(_previous: FormState, data: FormData): Promise<FormState> {

@@ -8,7 +8,7 @@ import { getUser } from '@/server/auth/session'
 export const metadata: Metadata = { title: vi.signIn.title }
 
 export default async function SignInPage() {
-  if (await getUser()) redirect('/tai-khoan')
+  if (await getUser()) redirect('/')
   return (
     <MapLayout>
       <SignInForm />

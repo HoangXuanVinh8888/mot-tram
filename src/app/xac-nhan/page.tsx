@@ -19,7 +19,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 export default async function ConfirmPage({ searchParams }: Props) {
   const { loai, ma } = await searchParams
   const type = linkType(loai)
-  if (type === 'email' && (await getUser())) redirect('/tai-khoan')
+  if (type === 'email' && (await getUser())) redirect('/')
   return (
     <Column>
       {type && typeof ma === 'string' && ma ? <ConfirmForm type={type} token={ma} /> : <BadLink type={type} />}

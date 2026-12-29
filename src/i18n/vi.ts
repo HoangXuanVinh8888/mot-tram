@@ -131,6 +131,8 @@ export const vi = {
   },
   account: {
     title: 'Tài khoản',
+    progress: 'Xem tiến độ',
+    plan: 'Đổi mục tiêu và ngôn ngữ',
     emailNote: 'Email dùng để đăng nhập, chưa đổi được ở đây.',
     save: 'Lưu tên',
     saved: 'Đã lưu',
