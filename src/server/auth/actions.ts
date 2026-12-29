@@ -112,11 +112,9 @@ export async function updatePassword(_previous: FormState, data: FormData): Prom
   if (!(await canSetNewPassword())) return failed({}, 'link_invalid')
 
   const supabase = await getSupabase()
+  // Supabase signs every other device out as part of this call (covered by the password reset browser test).
   const { error } = await supabase.auth.updateUser({ password: result.value.password })
   if (error) return failed({}, toFormError(error))
-
-  const others = await supabase.auth.signOut({ scope: 'others' })
-  if (others.error) return failed({}, toFormError(others.error))
   redirect('/tai-khoan')
 }
 

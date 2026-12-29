@@ -4,7 +4,8 @@ const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'X-Frame-Options', value: 'DENY' },
   // Confirmation links carry a one-time token in the URL: never leak it to other sites.
-  { key: 'Referrer-Policy', value: 'no-referrer' },
+  // Not `no-referrer`: it makes forms posted without JavaScript send `Origin: null`, which Next refuses.
+  { key: 'Referrer-Policy', value: 'same-origin' },
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
 ]
 
