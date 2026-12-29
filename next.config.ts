@@ -6,7 +6,8 @@ const securityHeaders = [
   // Confirmation links carry a one-time token in the URL: never leak it to other sites.
   // Not `no-referrer`: it makes forms posted without JavaScript send `Origin: null`, which Next refuses.
   { key: 'Referrer-Policy', value: 'same-origin' },
-  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+  // The microphone is for recording yourself on /noi: this site only, and the browser still asks first.
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(self), geolocation=()' },
 ]
 
 const nextConfig: NextConfig = {

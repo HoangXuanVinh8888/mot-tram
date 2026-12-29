@@ -1,0 +1,222 @@
+'use client'
+
+import HanziWriter, { type CharacterJson } from 'hanzi-writer'
+import { useEffect, useRef, useState } from 'react'
+import { Alert } from '@/components/ui/Alert'
+import { hanziText as t } from '@/i18n/hanzi'
+import { outlineShade, READY_FOR_MEMORY } from '@/modules/hanzi/characters'
+import { GridLines } from './PracticeGrid'
+
+export type WriteMode = 'watch' | 'trace' | 'memory'
+type Loaded = CharacterJson | 'loading' | 'missing' | 'failed'
+
+const SUCCESSES = 'mot-tram:hanzi:'
+const successesOf = (character: string) => {
+  try {
+    return Number(localStorage.getItem(SUCCESSES + character)) || 0
+  } catch {
+    return 0
+  }
+}
+const addSuccess = (character: string) => {
+  try {
+    localStorage.setItem(SUCCESSES + character, String(successesOf(character) + 1))
+  } catch {
+    // Without storage the model simply does not fade.
+  }
+}
+
+const PADDING = 0.06
+
+/** One character: watch its strokes, trace it over a faint model, or write it from memory. */
+export function Writer({ character, mode, onMemory }: { character: string; mode: WriteMode; onMemory: () => void }) {
+  const [data, setData] = useState<Loaded>('loading')
+  const [attempt, setAttempt] = useState(0)
+
+  useEffect(() => {
+    const abort = new AbortController()
+    fetch(`/viet-chu-han/net/${encodeURIComponent(character)}`, { signal: abort.signal })
+      .then(async (response) => {
+        if (response.status === 404) return setData('missing')
+        if (!response.ok) return setData('failed')
+        setData((await response.json()) as CharacterJson)
+      })
+      .catch(() => {
+        if (!abort.signal.aborted) setData('failed')
+      })
+    return () => abort.abort()
+  }, [character, attempt])
+
+  if (data === 'loading')
+    return (
+      <p role="status" className="grid aspect-square w-full place-items-center rounded bg-rail font-semibold">
+        {t.loading}
+      </p>
+    )
+  if (data === 'missing') return <Alert tone="info">{t.missing}</Alert>
+  if (data === 'failed')
+    return (
+      <div className="flex flex-col gap-2">
+        <Alert tone="error">{t.failed}</Alert>
+        <button
+          type="button"
+          className="btn"
+          onClick={() => {
+            setData('loading')
+            setAttempt(attempt + 1)
+          }}
+        >
+          {t.retry}
+        </button>
+      </div>
+    )
+  return <Board key={`${character}-${mode}`} character={character} data={data} mode={mode} onMemory={onMemory} />
+}
+
+function Board({ character, data, mode, onMemory }: { character: string; data: CharacterJson; mode: WriteMode; onMemory: () => void }) {
+  const box = useRef<HTMLDivElement>(null)
+  const target = useRef<HTMLDivElement>(null)
+  const writer = useRef<HanziWriter | null>(null)
+  const [size, setSize] = useState(0)
+  /** Strokes shown while stepping through, or null when not stepping. */
+  const [step, setStep] = useState<number | null>(null)
+  const [round, setRound] = useState(0)
+  const [message, setMessage] = useState('')
+  const [done, setDone] = useState<number | null>(null)
+  const total = data.strokes.length
+  const ready = size > 0
+
+  useEffect(() => {
+    const element = box.current!
+    const watch = new ResizeObserver(() => setSize(element.clientWidth))
+    watch.observe(element)
+    return () => watch.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!ready) return
+    const element = target.current!
+    element.replaceChildren()
+    const width = box.current!.clientWidth
+    const next = HanziWriter.create(element, character, {
+      width,
+      height: width,
+      padding: width * PADDING,
+      charDataLoader: () => data,
+      showCharacter: false,
+      showOutline: mode !== 'memory',
+      strokeColor: '#000000',
+      outlineColor: mode === 'trace' ? outlineShade(successesOf(character)) : '#d9dde2',
+      drawingColor: '#b80f1c',
+      highlightColor: '#0a4fa8',
+      drawingWidth: Math.max(width / 16, 12),
+      showHintAfterMisses: 3,
+    })
+    writer.current = next
+    if (mode !== 'watch')
+      void next.quiz({
+        onMistake: () => setMessage(t.mistake),
+        onCorrectStroke: (stroke) => setMessage(t.progress(stroke.strokesRemaining)),
+        onComplete: (summary) => {
+          addSuccess(character)
+          setMessage(t.complete(summary.totalMistakes))
+          setDone(successesOf(character))
+        },
+      })
+    return () => {
+      next.cancelQuiz()
+      void next.pauseAnimation()
+      writer.current = null
+      element.replaceChildren()
+    }
+    // `size` is handled below without losing the strokes already written.
+  }, [ready, character, data, mode, round])
+
+  useEffect(() => {
+    if (size > 0) writer.current?.updateDimensions({ width: size, height: size, padding: size * PADDING })
+  }, [size])
+
+  function animate() {
+    setStep(null)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setStep(total)
+    else void writer.current?.animateCharacter()
+  }
+
+  function goTo(next: number) {
+    void writer.current?.hideCharacter({ duration: 0 })
+    setStep(next)
+  }
+
+  const transform = size > 0 ? HanziWriter.getScalingTransform(size, size, size * PADDING).transform : ''
+
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="text-muted">{mode === 'watch' ? t.strokes(total) : mode === 'trace' ? t.traceHint : t.memoryHint}</p>
+      {mode !== 'watch' && <p className="sr-only">{t.keyboard}</p>}
+      <div
+        ref={box}
+        data-testid="board"
+        aria-label={`${t.write}: ${character}`}
+        role="img"
+        className={`relative mx-auto aspect-square w-full max-w-[26rem] overflow-hidden border-[3px] border-ink bg-white select-none ${mode === 'watch' ? '' : 'touch-none'}`}
+      >
+        <GridLines />
+        {/* Positioned so it sits above the grid lines. */}
+        <div ref={target} className={`absolute inset-0 ${step === null ? '' : 'invisible'}`} />
+        {step !== null && (
+          <svg data-testid="steps" data-shown={step} viewBox={`0 0 ${size} ${size}`} className="absolute inset-0 h-full w-full">
+            <g transform={transform}>
+              {data.strokes.map((path, index) => (
+                <path key={index} d={path} fill={index < step - 1 ? '#000' : index === step - 1 ? '#0a4fa8' : '#d9dde2'} />
+              ))}
+            </g>
+          </svg>
+        )}
+      </div>
+
+      {mode === 'watch' ? (
+        <>
+          <button type="button" className="btn btn-main" onClick={animate}>
+            {t.animate}
+          </button>
+          <div className="flex gap-2">
+            <button type="button" className="btn" disabled={(step ?? 0) <= 0} onClick={() => goTo((step ?? 0) - 1)}>
+              {t.previous}
+            </button>
+            <button type="button" className="btn" disabled={(step ?? 0) >= total} onClick={() => goTo((step ?? 0) + 1)}>
+              {t.nextStroke}
+            </button>
+          </div>
+          <p role="status" className="text-center font-semibold empty:hidden">
+            {step === null ? '' : t.stroke(step, total)}
+          </p>
+        </>
+      ) : (
+        <>
+          <p role="status" className="min-h-6 text-center font-semibold">
+            {message}
+          </p>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => {
+              setMessage('')
+              setDone(null)
+              setRound(round + 1)
+            }}
+          >
+            {t.again}
+          </button>
+          {mode === 'trace' && done !== null && done >= READY_FOR_MEMORY && (
+            <Alert tone="info">
+              <p>{t.ready}</p>
+              <button type="button" className="link" onClick={onMemory}>
+                {t.tryMemory}
+              </button>
+            </Alert>
+          )}
+        </>
+      )}
+    </div>
+  )
+}
