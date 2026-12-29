@@ -45,7 +45,7 @@ export default async function ProgressPage() {
             <h2 id="week">{t.week}</h2>
             <p className="text-xl font-bold">{t.goal(thisWeek.days, data.goal)}</p>
             <p>
-              {t.minutes(thisWeek.seconds)} · {t.points(thisWeek.points)}
+              {t.minutes(thisWeek.seconds)}, {t.points(thisWeek.points)}
             </p>
             <p>{t.totals(data.known, data.learning)}</p>
           </section>

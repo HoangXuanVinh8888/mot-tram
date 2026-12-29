@@ -25,8 +25,9 @@ export function PostCard({ post, me, timezone, open }: Props) {
         <span className="text-sm text-muted">
           <Link href={`/cong-dong/bai/${post.id}`} className="link !font-normal">
             {formatWhen(post.created_at, timezone)}
-          </Link>{' '}
-          · {post.visibility === 'everyone' ? t.feed.everyone : t.feed.friends}
+          </Link>
+          {', '}
+          {post.visibility === 'everyone' ? t.feed.everyone : t.feed.friends}
         </span>
       </header>
       {post.hidden_at && <p className="font-semibold text-red">{t.feed.hidden}</p>}

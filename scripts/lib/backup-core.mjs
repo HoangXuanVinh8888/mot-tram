@@ -48,7 +48,7 @@ const SECURITY = `json_build_object(
     from pg_catalog.pg_attribute a join pg_catalog.pg_class c on c.oid = a.attrelid
     where c.relnamespace = 'public'::regnamespace and a.attacl is not null and not a.attisdropped`)},
   'functions', ${list(`select p.oid::regprocedure::text as name, ${acl('p.proacl', 'f', 'p.proowner')} as acl
-    from pg_catalog.pg_proc p where p.pronamespace = 'public'::regnamespace`)},
+    from pg_catalog.pg_proc p where p.pronamespace in ('public'::regnamespace, to_regnamespace('private'))`)},
   'policies', ${list(`select * from pg_catalog.pg_policies where schemaname = 'public'`)},
   'triggers', ${list(`select tgrelid::regclass::text as on_table, tgname, tgenabled from pg_catalog.pg_trigger
     where not tgisinternal and tgrelid in (select oid from pg_catalog.pg_class where relnamespace in ('public'::regnamespace, 'auth'::regnamespace))`)})`
@@ -164,7 +164,7 @@ export async function backup({ protect } = {}) {
       .split(/\r?\n/)
       .map((t) => `--exclude-table-data=auth.${t}`)
     await streamToFile(exec(['pg_dump', ...CONNECT, '-d', 'postgres', '-Fc', `--snapshot=${snapshot}`,
-      '-n', 'public', '-n', 'supabase_migrations', '-n', 'auth', ...skipped]), `${file}.tmp`)
+      '-n', 'public', '-n', 'private', '-n', 'supabase_migrations', '-n', 'auth', ...skipped]), `${file}.tmp`)
     const names = [...(await session.ask(TABLES)).split(/\r?\n/).filter(Boolean), 'auth.users', 'auth.identities']
     const state = JSON.parse(await session.ask(`select ${stateOf(names)};`))
     const dump = readFileSync(`${file}.tmp`)

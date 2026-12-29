@@ -19,7 +19,7 @@ export const deckText = {
   sharedEmpty: 'Chưa có bộ nào khớp. Thử bỏ bớt bộ lọc.',
   learning: 'Đang học',
   wordCount: (n: number) => `${n} từ`,
-  counts: (c: { new: number; learning: number; known: number }) => `${c.new} mới · ${c.learning} đang học · ${c.known} đã thuộc`,
+  counts: (c: { new: number; learning: number; known: number }) => `${c.new} mới, ${c.learning} đang học, ${c.known} đã thuộc`,
   status: { new: 'Mới', learning: 'Đang học', known: 'Đã thuộc' },
   create: 'Tạo bộ từ mới',
   createSubmit: 'Tạo bộ',

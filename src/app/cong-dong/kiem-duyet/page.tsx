@@ -23,7 +23,7 @@ export default async function ModerationPage() {
           <li key={report.id} className={`${card} flex flex-col gap-2`}>
             <h2>{t.mod.kinds[report.kind]}</h2>
             <p className="text-sm text-muted [overflow-wrap:anywhere]">
-              {t.mod.reporter}: {report.reporter} · {formatWhen(report.createdAt, user.timezone)}
+              {t.mod.reporter}: {report.reporter}, {formatWhen(report.createdAt, user.timezone)}
             </p>
             <p className={userText}>
               <strong>{t.mod.reason}:</strong> {report.reason}

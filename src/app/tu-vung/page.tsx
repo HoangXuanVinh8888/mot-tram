@@ -29,7 +29,7 @@ function DeckList({ decks }: { decks: DeckSummary[] }) {
             <span className="min-w-0 [overflow-wrap:anywhere]">
               <strong className="block text-xl">{deck.title}</strong>
               <span className="block text-sm font-semibold">
-                {[t.languages[deck.language], deck.level, deck.topic, t.wordCount(deck.total), deck.learning ? `✓ ${t.learning}` : ''].filter(Boolean).join(' · ')}
+                {[t.languages[deck.language], deck.level, deck.topic, t.wordCount(deck.total), deck.learning ? `✓ ${t.learning}` : ''].filter(Boolean).join(', ')}
               </span>
               <span className="block text-sm text-muted">{t.counts(deck.counts)}</span>
             </span>

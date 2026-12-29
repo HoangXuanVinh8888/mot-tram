@@ -94,7 +94,8 @@ export async function startExam(slug: string, mode: Mode): Promise<Reply> {
 
     const responses = { mode, answers: {}, plays: {} }
     const { error } = await db.from('exam_attempts').insert({ user_id: user.id, exam_id: exam.data.id, responses })
-    if (error) throw error
+    // Two starts at once: the other one opened the paper.
+    if (error && error.code !== '23505') throw error
     return { ok: true }
   })
 }

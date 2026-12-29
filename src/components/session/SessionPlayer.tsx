@@ -71,7 +71,7 @@ export function SessionPlayer({ initial }: { initial: SessionState }) {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-x-4">
         <p className="font-semibold">
-          {t.languages[state.language]}, {t.progress(item.index + 1, state.total)}
+          {t.progress(item.index + 1, state.total)}, {t.inSentence[state.language]}
         </p>
         <p role="status" className="font-semibold">
           {gained ? t.points(gained) : ''}

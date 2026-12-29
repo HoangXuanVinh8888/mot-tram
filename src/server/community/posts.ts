@@ -3,8 +3,7 @@ import { COMMUNITY } from '@/config/community'
 import { toCursor, type Cursor } from '@/modules/community/cursor'
 import { isUuid } from '@/modules/community/text'
 import { getSupabase, requireUser } from '@/server/auth/session'
-import { isModerator, must } from './common'
-import { friendLinks } from './people'
+import { must } from './common'
 
 type Author = { handle: string; display_name: string; avatar: string }
 export type Comment = { id: string; author_id: string; body: string; hidden_at: string | null; created_at: string; author: Author }
@@ -45,14 +44,6 @@ export async function listPosts({ author, id, before }: Filter = {}): Promise<{ 
   if (author) query = query.eq('author_id', author)
   if (id) query = query.eq('id', id)
   if (before) query = query.or(`created_at.lt."${before.createdAt}",and(created_at.eq."${before.createdAt}",id.lt.${before.id})`)
-  // Row level security shows moderators everything; outside the moderation page they see what others see.
-  if (await isModerator()) {
-    const circle = [user.id, ...(await friendLinks()).friends]
-    query = query
-      .or(`visibility.eq.everyone,author_id.in.(${circle.join(',')})`)
-      .or(`hidden_at.is.null,author_id.eq.${user.id}`)
-      .or(`hidden_at.is.null,author_id.eq.${user.id}`, { referencedTable: 'comments' })
-  }
   const rows = (must(await query) ?? []) as unknown as (Omit<Post, 'likes' | 'liked'> & { reactions: { count: number }[] })[]
   const page = rows.slice(0, COMMUNITY.feedPage)
 

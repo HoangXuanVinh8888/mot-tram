@@ -186,7 +186,7 @@ test('write a script, practise it with lines hidden, copy it for an AI, delete i
   await looksRight(page, 'practice')
 
   await page.getByRole('button', { name: 'Sửa' }).click()
-  await page.getByRole('button', { name: 'Xóa bài' }).click()
+  await page.getByRole('button', { name: 'Xóa', exact: true }).click()
   await page.getByRole('button', { name: 'Xóa hẳn' }).click()
   await expect(page).toHaveURL(/\/noi\/kich-ban\?ngon=en$/)
   await expect(page.locator('main')).toContainText('Chưa có kịch bản nào')
@@ -224,7 +224,7 @@ test('writing keeps a draft without network, saves, and copies by hand when it m
 
   await page.getByRole('link', { name: 'Về danh sách bài viết' }).click()
   await page.getByRole('link', { name: /My name is An/ }).click()
-  await page.getByRole('button', { name: 'Xóa bài' }).click()
+  await page.getByRole('button', { name: 'Xóa', exact: true }).click()
   await page.getByRole('button', { name: 'Xóa hẳn' }).click()
   await expect(page.locator('main')).toContainText('Chưa có bài nào')
 })

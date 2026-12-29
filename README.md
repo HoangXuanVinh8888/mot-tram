@@ -4,7 +4,14 @@
 
 Web học tiếng Anh và tiếng Trung, dành cho người lười cần lộ trình rõ ràng. Đi từng trạm một.
 
-Dự án đang được xây. Hiện có phần tài khoản; phần học đang làm. Xem [kế hoạch](docs/PLAN.md).
+- **Học mỗi ngày:** phiên 2, 10 hoặc 20 phút được xếp sẵn; lịch ôn theo thuật toán FSRS; đếm nhịp tuần chứ không bắt giữ chuỗi ngày.
+- **Từ vựng:** 700 từ Anh và Trung có sẵn, tự tạo bộ từ, nhập và xuất CSV.
+- **Chụp để học:** nhận đồ vật ngay trong trình duyệt bằng YOLO, bạn xác nhận rồi lưu thành thẻ.
+- **Kỹ năng:** nghe chép, nói theo mẫu, tập kịch bản, viết theo đề, viết chữ Hán trong ô ly.
+- **Luyện đề:** khung làm đề TOEIC, IELTS, HSK và sổ lỗi. Đề thi không nằm trong kho mã này.
+- **Cộng đồng, không bắt buộc:** bạn bè, bảng tin, chat, xếp hạng, đấu từ.
+
+Nội dung do AI soạn và chưa có người duyệt. Điểm thi chỉ là ước tính, không liên kết với ETS, IELTS hay HSK. Xem thêm [kế hoạch](docs/PLAN.md).
 
 ## Chạy trên máy
 
@@ -13,6 +20,7 @@ Cần [Node.js](https://nodejs.org) 22 trở lên và [Docker Desktop](https://w
 ```bash
 npm install
 npm run db:start   # database, chỉ máy bạn truy cập được; tự tạo khóa ở lần đầu
+npm run db:seed    # nạp bộ từ có sẵn
 npm run dev        # http://localhost:3000
 ```
 
@@ -23,6 +31,7 @@ Thư xác nhận khi thử nằm ở http://localhost:54324, không gửi ra ngo
 | `npm run check:all` | Chạy toàn bộ kiểm thử (dùng trình duyệt Microsoft Edge) |
 | `npm run start:phone` | Mở trên điện thoại cùng Wi-Fi |
 | `npm run db:backup` | Sao lưu database |
+| `npm run db:moderator -- add <email>` | Cho một tài khoản quyền kiểm duyệt cộng đồng |
 
 ## Giấy phép
 

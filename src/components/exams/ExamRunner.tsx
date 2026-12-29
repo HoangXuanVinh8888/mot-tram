@@ -158,7 +158,7 @@ function Running({ slug, language, attemptId, mode, questions, passages, answers
           <h2 id="question-number" ref={heading} tabIndex={-1}>
             {t.question(index + 1, questions.length)}
             <span className="ml-2 text-base font-semibold text-muted">
-              {question.part} · {t.skill(question.skill)}
+              {question.part}, {t.skill(question.skill)}
             </span>
           </h2>
           {passage?.skill === 'listening' && (

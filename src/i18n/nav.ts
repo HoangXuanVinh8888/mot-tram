@@ -19,5 +19,6 @@ export const practiceText = {
     { href: '/choi', title: 'Chơi ghép từ', body: 'Ghép từ với nghĩa, tính giờ.' },
     { href: '/luyen-de', title: 'Luyện đề', body: 'Đề mô phỏng TOEIC, IELTS và HSK.' },
     { href: '/so-loi', title: 'Sổ lỗi', body: 'Xem lại những câu bạn từng sai.' },
+    { href: '/ghi-chu', title: 'Ghi chú', body: 'Ghi lại điều muốn nhớ, chỉ mình bạn đọc được.' },
   ],
 } as const

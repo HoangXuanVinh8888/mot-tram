@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { navText } from '@/i18n/nav'
 
-const PRACTICE = ['/luyen-tap', '/chup', '/nghe-chep', '/noi', '/viet', '/viet-chu-han', '/choi', '/luyen-de', '/so-loi']
+const PRACTICE = ['/luyen-tap', '/chup', '/nghe-chep', '/noi', '/viet', '/viet-chu-han', '/choi', '/luyen-de', '/so-loi', '/ghi-chu']
 const ITEMS = [
   { href: '/', label: navText.today, roots: ['/hoc', '/kiem-tra', '/bat-dau'] },
   { href: '/tu-vung', label: navText.words, roots: ['/tu-vung'] },

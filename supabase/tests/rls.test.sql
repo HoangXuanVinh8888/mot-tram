@@ -39,7 +39,7 @@ set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000a","role":"authenticated"}', true);
 select results_eq('select display_name from profiles', array['An'], 'A sees only their own profile');
 select results_eq('select code from languages order by position', array['en','zh'], 'A reads languages');
-select lives_ok($$ update profiles set display_name = 'An Mới', timezone = 'Asia/Shanghai' $$, 'A edits their name and timezone');
+select lives_ok($$ update profiles set display_name = 'An Mới' $$, 'A edits their name');
 select is((select display_name from profiles), 'An Mới', 'the edit is stored');
 select is_empty($$ update profiles set display_name = 'Hack' where id = '00000000-0000-0000-0000-00000000000b' returning id $$, 'A cannot edit B');
 select throws_ok($$ update profiles set id = '00000000-0000-0000-0000-00000000000b' $$, '42501', null, 'A cannot change id');
@@ -51,7 +51,7 @@ select throws_ok($$ update profiles set display_name = '' $$, '23514', null, 'em
 select throws_ok($$ update profiles set display_name = ' An' $$, '23514', null, 'untrimmed name rejected');
 select throws_ok($$ update profiles set display_name = repeat('x', 51) $$, '23514', null, '51 characters rejected');
 select lives_ok($$ update profiles set display_name = repeat('学', 50) $$, '50 characters accepted, counted as characters');
-select throws_ok($$ update profiles set timezone = 'Mars/Base' $$, '23514', null, 'unknown timezone rejected');
+select throws_ok($$ update profiles set timezone = 'Mars/Base' $$, '42501', null, 'nobody sets their own time zone');
 reset role;
 
 select is((select display_name from profiles where id = '00000000-0000-0000-0000-00000000000b'), 'Bình', 'B is unchanged');

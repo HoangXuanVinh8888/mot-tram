@@ -14,7 +14,7 @@ export const examText = {
   emptyTitle: 'Chưa có đề nào',
   emptyBody: 'Đề thi không đi kèm mã nguồn công khai. Đặt file đề vào content/private/exams rồi chạy npm run db:seed. Trong lúc chờ, bạn có thể luyện từ vựng.',
   emptyLink: 'Đi tới phần luyện tập',
-  meta: (minutes: number, questions: number) => `${minutes} phút · ${questions} câu`,
+  meta: (minutes: number, questions: number) => `${minutes} phút, ${questions} câu`,
   best: (text: string) => `Ước tính tốt nhất: ${text}`,
   noResult: 'Bạn chưa làm đề này.',
   inProgress: 'Đang làm dở',
@@ -35,7 +35,7 @@ export const examText = {
   practiceModeHint: 'Không tính giờ, nghe bao nhiêu lần cũng được.',
   start: 'Bắt đầu',
   history: 'Các lượt đã làm',
-  historyItem: (date: string, correct: number, total: number, mode: string) => `${date} · đúng ${correct}/${total} · ${mode}`,
+  historyItem: (date: string, correct: number, total: number, mode: string) => `${date}, đúng ${correct}/${total}, ${mode}`,
   back: 'Về danh sách đề',
 
   timeLeft: 'Còn lại',

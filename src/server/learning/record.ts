@@ -1,5 +1,5 @@
 import 'server-only'
-import type { LanguageCode } from '@/config/learning'
+import { LEARNING, type LanguageCode } from '@/config/learning'
 import { getAdmin } from '@/server/admin'
 import type { CurrentUser } from '@/server/auth/session'
 
@@ -25,25 +25,26 @@ export type Attempt = {
 
 /**
  * Stores an answer the server has already checked. Returns the points given: 0 when the same word was
- * already rewarded in the same activity today, and 0 when this session item was already answered.
+ * already rewarded in the same activity today, when the day's limit for the activity is reached, and
+ * when this session item was already answered.
  */
 export async function recordAttempt(user: CurrentUser, attempt: Attempt): Promise<{ points: number; duplicate: boolean }> {
   const db = getAdmin()
   const day = localDay(user.timezone)
   let points = attempt.correct ? attempt.points : 0
-  if (points > 0 && attempt.wordId) {
-    const { count, error } = await db
+  if (points > 0 && attempt.activity !== 'exam') {
+    const { data, error } = await db
       .from('attempts')
-      .select('id', { count: 'exact', head: true })
+      .select('points')
       .eq('user_id', user.id)
-      .eq('word_id', attempt.wordId)
       .eq('activity', attempt.activity)
       .eq('local_day', day)
       .gt('points', 0)
     if (error) throw error
-    if (count) points = 0
+    const earned = data.reduce((sum, row) => sum + (row.points as number), 0)
+    points = Math.max(0, Math.min(points, LEARNING.pointsPerActivityPerDay - earned))
   }
-  const { error } = await db.from('attempts').insert({
+  const row = {
     user_id: user.id,
     session_id: attempt.sessionId ?? null,
     item_index: attempt.itemIndex ?? null,
@@ -53,10 +54,15 @@ export async function recordAttempt(user: CurrentUser, attempt: Attempt): Promis
     word_id: attempt.wordId ?? null,
     correct: attempt.correct,
     rating: attempt.rating ?? null,
-    points,
     response_ms: attempt.responseMs === undefined ? null : Math.min(Math.max(Math.round(attempt.responseMs), 0), 600_000),
     local_day: day,
-  })
+  }
+  let { error } = await db.from('attempts').insert({ ...row, points })
+  // This word was already rewarded today: keep the answer, without points.
+  if (error?.code === '23505' && error.message.includes('attempts_rewarded_once')) {
+    points = 0
+    ;({ error } = await db.from('attempts').insert({ ...row, points }))
+  }
   if (error?.code === '23505') return { points: 0, duplicate: true }
   if (error) throw error
   return { points, duplicate: false }

@@ -44,6 +44,7 @@ select throws_ok('select * from placement_tests', '42501', null, 'placement stat
 select throws_ok($$ insert into attempts (user_id, language_code, activity, skill, correct, points, local_day) values (auth.uid(), 'en', 'x', 'x', true, 100, current_date) $$, '42501', null, 'nobody can give themselves points');
 select throws_ok($$ update user_languages set level = 'C2' $$, '42501', null, 'nobody can set their own level directly');
 select throws_ok($$ insert into review_cards (user_id, word_id, language_code, due, state, card) values (auth.uid(), '00000000-0000-0000-0002-000000000001', 'en', now(), 0, '{}') $$, '42501', null, 'schedules are written by the server');
+select throws_ok($$ update profiles set timezone = 'Pacific/Pago_Pago' $$, '42501', null, 'nobody moves their day to earn points twice');
 select throws_ok($$ select points_since(array[auth.uid()], now()) $$, '42501', null, 'totals are for the server');
 select throws_ok($$ insert into words (owner_id, language_code, term, meaning_vi) values ('00000000-0000-0000-0000-00000000000b', 'en', 'x', 'x') $$, '42501', null, 'A cannot add words as B');
 select throws_ok($$ insert into words (owner_id, language_code, term, meaning_vi) values (null, 'en', 'x', 'x') $$, null, null, 'A cannot add shared words');
@@ -84,7 +85,12 @@ select lives_ok($$ insert into messages (sender_id, recipient_id, body) values (
 select throws_ok($$ update messages set body = 'x' $$, '42501', null, 'messages cannot be rewritten');
 select lives_ok($$ insert into comments (post_id, author_id, body) values ('00000000-0000-0000-0006-000000000001', auth.uid(), 'hay') $$, 'a friend comments');
 select throws_ok('select questions from duels', '42501', null, 'duel answers are never readable');
-reset role; select pg_temp.act_as('c');
+reset role; insert into reactions (post_id, user_id) values ('00000000-0000-0000-0006-000000000002', '00000000-0000-0000-0000-00000000000a');
+create temp table seen as select id from messages; grant select on seen to authenticated;
+select pg_temp.act_as('c');
+select is((select count(*)::int from reactions), 1, 'C sees who likes a public post');
+select throws_ok($$ insert into reports (reporter_id, target_kind, target_id, reason) select auth.uid(), 'message', id, 'x' from seen $$, '42501', null, 'C cannot report a message C cannot see');
+select lives_ok($$ insert into reports (reporter_id, target_kind, target_id, reason) values (auth.uid(), 'post', '00000000-0000-0000-0006-000000000002', 'x') $$, 'C reports a visible post');
 select is_empty('select 1 from messages', 'C cannot read messages between A and B');
 select is_empty('select 1 from friendships', 'C cannot see who is friends');
 select is_empty('select 1 from comments', 'C cannot read comments on a post C cannot see');
@@ -108,11 +114,20 @@ select throws_ok($$ insert into posts (author_id, body) select auth.uid(), 'spam
 reset role;
 insert into reports (reporter_id, target_kind, target_id, reason) values ('00000000-0000-0000-0000-00000000000a', 'post', '00000000-0000-0000-0006-000000000002', 'spam');
 reset role; select pg_temp.act_as('c');
-select is_empty('select 1 from reports', 'others cannot read reports');
+select is_empty($$ select 1 from reports where reporter_id <> auth.uid() $$, 'others cannot read reports');
 reset role; insert into moderators values ('00000000-0000-0000-0000-00000000000c');
 reset role; select pg_temp.act_as('c');
-select isnt_empty('select 1 from reports', 'a moderator reads reports');
+select isnt_empty($$ select 1 from reports where reporter_id <> auth.uid() $$, 'a moderator reads reports');
+select is_empty($$ select 1 from posts where visibility = 'friends' $$, 'a moderator gets no friends-only posts through the API');
+insert into blocks (blocker_id, blocked_id) values (auth.uid(), '00000000-0000-0000-0000-00000000000a');
+select is_empty('select 1 from reactions', 'a like is hidden after a block');
 reset role;
+
+-- Points
+insert into attempts (user_id, language_code, activity, skill, word_id, correct, points, local_day) values ('00000000-0000-0000-0000-00000000000a', 'en', 'match', 'vocab', '00000000-0000-0000-0002-000000000001', true, 5, current_date);
+select throws_ok($$ insert into attempts (user_id, language_code, activity, skill, word_id, correct, points, local_day) values ('00000000-0000-0000-0000-00000000000a', 'en', 'match', 'vocab', '00000000-0000-0000-0002-000000000001', true, 5, current_date) $$, '23505', null, 'one word is rewarded once a day');
+insert into exam_attempts (user_id, exam_id) values ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0004-000000000001');
+select throws_ok($$ insert into exam_attempts (user_id, exam_id) values ('00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0004-000000000001') $$, '23505', null, 'one paper is open once');
 
 -- Every table is closed to guests, whatever is added later.
 select is_empty($$ select relname from pg_class where relnamespace = 'public'::regnamespace and relkind in ('r','p','v','m') and has_table_privilege('anon', oid, 'select, insert, update, delete') $$, 'guests can touch no table');

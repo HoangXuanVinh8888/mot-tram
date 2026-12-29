@@ -3,7 +3,7 @@ import type { LanguageCode } from '@/config/learning'
 import type { PromptMistake } from '@/modules/scripts/prompt'
 import { getSupabase, type CurrentUser } from '@/server/auth/session'
 
-export type NoteKind = 'writing' | 'script'
+export type NoteKind = 'note' | 'writing' | 'script'
 export type Note = { id: string; language: LanguageCode; title: string; prompt: string; body: string; updatedAt: string }
 
 export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i

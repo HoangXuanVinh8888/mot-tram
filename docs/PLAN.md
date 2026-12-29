@@ -1,6 +1,6 @@
 # Một Trạm: kế hoạch web học tiếng Anh và tiếng Trung cá nhân hóa
 
-Trạng thái: **đã chốt** (29/12/2026). Giai đoạn 0 đã xong. Đang làm giai đoạn 1 đến 4.
+Trạng thái: **đã chốt** (29/12/2026). Phần mềm của giai đoạn 0 đến 4 đã viết xong và qua kiểm thử tự động. Còn chờ dùng thật để đạt điều kiện "xong" của từng giai đoạn, và chờ người giỏi ngoại ngữ duyệt đề. Giai đoạn 5 (AI trả phí) và 6 chưa làm.
 
 **Những gì bạn đã chốt:**
 

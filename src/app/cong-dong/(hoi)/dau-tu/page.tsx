@@ -35,7 +35,7 @@ export default async function DuelsPage({ searchParams }: { searchParams: Promis
           <li key={duel.id}>
             <Link href={`/cong-dong/dau-tu/${duel.id}`} className={`${card} flex flex-wrap justify-between gap-2 hover:underline`}>
               <span className="font-semibold [overflow-wrap:anywhere]">
-                {t.duels.vs(duel.other || t.someone)} · {t.duels[duel.language]}
+                {t.duels.vs(duel.other || t.someone)}, {t.duels[duel.language]}
               </span>
               <span className={duel.status === 'yourTurn' ? 'font-bold' : ''}>{t.duels[duel.status]}</span>
             </Link>

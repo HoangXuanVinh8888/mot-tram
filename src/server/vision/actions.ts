@@ -75,9 +75,10 @@ async function saveWord(
     .eq('language_code', word.language)
     // Same word whatever the capitals. `%` and `_` are letters here, not wildcards.
     .ilike('term', word.term.replace(/[\\%_]/g, '\\$&'))
-    .limit(1)
+    .limit(20)
   if (found.error) throw found.error
-  let row = found.data[0] as { id: string; term: string; reading: string } | undefined
+  // The API also reads `*` as a wildcard, so compare once more.
+  let row = (found.data as { id: string; term: string; reading: string }[]).find((one) => one.term.toLowerCase() === word.term.toLowerCase())
   const existed = Boolean(row)
   if (!row) {
     const made = await supabase

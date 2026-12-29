@@ -89,7 +89,7 @@ test.describe('vocabulary', () => {
     await look(page, 'tim')
 
     await page.goto(`/tu-vung?chu-de=${encodeURIComponent(`thử ${tag}`)}`)
-    await expect(page.locator('main:has(h1)')).toContainText('2 mới · 0 đang học · 0 đã thuộc')
+    await expect(page.locator('main:has(h1)')).toContainText('2 mới, 0 đang học, 0 đã thuộc')
     await look(page, 'tu-vung')
     await page.getByRole('link', { name: new RegExp(`Chào hỏi ${tag}`) }).click()
     await expect(page.getByRole('button', { name: 'Nghe 你好' })).toBeVisible()
@@ -135,7 +135,7 @@ test.describe('vocabulary', () => {
     await expect(page.locator('main:has(h1)')).toContainText('Đã lưu 2 từ.')
 
     await page.goto(deckUrl)
-    await expect(page.locator('main:has(h1)')).toContainText('3 mới · 0 đang học · 0 đã thuộc')
+    await expect(page.locator('main:has(h1)')).toContainText('3 mới, 0 đang học, 0 đã thuộc')
     await look(page, 'bo-cua-toi')
     const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'Tải file CSV' }).click()])
     const csv = await readFile(await download.path(), 'utf8')
@@ -164,14 +164,14 @@ test.describe('vocabulary', () => {
     await look(page, 'tien-do-trong')
 
     await query(`insert into attempts (user_id, language_code, activity, skill, word_id, correct, points, response_ms, local_day)
-        select ${userOf(email)}, 'zh', 'choice', 'tone', w.id, n <= 3, case when n <= 3 then 5 else 0 end, 9000, (now() at time zone 'Asia/Ho_Chi_Minh')::date
+        select ${userOf(email)}, 'zh', 'choice' || n, 'tone', w.id, n <= 3, case when n <= 3 then 5 else 0 end, 9000, (now() at time zone 'Asia/Ho_Chi_Minh')::date
         from generate_series(1, 10) n, words w where w.key = 'test:${tag}:1';
       insert into review_cards (user_id, word_id, language_code, due, state, card)
         select ${userOf(email)}, id, 'zh', now() + interval '2 days', case right(key, 1) when '1' then 2 else 1 end, '{}' from words where key like 'test:${tag}:%';`)
     await page.reload()
     const main = page.locator('main:has(h1)')
     await expect(main).toContainText('1/4 ngày.')
-    await expect(main).toContainText('2 phút · 15 điểm')
+    await expect(main).toContainText('2 phút, 15 điểm')
     await expect(main).toContainText('Hiện có 1 từ đã thuộc, 1 từ đang học.')
     await expect(main).toContainText('Cần luyện thêm: Thanh điệu (Tiếng Trung), 30% (3/10)')
     await expect(main).toContainText('谢谢')

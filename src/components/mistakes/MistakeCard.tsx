@@ -66,7 +66,7 @@ export function MistakeCard({ item }: { item: MistakeItem }) {
   return (
     <li className="flex flex-col gap-3 border-b-[3px] border-ink py-4">
       <p className="text-sm text-muted">
-        {t.languages[item.language]} · {t.sources[item.source]} · {t.times(item.times)}
+        {t.languages[item.language]}, {t.sources[item.source]}, {t.times(item.times)}
         {resolved && <strong className="ml-2 text-ink">✓ {t.resolved}</strong>}
       </p>
       <p className="text-lg font-semibold">{item.prompt}</p>

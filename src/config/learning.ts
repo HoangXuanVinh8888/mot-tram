@@ -33,4 +33,6 @@ export const LEARNING = {
   /** In the first sessions, suggest another level outside this range. */
   levelCheck: { sessions: 3, up: 0.85, down: 0.5 },
   points: { easy: 2, normal: 5, hard: 10 },
+  /** Most points one kind of exercise gives in a day. Exams are left out: only the first try of a paper counts. */
+  pointsPerActivityPerDay: 500,
 } as const

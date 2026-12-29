@@ -85,7 +85,7 @@ export default async function ResultPage({ params }: { params: Promise<{ slug: s
                 </div>
               )}
               <p className="font-bold">
-                {t.question(index + 1, questions.length)} · {correct ? t.markRight : given ? t.markWrong : t.markBlank}
+                {t.question(index + 1, questions.length)}, {correct ? t.markRight : given ? t.markWrong : t.markBlank}
               </p>
               <p className="text-lg font-semibold">{question.prompt}</p>
               <p>

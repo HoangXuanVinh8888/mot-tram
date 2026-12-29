@@ -8,9 +8,9 @@ import { isLanguage } from './languages'
 export type NoteInput = { kind: NoteKind; id?: string; language: string; title: string; prompt: string; body: string }
 export type Saved = { ok: true; id: string } | { ok: false; reason: 'invalid' | 'tooFast' | 'gone' | 'failed' }
 
-const isKind = (value: unknown): value is NoteKind => value === 'writing' || value === 'script'
+const isKind = (value: unknown): value is NoteKind => value === 'note' || value === 'writing' || value === 'script'
 const text = (value: unknown, max: number) => (typeof value === 'string' && value.length <= max ? value : null)
-const PATH: Record<NoteKind, string> = { writing: '/viet', script: '/noi/kich-ban' }
+const PATH: Record<NoteKind, string> = { note: '/ghi-chu', writing: '/viet', script: '/noi/kich-ban' }
 
 export async function saveNote(input: NoteInput): Promise<Saved> {
   const user = await requireUser()

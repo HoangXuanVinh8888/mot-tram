@@ -19,7 +19,7 @@ test('sign up, confirm, rename, sign out, sign in again', async ({ page }) => {
   await submit(page, 'ma').click()
   await expect(page).toHaveURL(HOME)
   await page.goto('/tai-khoan')
-  await expect(page.locator('main')).toContainText(email)
+  await expect(page.locator('main:has(h1)')).toContainText(email)
   await expect(page.locator('[name="displayName"]')).toHaveValue('An Nguyễn')
 
   const name = '学😀'.repeat(25)

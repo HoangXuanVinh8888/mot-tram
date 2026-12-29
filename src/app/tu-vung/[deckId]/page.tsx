@@ -40,7 +40,7 @@ export default async function DeckDetailPage({ params, searchParams }: Props) {
         <LanguageMark language={deck.language} />
         <span className="min-w-0">{deck.title}</span>
       </h1>
-      <p className="font-semibold">{[t.languages[deck.language], deck.level, deck.topic, t.wordCount(deck.words.length)].filter(Boolean).join(' · ')}</p>
+      <p className="font-semibold">{[t.languages[deck.language], deck.level, deck.topic, t.wordCount(deck.words.length)].filter(Boolean).join(', ')}</p>
       <p className="text-muted">{t.counts(counts)}</p>
       {deck.description && <p className="mt-2 [overflow-wrap:anywhere]">{deck.description}</p>}
 

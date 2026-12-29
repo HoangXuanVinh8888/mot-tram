@@ -13,7 +13,8 @@ import { CopyForAi } from './CopyForAi'
 type Fields = { title: string; prompt: string; body: string }
 
 export type EditorProps = {
-  kind: 'writing' | 'script'
+  /** A plain note has no word count and no request for a chatbot. */
+  kind: 'note' | 'writing' | 'script'
   language: 'en' | 'zh'
   level: string
   /** Keeps one person's drafts apart from another's on a shared device. */
@@ -31,7 +32,7 @@ export type EditorProps = {
   starters?: readonly string[]
   phrases?: readonly (readonly [string, string])[]
   checklist?: readonly string[]
-  mistakes: PromptMistake[]
+  mistakes?: PromptMistake[]
 }
 
 export function NoteEditor(props: EditorProps) {
@@ -61,7 +62,7 @@ function writeDraft(key: string, fields: Fields | null) {
 }
 
 function Editor(props: EditorProps) {
-  const { kind, language, level, id, initial, listPath, labels, mistakes } = props
+  const { kind, language, level, id, initial, listPath, labels, mistakes = [] } = props
   const key = `mot-tram:draft:${props.userId}:${kind}:${id ?? `new-${language}-${props.slot ?? ''}`}`
   const router = useRouter()
   const online = useOnline()
@@ -118,7 +119,7 @@ function Editor(props: EditorProps) {
     }
   }
 
-  const foreign = language === 'en' ? 'en' : 'zh-Hans'
+  const foreign = kind === 'note' ? undefined : language === 'en' ? 'en' : 'zh-Hans'
   const length = writingLength(fields.body, language)
   const chip = 'min-h-11 rounded border-[3px] border-ink bg-white px-3 py-1 text-left cursor-pointer hover:bg-ink hover:text-white'
 
@@ -205,7 +206,8 @@ function Editor(props: EditorProps) {
             aria-describedby="note-count"
           />
           <p id="note-count" className="text-sm text-muted">
-            {language === 'en' ? t.words(length) : t.characters(length)}. {t.draftNote}
+            {kind !== 'note' && `${language === 'en' ? t.words(length) : t.characters(length)}. `}
+            {t.draftNote}
           </p>
         </div>
 
@@ -231,9 +233,11 @@ function Editor(props: EditorProps) {
         </fieldset>
       )}
 
-      <CopyForAi
-        build={() => buildAiRequest({ kind, language, level, title: fields.title, task: fields.prompt, text: fields.body, mistakes })}
-      />
+      {kind !== 'note' && (
+        <CopyForAi
+          build={() => buildAiRequest({ kind, language, level, title: fields.title, task: fields.prompt, text: fields.body, mistakes })}
+        />
+      )}
 
       {id &&
         (confirming ? (

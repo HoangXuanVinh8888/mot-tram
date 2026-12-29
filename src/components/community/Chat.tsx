@@ -119,7 +119,7 @@ export function Chat({ other, name, initial, more, canSend, timezone }: Props) {
         {messages.map((m) => (
           <li key={m.id} className={`max-w-[85%] rounded border-[3px] border-ink px-3 py-1 ${m.mine ? 'self-end bg-ground' : 'self-start'}`}>
             <p className="text-sm text-muted [overflow-wrap:anywhere]">
-              <span className="font-semibold text-ink">{m.mine ? t.chat.me : name}</span> · {formatWhen(m.createdAt, timezone)}
+              <span className="font-semibold text-ink">{m.mine ? t.chat.me : name}</span>, {formatWhen(m.createdAt, timezone)}
             </p>
             <p className={userText}>{m.body}</p>
             {!m.mine && <ReportButton kind="message" targetId={m.id} max={COMMUNITY.reasonMax} />}

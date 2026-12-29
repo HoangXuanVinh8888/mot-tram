@@ -27,7 +27,7 @@ export default async function DuelPage({ params }: { params: Promise<{ id: strin
       ) : (
         <>
           <h1 className="mb-4 [overflow-wrap:anywhere]">
-            {t.duels.vs(name)} · {t.duels[duel.language]}
+            {t.duels.vs(name)}, {t.duels[duel.language]}
           </h1>
           {duel.status === 'yourTurn' && <DuelPlay id={duel.id} language={duel.language} started={duel.started} />}
           {duel.status === 'waiting' && <p role="status">{t.duels.waitingBody}</p>}
