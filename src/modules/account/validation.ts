@@ -5,7 +5,8 @@ export type Validation<T> = { ok: true; value: T } | { ok: false; errors: Partia
 
 type Errors = Partial<Record<string, FieldErrorCode>>
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/
+/** Matches what Supabase accepts. Anything looser would be refused there, after we said the mail was sent. */
+const EMAIL_PATTERN = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/
 const CONTROL_PATTERN = /\p{Cc}/u
 const WHITESPACE_RUN = /\s+/g
 
@@ -68,15 +69,14 @@ function finish<T>(errors: Errors, value: T): Validation<T> {
   return Object.keys(errors).length === 0 ? { ok: true, value } : { ok: false, errors }
 }
 
-export function validateSignUp(input: { displayName: string; email: string; password: string }) {
+export function validateSignUp(input: { displayName: string; email: string }) {
   const displayName = normalizeDisplayName(input.displayName)
   const email = normalizeEmail(input.email)
   const errors = collectErrors([
     ['displayName', checkDisplayName(displayName)],
     ['email', checkEmail(email)],
-    ['password', checkPassword(input.password)],
   ])
-  return finish(errors, { displayName, email, password: input.password })
+  return finish(errors, { displayName, email })
 }
 
 export function validateSignIn(input: { email: string; password: string }) {

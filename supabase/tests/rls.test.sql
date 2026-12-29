@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(25);
+select plan(29);
 
 insert into auth.users (id, email, raw_user_meta_data) values
   ('00000000-0000-0000-0000-00000000000a', 'a@test.local', '{"display_name":"  An  "}'),
@@ -21,6 +21,12 @@ create table public.future_table (id int);
 select ok(not has_table_privilege('authenticated', 'public.future_table', 'select'), 'new tables start closed for signed-in users');
 select ok(not has_table_privilege('anon', 'public.future_table', 'select'), 'new tables start closed for guests');
 drop table public.future_table;
+create function public.future_function() returns int language sql as 'select 1';
+select ok(not has_function_privilege('authenticated', 'public.future_function()', 'execute'), 'new functions start closed for signed-in users');
+select ok(not has_function_privilege('anon', 'public.future_function()', 'execute'), 'new functions start closed for guests');
+drop function public.future_function();
+select is_empty($$ select p.oid::regprocedure from pg_proc p where pronamespace = 'public'::regnamespace and has_function_privilege('anon', p.oid, 'execute') $$, 'guests can call no function');
+select is_empty($$ select p.oid::regprocedure from pg_proc p where pronamespace = 'public'::regnamespace and prosecdef and has_function_privilege('authenticated', p.oid, 'execute') $$, 'signed-in users can call no security definer function');
 
 -- Guest
 set local role anon;

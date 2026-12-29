@@ -40,7 +40,7 @@ const parseEnv = (file) =>
     ? Object.fromEntries(
         readFileSync(file, 'utf8')
           .split(/\r?\n/)
-          .map((line) => line.match(/^([A-Z_]+)=(.*)$/))
+          .map((line) => line.match(/^([A-Za-z0-9_]+)=(.*)$/))
           .filter(Boolean)
           .map((match) => [match[1], match[2]]),
       )
@@ -60,14 +60,19 @@ function ensureEnv() {
   }
   const { JWT_SECRET } = parseEnv(localEnv)
   const current = parseEnv(appEnv)
-  const next = {
-    ...current,
+  const managed = {
     SUPABASE_URL: 'http://127.0.0.1:54321',
     SUPABASE_PUBLISHABLE_KEY: current.SUPABASE_PUBLISHABLE_KEY || signGuestToken(JWT_SECRET),
     APP_ORIGIN: current.APP_ORIGIN || 'http://localhost:3000',
   }
-  writeFileSync(appEnv, Object.entries(next).map(([name, value]) => `${name}=${value}\n`).join(''))
-  process.env.APP_ORIGIN = next.APP_ORIGIN
+  // Only these three lines are ours; comments and other variables stay as they are.
+  const lines = existsSync(appEnv) ? readFileSync(appEnv, 'utf8').trimEnd().split(/\r?\n/).filter((line, i) => line || i) : []
+  for (const [name, value] of Object.entries(managed)) {
+    const at = lines.findIndex((line) => line.startsWith(`${name}=`))
+    lines.splice(at < 0 ? lines.length : at, at < 0 ? 0 : 1, `${name}=${value}`)
+  }
+  writeFileSync(appEnv, `${lines.join('\n')}\n`)
+  process.env.APP_ORIGIN = managed.APP_ORIGIN
 }
 
 function assertLoopbackOnly() {

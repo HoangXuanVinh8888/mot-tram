@@ -1,5 +1,6 @@
 'use server'
 
+import { randomBytes } from 'node:crypto'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import type { FormErrorCode, FormState } from '@/modules/account/form-state'
@@ -10,7 +11,7 @@ import {
   validateSignIn,
   validateSignUp,
 } from '@/modules/account/validation'
-import { isUnavailable, toFormError } from './errors'
+import { isBadEmail, isUnavailable, toFormError } from './errors'
 import { canSetNewPassword, getSupabase, getUser } from './session'
 
 function text(data: FormData, name: string): string {
@@ -43,20 +44,25 @@ const succeeded = (values: FormState['values'] = {}): FormState => ({
  */
 function sent(email: string, error: Parameters<typeof isUnavailable>[0] | null, values: FormState['values']): FormState {
   if (error && isUnavailable(error)) return failed(values, 'unavailable')
+  if (error && isBadEmail(error)) return invalid(values, { email: 'invalid' })
   if (error) console.error('auth email not sent:', error.code ?? error.name)
   return succeeded({ email })
 }
 
+/**
+ * No password is asked here. Supabase keeps the first password given for an unconfirmed address, so a
+ * stranger could register someone else's email and wait for the owner to confirm it. The password is
+ * chosen in confirmLink(), by whoever can read the mailbox.
+ */
 export async function signUp(_previous: FormState, data: FormData): Promise<FormState> {
-  const input = { displayName: text(data, 'displayName'), email: text(data, 'email'), password: text(data, 'password') }
-  const values = { displayName: input.displayName, email: input.email }
-  const result = validateSignUp(input)
+  const values = { displayName: text(data, 'displayName'), email: text(data, 'email') }
+  const result = validateSignUp(values)
   if (!result.ok) return invalid(values, result.errors)
 
   const supabase = await getSupabase()
   const { error } = await supabase.auth.signUp({
     email: result.value.email,
-    password: result.value.password,
+    password: randomBytes(32).toString('base64url'),
     options: { data: { display_name: result.value.displayName } },
   })
   return sent(result.value.email, error, values)
@@ -100,10 +106,22 @@ export async function confirmLink(_previous: FormState, data: FormData): Promise
   const type = text(data, 'loai')
   if (!tokenHash || (type !== 'email' && type !== 'recovery')) return failed({}, 'link_invalid')
 
+  const password = text(data, 'password')
+  if (type === 'email') {
+    // A stranger's link must not swap the account of someone who is already signed in.
+    if (await getUser()) redirect('/tai-khoan')
+    const result = validateNewPassword({ password, confirmation: password })
+    if (!result.ok) return invalid({}, result.errors)
+  }
+
   const supabase = await getSupabase()
   const { error } = await supabase.auth.verifyOtp({ type, token_hash: tokenHash })
   if (error) return failed({}, isUnavailable(error) ? 'unavailable' : 'link_invalid')
-  redirect(type === 'recovery' ? '/dat-lai-mat-khau' : '/tai-khoan')
+  if (type === 'recovery') redirect('/dat-lai-mat-khau')
+
+  const update = await supabase.auth.updateUser({ password })
+  // The link is used up by now, but this session may still choose a password on that page.
+  redirect(update.error ? '/dat-lai-mat-khau' : '/tai-khoan')
 }
 
 export async function updatePassword(_previous: FormState, data: FormData): Promise<FormState> {

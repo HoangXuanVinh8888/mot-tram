@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
+import { redirect } from 'next/navigation'
 import { BadLink, type LinkType } from '@/components/forms/BadLink'
 import { ConfirmForm } from '@/components/forms/ConfirmForm'
 import { Column } from '@/components/ui/PageShell'
 import { vi } from '@/i18n/vi'
+import { getUser } from '@/server/auth/session'
 
 type Props = { searchParams: Promise<{ loai?: string | string[]; ma?: string | string[] }> }
 
@@ -17,6 +19,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 export default async function ConfirmPage({ searchParams }: Props) {
   const { loai, ma } = await searchParams
   const type = linkType(loai)
+  if (type === 'email' && (await getUser())) redirect('/tai-khoan')
   return (
     <Column>
       {type && typeof ma === 'string' && ma ? <ConfirmForm type={type} token={ma} /> : <BadLink type={type} />}

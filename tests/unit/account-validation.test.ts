@@ -9,7 +9,7 @@ import {
   validateSignUp,
 } from '@/modules/account/validation'
 
-const good = { displayName: 'An', email: 'an@vidu.vn', password: 'matkhau123' }
+const good = { displayName: 'An', email: 'an@vidu.vn' }
 
 describe('normalize', () => {
   test('display name: trims, collapses inner spaces, composes Vietnamese marks', () => {
@@ -24,27 +24,12 @@ describe('validateSignUp', () => {
     expect(validateSignUp({ ...good, displayName: '  An ', email: ' AN@vidu.vn' })).toEqual({ ok: true, value: good })
   })
   test('reports every wrong field at once', () => {
-    expect(validateSignUp({ displayName: ' ', email: '', password: '' })).toEqual({
+    expect(validateSignUp({ displayName: ' ', email: '' })).toEqual({
       ok: false,
-      errors: { displayName: 'required', email: 'required', password: 'required' },
+      errors: { displayName: 'required', email: 'required' },
     })
   })
-  test('never trims the password', () => {
-    const result = validateSignUp({ ...good, password: '  matkhau  ' })
-    expect(result).toEqual({ ok: true, value: { ...good, password: '  matkhau  ' } })
-  })
-  test.each([
-    ['1234567', 'too_short'],
-    ['a'.repeat(73), 'too_long'],
-    ['ệ'.repeat(25), 'too_long'], // 75 bytes
-  ])('password %s', (password, code) => {
-    expect(validateSignUp({ ...good, password })).toEqual({ ok: false, errors: { password: code } })
-  })
-  test('password limits are inclusive', () => {
-    expect(validateSignUp({ ...good, password: '12345678' }).ok).toBe(true)
-    expect(validateSignUp({ ...good, password: 'a'.repeat(72) }).ok).toBe(true)
-  })
-  test.each(['an', 'an@', '@vidu.vn', 'an@vidu', 'a n@vidu.vn', 'an@@vidu.vn', 'an@vidu..vn', 'an@.vn'])(
+  test.each(['an', 'an@', '@vidu.vn', 'an@vidu', 'a n@vidu.vn', 'an@@vidu.vn', 'an@vidu..vn', 'an@.vn', 'nguyễn@vidu.vn', 'a(b@vidu.vn', 'a,b@vidu.vn', 'a..b@vidu.vn', '.a@vidu.vn', 'an@vidụ.vn'])(
     'rejects email %s',
     (email) => expect(validateSignUp({ ...good, email })).toEqual({ ok: false, errors: { email: 'invalid' } }),
   )
@@ -78,6 +63,20 @@ describe('other forms', () => {
   test('email only', () => {
     expect(validateEmailOnly({ email: ' An@vidu.vn' })).toEqual({ ok: true, value: { email: 'an@vidu.vn' } })
     expect(validateEmailOnly({ email: 'x' })).toEqual({ ok: false, errors: { email: 'invalid' } })
+  })
+  test('never trims the password', () => {
+    const password = '  matkhau  '
+    expect(validateNewPassword({ password, confirmation: password })).toEqual({ ok: true, value: { password } })
+  })
+  test.each([
+    ['1234567', 'too_short'],
+    ['a'.repeat(73), 'too_long'],
+    ['ệ'.repeat(25), 'too_long'], // 75 bytes
+  ])('password %s', (password, code) => {
+    expect(validateNewPassword({ password, confirmation: password })).toEqual({ ok: false, errors: { password: code } })
+  })
+  test.each(['12345678', 'a'.repeat(72)])('password limits are inclusive', (password) => {
+    expect(validateNewPassword({ password, confirmation: password }).ok).toBe(true)
   })
   test('new password must match its confirmation', () => {
     expect(validateNewPassword({ password: 'matkhau123', confirmation: 'matkhau123' })).toEqual({

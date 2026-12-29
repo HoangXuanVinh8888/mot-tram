@@ -7,7 +7,7 @@ import { LinkExpired } from './LinkExpired'
 import { FormAlerts, SubmitButton } from './parts'
 import { useAccountForm } from './useAccountForm'
 
-export function NewPasswordForm() {
+export function NewPasswordForm({ email }: { email: string }) {
   const { state, pending, online, formProps } = useAccountForm(updatePassword)
   if (state.formError === 'link_invalid' || state.formError === 'session_expired') return <LinkExpired />
 
@@ -15,7 +15,7 @@ export function NewPasswordForm() {
     <div className="flex flex-col gap-4">
       <div>
         <h1>{vi.reset.title}</h1>
-        <p className="text-muted">{vi.reset.lead}</p>
+        <p className="text-muted [overflow-wrap:anywhere]">{vi.reset.lead(email)}</p>
       </div>
       <form {...formProps}>
         <FormAlerts error={state.formError} online={online} />

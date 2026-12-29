@@ -48,7 +48,7 @@ try {
     exitCode = 1
   } else {
     git(['add', '-A'], tree)
-    const files = git(['diff', '--cached', '--name-only', '-z'], tree).split('\0').filter(Boolean)
+    const files = git(['diff', '--cached', '--no-renames', '--name-only', '-z'], tree).split('\0').filter(Boolean)
     const outside = files.filter((file) => !ALLOWED.some((dir) => file.startsWith(dir)))
     if (outside.length > 0) {
       console.error(`Từ chối: sửa file ngoài vùng cho phép: ${outside.join(', ')}`)
@@ -57,7 +57,7 @@ try {
       console.error('Không có thay đổi nào.')
       exitCode = 1
     } else {
-      git(['apply', '--whitespace=nowarn', '-'], root, git(['diff', '--cached', '--binary'], tree))
+      git(['apply', '--whitespace=nowarn', '-'], root, git(['diff', '--cached', '--no-renames', '--binary'], tree))
       console.log(`Đã chép về: ${files.join(', ')}. Cần chạy kiểm thử và đọc lại trước khi commit.`)
     }
   }

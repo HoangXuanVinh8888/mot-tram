@@ -2,7 +2,6 @@ export type FieldErrorCode = 'required' | 'invalid' | 'too_short' | 'too_long' |
 
 export type FormErrorCode =
   | 'invalid_credentials'
-  | 'email_not_confirmed'
   | 'link_invalid'
   | 'session_expired'
   | 'same_password'

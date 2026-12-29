@@ -12,7 +12,9 @@ const PATTERNS = {
   JWT: /\beyJ[A-Za-z0-9_-]{15,}\.eyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{10,}/,
   'private key': /-----BEGIN [A-Z ]*PRIVATE KEY-----/,
   'API key': /\b(sk-ant-|sk-proj-|AIza|ghp_|github_pat_)[A-Za-z0-9_-]{16,}/,
-  'hard-coded secret': /\b[A-Z0-9_]*(SECRET|PASSWORD|TOKEN|SERVICE_ROLE)[A-Z0-9_]*\s*=\s*["']?[A-Za-z0-9+/_-]{16,}/,
+  // A name such as JWT_SECRET, "dbPassword" or token, then = or :, then a long value with a digit in it.
+  'hard-coded secret': /[\w-]*(secret|password|passwd|token|service_?role|api_?key)[\w-]*["']?\s*[:=]\s*["']?(?=[A-Za-z+/_-]*\d)[A-Za-z0-9+/_-]{16,}/i,
+  'password in a URL': /\b[a-z][a-z0-9+.-]*:\/\/[^\s:/@"'`$]+:[^\s/@"'`$]{8,}@/i,
 }
 
 const problems = []

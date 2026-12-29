@@ -40,13 +40,13 @@ export async function register(page: Page, email: string, name = 'An Nguyễn') 
   await page.goto('/dang-ky')
   await page.locator('[name="displayName"]').fill(name)
   await page.locator('[name="email"]').fill(email)
-  await page.locator('[name="password"]').fill(PASSWORD)
-  await submit(page, 'password').click()
+  await submit(page, 'displayName').click()
   await expect(page.locator('main')).toContainText(email)
 }
 
 export async function confirm(page: Page, email: string) {
   await page.goto(await linkFromMail(email, 'email'))
+  await page.locator('[name="password"]').fill(PASSWORD)
   await submit(page, 'ma').click()
   await expect(page).toHaveURL(/\/tai-khoan$/)
 }

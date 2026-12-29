@@ -35,7 +35,6 @@ const fieldErrors = {
 
 const formErrors = {
   invalid_credentials: 'Email hoặc mật khẩu không đúng.',
-  email_not_confirmed: 'Email này chưa xác nhận. Mở thư đã gửi cho bạn, hoặc gửi lại thư.',
   link_invalid: 'Liên kết đã hết hạn hoặc đã dùng rồi.',
   session_expired: 'Phiên đã hết hạn. Đăng nhập lại để tiếp tục.',
   same_password: 'Mật khẩu mới trùng mật khẩu cũ. Chọn mật khẩu khác.',
@@ -73,12 +72,12 @@ export const vi = {
   },
   signUp: {
     title: 'Tạo tài khoản',
-    lead: 'Chỉ cần tên, email và mật khẩu.',
+    lead: 'Chỉ cần tên và email. Mật khẩu chọn sau, khi bạn mở thư xác nhận.',
     submit: 'Tạo tài khoản',
     haveAccount: 'Đã có tài khoản? Đăng nhập',
     checkTitle: 'Kiểm tra email',
     checkBody: (email: string) =>
-      `Mở thư gửi tới ${email} và bấm liên kết để xác nhận. Không thấy thì xem mục thư rác. Nếu email này đã có tài khoản, hãy đăng nhập.`,
+      `Mở thư gửi tới ${email} và bấm liên kết để chọn mật khẩu. Không thấy thì xem mục thư rác. Nếu email này đã có tài khoản, hãy đăng nhập.`,
     restart: 'Sai email? Nhập lại',
     goSignIn: 'Đến trang đăng nhập',
   },
@@ -106,8 +105,8 @@ export const vi = {
   confirm: {
     email: {
       title: 'Xác nhận email',
-      lead: 'Bấm nút bên dưới để hoàn tất đăng ký.',
-      submit: 'Xác nhận email',
+      lead: 'Chọn mật khẩu để hoàn tất đăng ký.',
+      submit: 'Hoàn tất đăng ký',
       badHelp: 'Nếu bạn đã xác nhận rồi thì cứ đăng nhập. Chưa thì nhập email để nhận liên kết mới.',
     },
     recovery: {
@@ -124,7 +123,7 @@ export const vi = {
   },
   reset: {
     title: 'Mật khẩu mới',
-    lead: 'Đổi xong, các thiết bị khác sẽ bị đăng xuất.',
+    lead: (email: string) => `Cho tài khoản ${email}. Đổi xong, các thiết bị khác sẽ bị đăng xuất.`,
     submit: 'Lưu mật khẩu mới',
     expiredTitle: 'Liên kết đã hết hạn',
     expiredBody: 'Trang này chỉ mở được trong ít phút sau khi bạn bấm liên kết trong thư.',

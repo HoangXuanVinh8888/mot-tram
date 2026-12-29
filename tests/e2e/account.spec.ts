@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { PASSWORD, confirm, linkFromMail, messagesFor, newEmail, register, signIn, submit } from './helpers'
 
@@ -11,6 +12,10 @@ test('sign up, confirm, rename, sign out, sign in again', async ({ page }) => {
   const link = await linkFromMail(email, 'email')
   await page.goto(link)
   await page.goto(link)
+  await page.locator('[name="password"]').fill('ngan')
+  await submit(page, 'ma').click()
+  await expect(page.locator('[name="password"]')).toHaveAttribute('aria-invalid', 'true')
+  await page.locator('[name="password"]').fill(PASSWORD)
   await submit(page, 'ma').click()
   await expect(page).toHaveURL(/\/tai-khoan$/)
   await expect(page.locator('main')).toContainText(email)
@@ -38,9 +43,14 @@ test('a used confirmation link explains itself', async ({ page, browser }) => {
   await confirm(page, email)
   const other = await browser.newPage()
   await other.goto(link)
+  await other.locator('[name="password"]').fill(PASSWORD)
   await submit(other, 'ma').click()
   await expect(other.locator(alert)).toBeVisible()
   await other.close()
+
+  // Someone already signed in goes to their own account, whoever sent the link.
+  await page.goto(link)
+  await expect(page).toHaveURL(/\/tai-khoan$/)
 })
 
 test('sign in: unconfirmed, wrong password, unknown address', async ({ page }) => {
@@ -133,13 +143,60 @@ test('a normal sign-in cannot open the new password form', async ({ page }) => {
   await expect(page.locator('main a[href="/quen-mat-khau"]')).toBeVisible()
 })
 
+test('the new password action refuses a normal session even when the form is already open', async ({ page, context }) => {
+  const email = newEmail()
+  await register(page, email)
+  await confirm(page, email)
+  await page.getByRole('button', { name: 'Đăng xuất' }).click()
+  await expect(page).toHaveURL(/\/dang-nhap$/)
+  await signIn(page, email)
+  await expect(page).toHaveURL(/\/tai-khoan$/)
+  const normal = await context.cookies()
+
+  await context.clearCookies()
+  await page.goto('/quen-mat-khau')
+  await page.locator('[name="email"]').fill(email)
+  await submit(page, 'email').click()
+  await expect(page.locator('main')).toContainText(email)
+  await page.goto(await linkFromMail(email, 'recovery'))
+  await submit(page, 'ma').click()
+  await expect(page.locator('main')).toContainText(email)
+  await context.clearCookies()
+  await context.addCookies(normal)
+  await page.locator('[name="password"]').fill('mat khau moi 2')
+  await page.locator('[name="confirmation"]').fill('mat khau moi 2')
+  await submit(page, 'confirmation').click()
+  await expect(page.locator('main a[href="/quen-mat-khau"]')).toBeVisible()
+  await context.clearCookies()
+  await signIn(page, email, PASSWORD)
+  await expect(page, 'the password did not change').toHaveURL(/\/tai-khoan$/)
+})
+
+test('a stranger who registered the address first is locked out once its owner confirms', async ({ page, browser }) => {
+  const email = newEmail()
+  const env = Object.fromEntries(readFileSync('.env.local', 'utf8').split(/\r?\n/).map((line) => line.split(/=(.*)/s).slice(0, 2)))
+  const early = await fetch(`${env.SUPABASE_URL}/auth/v1/signup`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', apikey: env.SUPABASE_PUBLISHABLE_KEY },
+    body: JSON.stringify({ email, password: 'mat khau ke la' }),
+  })
+  expect(early.ok).toBe(true)
+  await confirm(page, email)
+
+  const stranger = await browser.newPage()
+  await signIn(stranger, email, 'mat khau ke la')
+  await expect(stranger.locator(alert)).toBeVisible()
+  await signIn(stranger, email, PASSWORD)
+  await expect(stranger).toHaveURL(/\/tai-khoan$/)
+  await stranger.close()
+})
+
 test('pressing submit twice creates one account and one mail', async ({ page }) => {
   const email = newEmail()
   await page.goto('/dang-ky')
   await page.locator('[name="displayName"]').fill('An')
   await page.locator('[name="email"]').fill(email)
-  await page.locator('[name="password"]').fill(PASSWORD)
-  await submit(page, 'password').dblclick()
+  await submit(page, 'displayName').dblclick()
   await expect(page.locator('main')).toContainText(email)
   await linkFromMail(email, 'email')
   await page.waitForTimeout(1500)

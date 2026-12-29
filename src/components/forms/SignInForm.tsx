@@ -5,7 +5,6 @@ import { Field } from '@/components/ui/Field'
 import { vi } from '@/i18n/vi'
 import { signIn } from '@/server/auth/actions'
 import { FormAlerts, SubmitButton } from './parts'
-import { ResendForm } from './ResendForm'
 import { useAccountForm } from './useAccountForm'
 
 export function SignInForm() {
@@ -40,7 +39,6 @@ export function SignInForm() {
         />
         <SubmitButton label={vi.signIn.submit} pending={pending} online={online} />
       </form>
-      {state.formError === 'email_not_confirmed' && email && <ResendForm key={email} email={email} />}
       <div className="flex flex-wrap justify-between gap-x-4">
         <Link href="/quen-mat-khau" className="link">
           {vi.signIn.forgot}

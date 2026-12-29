@@ -27,11 +27,11 @@ A và B dùng chung migration nên chuyển sang B sau này không phải viết
 | Đường dẫn | Nội dung |
 |---|---|
 | `/` | Chuyển đến tài khoản nếu đã đăng nhập, chưa thì đến đăng nhập |
-| `/dang-ky` | Tên hiển thị, email, mật khẩu. Xong thì báo kiểm tra email |
+| `/dang-ky` | Tên hiển thị, email. Xong thì báo kiểm tra email |
 | `/dang-nhap` | Email, mật khẩu |
 | `/quen-mat-khau` | Nhập email để nhận liên kết |
 | `/dat-lai-mat-khau` | Đặt mật khẩu mới, chỉ vào được từ liên kết còn hạn |
-| `/xac-nhan` | Mở từ liên kết trong email, có nút xác nhận |
+| `/xac-nhan` | Mở từ liên kết trong email. Người mới chọn mật khẩu ở đây; người quên mật khẩu bấm nút để sang trang đặt lại |
 | `/giay-phep` | Giấy phép và mã nguồn |
 | `/tai-khoan` | Xem email, sửa tên hiển thị, đăng xuất |
 
@@ -39,6 +39,7 @@ Chân trang có liên kết "Mã nguồn". Khi chưa có kho công khai, liên k
 
 **Quy tắc:**
 - Mật khẩu từ 8 ký tự. Tên hiển thị từ 1 đến 50 ký tự, bỏ khoảng trắng hai đầu.
+- **Mật khẩu chỉ được chọn sau khi mở email** (đổi khi làm, 29/12/2026). Nếu hỏi lúc đăng ký, người lạ có thể đăng ký trước bằng email của bạn, chờ bạn xác nhận rồi vào bằng mật khẩu của họ.
 - Phải xác nhận email rồi mới đăng nhập được. Trên máy, email rơi vào hộp thư thử nghiệm, không gửi ra ngoài.
 - Đăng nhập sai chỉ báo "Email hoặc mật khẩu không đúng". Quên mật khẩu luôn trả lời giống nhau, để không lộ email nào đã đăng ký.
 - Liên kết hết hạn hoặc đã dùng: nói rõ và có nút gửi lại.

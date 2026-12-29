@@ -67,16 +67,6 @@ export function SignUpForm() {
           defaultValue={state.values.email}
           error={state.fieldErrors.email}
         />
-        <Field
-          name="password"
-          label={vi.fields.password}
-          type="password"
-          autoComplete="new-password"
-          required
-          minLength={8}
-          hint={vi.passwordHint}
-          error={state.fieldErrors.password}
-        />
         <SubmitButton label={vi.signUp.submit} pending={pending} online={online} />
       </form>
       <Link href="/dang-nhap" className="link self-start">

@@ -1,5 +1,6 @@
 'use client'
 
+import { Field } from '@/components/ui/Field'
 import { vi } from '@/i18n/vi'
 import { confirmLink } from '@/server/auth/actions'
 import { BadLink, type LinkType } from './BadLink'
@@ -22,6 +23,18 @@ export function ConfirmForm({ type, token }: { type: LinkType; token: string }) 
         <FormAlerts error={state.formError} online={online} />
         <input type="hidden" name="loai" value={type} />
         <input type="hidden" name="ma" value={token} />
+        {type === 'email' && (
+          <Field
+            name="password"
+            label={vi.fields.password}
+            type="password"
+            autoComplete="new-password"
+            required
+            minLength={8}
+            hint={vi.passwordHint}
+            error={state.fieldErrors.password}
+          />
+        )}
         <SubmitButton label={copy.submit} pending={pending} online={online} />
       </form>
     </div>

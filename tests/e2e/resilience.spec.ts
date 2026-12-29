@@ -1,14 +1,14 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 import { BROKEN_ORIGIN } from '../../playwright.config'
-import { PASSWORD, confirm, newEmail, register, submit } from './helpers'
+import { confirm, newEmail, register, submit } from './helpers'
 
 const PUBLIC_PAGES = ['/dang-ky', '/dang-nhap', '/quen-mat-khau', '/dat-lai-mat-khau', '/xac-nhan?loai=email&ma=x', '/xac-nhan', '/giay-phep', '/khong-co']
 
 test('every field error appears and focus goes to the first one', async ({ page }) => {
   await page.goto('/dang-ky')
-  await submit(page, 'password').click()
-  for (const name of ['displayName', 'email', 'password']) {
+  await submit(page, 'displayName').click()
+  for (const name of ['displayName', 'email']) {
     await expect(page.locator(`[name="${name}"]`)).toHaveAttribute('aria-invalid', 'true')
   }
   await expect(page.locator('[name="displayName"]')).toBeFocused()
@@ -28,8 +28,7 @@ test('database unreachable: says so and keeps the text', async ({ page }) => {
   await page.goto(`${BROKEN_ORIGIN}/dang-ky`)
   await page.locator('[name="displayName"]').fill('An')
   await page.locator('[name="email"]').fill('an@vidu.vn')
-  await page.locator('[name="password"]').fill(PASSWORD)
-  await submit(page, 'password').click()
+  await submit(page, 'displayName').click()
   await expect(page.locator('main [role="alert"]')).toBeVisible({ timeout: 20_000 })
   await expect(page.locator('[name="displayName"]')).toHaveValue('An')
   await expect(page.locator('[name="email"]')).toHaveValue('an@vidu.vn')
