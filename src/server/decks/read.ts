@@ -7,6 +7,8 @@ import { chunks, fetchAll, isUuid } from './all'
 
 export type DeckInfo = {
   id: string
+  /** Only shared decks have one. It picks the deck's picture. */
+  slug: string | null
   owned: boolean
   language: LanguageCode
   title: string
@@ -28,10 +30,10 @@ export type WordRow = {
   emoji: string
 }
 
-const DECK_COLUMNS = 'id, owner_id, language_code, title, description, level, topic'
+const DECK_COLUMNS = 'id, slug, owner_id, language_code, title, description, level, topic'
 export const WORD_COLUMNS = 'id, owner_id, language_code, term, reading, meaning_vi, example, example_reading, example_vi, emoji'
 
-type DeckRecord = { id: string; owner_id: string | null; language_code: string; title: string; description: string; level: string; topic: string }
+type DeckRecord = { id: string; slug: string | null; owner_id: string | null; language_code: string; title: string; description: string; level: string; topic: string }
 type WordRecord = {
   id: string
   owner_id: string | null
@@ -47,6 +49,7 @@ type WordRecord = {
 
 const toDeck = (row: DeckRecord): DeckInfo => ({
   id: row.id,
+  slug: row.slug,
   owned: row.owner_id !== null,
   language: row.language_code as LanguageCode,
   title: row.title,

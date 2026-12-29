@@ -58,7 +58,9 @@
   :root {
     color-scheme: light;
   }
-  :root[data-theme="dark"] {
+  /* `.night` is a panel that keeps the dark tokens on either theme: the lab at the top of the landing and home pages. */
+  :root[data-theme="dark"],
+  .night {
     color-scheme: dark;
     --color-canvas: #0f1526;
     --color-surface: #182136;
@@ -518,6 +520,175 @@
   }
 }
 
+/*
+ * The lab: one dark panel per page where a session is shown as a small reaction. Use with `.night`.
+ * Its glow and bubbles are decoration; everything inside still uses tokens.
+ */
+.lab {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 28px;
+  background:
+    radial-gradient(34rem 22rem at 88% 8%, rgb(255 122 26 / 0.3), transparent 62%),
+    radial-gradient(30rem 20rem at 0% 100%, rgb(31 111 229 / 0.34), transparent 60%),
+    radial-gradient(18rem 14rem at 62% 110%, rgb(31 174 106 / 0.22), transparent 65%),
+    #131b33;
+  color: var(--color-ink);
+  box-shadow: 0 24px 48px -28px rgb(15 21 38 / 0.55);
+}
+/* Letters and characters rising out of the flask. Without motion they rest where they are placed. */
+.lab-bubble {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0.85;
+  animation: rise var(--rise, 7s) ease-in infinite backwards;
+  animation-delay: var(--wait, 0s);
+}
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translateY(2.5em) scale(0.5);
+  }
+  18% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6em) translateX(var(--drift, 0em)) scale(1.05);
+  }
+}
+.lab-ring {
+  border: 2px solid rgb(255 200 61 / 0.7);
+  border-radius: 999px;
+  opacity: 0;
+  animation: ring 900ms ease-out both;
+}
+@keyframes ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+/* Finished session: sparks leave the flask once. */
+.spark {
+  position: absolute;
+  opacity: 0;
+  animation: spark 1100ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  animation-delay: var(--wait, 0ms);
+}
+@keyframes spark {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.3);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx, 0px), var(--dy, -60px)) scale(1) rotate(40deg);
+  }
+}
+
+/*
+ * Deck pictures. Each band has its own tint; the drawings on top use the fixed illustration colours,
+ * like the mascot. `--art-bg` lets a drawing cut a gap in the band colour.
+ */
+.art-band {
+  --art-bg: #dcebff;
+  position: relative;
+  overflow: hidden;
+  background: var(--art-bg);
+}
+.art-band::before {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: -12%;
+  width: 55%;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.45);
+}
+.art-mint {
+  --art-bg: #d7f3e4;
+}
+.art-peach {
+  --art-bg: #ffe4cf;
+}
+.art-sun {
+  --art-bg: #fff0bf;
+}
+.art-lilac {
+  --art-bg: #e8e1ff;
+}
+.art-rose {
+  --art-bg: #ffdfe5;
+}
+:root[data-theme="dark"] .art-band {
+  --art-bg: #1c3260;
+}
+:root[data-theme="dark"] .art-band::before {
+  background: rgb(255 255 255 / 0.06);
+}
+:root[data-theme="dark"] .art-mint {
+  --art-bg: #173f30;
+}
+:root[data-theme="dark"] .art-peach {
+  --art-bg: #4a2c1b;
+}
+:root[data-theme="dark"] .art-sun {
+  --art-bg: #453914;
+}
+:root[data-theme="dark"] .art-lilac {
+  --art-bg: #312b5c;
+}
+:root[data-theme="dark"] .art-rose {
+  --art-bg: #4b2531;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .art-band {
+    --art-bg: #1c3260;
+  }
+  :root:not([data-theme]) .art-band::before {
+    background: rgb(255 255 255 / 0.06);
+  }
+  :root:not([data-theme]) .art-mint {
+    --art-bg: #173f30;
+  }
+  :root:not([data-theme]) .art-peach {
+    --art-bg: #4a2c1b;
+  }
+  :root:not([data-theme]) .art-sun {
+    --art-bg: #453914;
+  }
+  :root:not([data-theme]) .art-lilac {
+    --art-bg: #312b5c;
+  }
+  :root:not([data-theme]) .art-rose {
+    --art-bg: #4b2531;
+  }
+}
+.deck-art {
+  transition: transform 220ms ease;
+}
+.card-link:hover .deck-art {
+  transform: translateY(-3px) rotate(-2deg) scale(1.04);
+}
+
 /* Writing-practice square: solid border, dashed cross through the middle. Colour follows `color`. */
 .hanzi-box {
   position: relative;
@@ -574,4 +745,10 @@
     opacity: 0;
     transform: translateY(-46px) scale(1.1);
   }
+}
+
+/* The warm light under the flask inside a `.lab` panel. */
+.lab-glow {
+  border-radius: 999px;
+  background: radial-gradient(closest-side, rgb(255 140 56 / 0.42), rgb(255 140 56 / 0.12) 60%, transparent);
 }

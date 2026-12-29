@@ -24,6 +24,16 @@ const RATINGS: { icon: LucideIcon; tone: string }[] = [
   { icon: Smile, tone: 'text-ok' },
   { icon: Laugh, tone: 'text-en' },
 ]
+/** Where each spark of the finished screen flies to: x, y in pixels, colour, delay. */
+const SPARKS: [number, number, string, number][] = [
+  [-96, -70, 'bg-gold', 150],
+  [-58, -112, 'bg-en', 220],
+  [0, -130, 'bg-brand', 120],
+  [60, -108, 'bg-zh', 260],
+  [100, -64, 'bg-gold', 180],
+  [-120, -10, 'bg-zh', 300],
+  [122, -6, 'bg-en', 340],
+]
 const KEY = 'flex size-7 shrink-0 items-center justify-center rounded-lg border border-line bg-raised text-sm font-semibold text-muted max-lg:hidden'
 const typing = (target: EventTarget | null) => target instanceof HTMLElement && target.closest('input, textarea, select, button, a') !== null
 
@@ -363,24 +373,32 @@ function Done({ state }: { state: SessionState }) {
   const summary = state.summary!
   return (
     <div className="flex flex-col gap-6">
-      <div className="card flex flex-col items-center gap-3 bg-linear-to-b from-gold-soft to-surface to-60% !px-4 !py-8 text-center sm:!p-8">
-        <Mascot mood="happy" size={132} className="animate-pop" />
+      <div className="night lab flex flex-col items-center gap-3 px-4 py-8 text-center sm:p-8">
+        <span className="relative">
+          <span aria-hidden="true" className="lab-glow absolute top-1/2 left-1/2 size-[190%] -translate-x-1/2 -translate-y-1/2" />
+          <span aria-hidden="true" className="pointer-events-none absolute top-1/3 left-1/2">
+            {SPARKS.map(([dx, dy, tone, wait]) => (
+              <span key={`${dx} ${dy}`} className={`spark size-3 rounded-[4px] ${tone}`} style={{ '--dx': `${dx}px`, '--dy': `${dy}px`, '--wait': `${wait}ms` } as CSSProperties} />
+            ))}
+          </span>
+          <Mascot mood="happy" size={140} className="relative animate-pop" />
+        </span>
         <h1 ref={heading} tabIndex={-1} className="rounded-lg">
           {t.done}
         </h1>
-        <p className="flex items-center gap-2 text-[2rem] leading-tight font-extrabold text-gold-ink">
+        <p className="flex items-center gap-2 text-[2.25rem] leading-tight font-extrabold text-gold-ink">
           <Star aria-hidden="true" size={30} fill="currentColor" className="shrink-0" />
           {t.donePoints(summary.points)}
         </p>
         <ul aria-label={t.yourScore} className="mt-2 grid w-full gap-3 text-left sm:grid-cols-2">
-          <li className="flex items-center gap-3 rounded-btn border border-line bg-surface p-3.5">
+          <li className="flex items-center gap-3 rounded-btn border border-line bg-surface/80 p-3.5">
             <CircleCheck aria-hidden="true" size={24} className="shrink-0 text-ok" />
             <span>
               <strong className="block font-semibold">{t.doneRight(summary.right, summary.total)}</strong>
               <span className="text-sm text-muted">{t.dayCounted}</span>
             </span>
           </li>
-          <li className="flex items-center gap-3 rounded-btn border border-line bg-surface p-3.5">
+          <li className="flex items-center gap-3 rounded-btn border border-line bg-surface/80 p-3.5">
             <Clock aria-hidden="true" size={24} className="shrink-0 text-en" />
             <span className="font-semibold">{t.dueSoon(summary.dueSoon)}</span>
           </li>

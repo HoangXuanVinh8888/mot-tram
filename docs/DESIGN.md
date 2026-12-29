@@ -9,7 +9,22 @@ Token nằm trong `src/app/globals.css`. Chữ hiển thị nằm trong `src/i18
 
 - Tên: `APP_NAME` trong `src/config/app.ts`. Luôn đi kèm chữ "tiếng Anh, tiếng Trung" ở chỗ người lạ thấy lần đầu, để không ai tưởng là web môn Hóa.
 - Logo: bình tam giác màu cam, chất lỏng bên trong là quyển sách mở màu xanh dương, nút bình là mũ tốt nghiệp xanh lá. Chữ "Chemistry" cam, nét rất đậm.
-- Nhân vật: chính cái bình đó có mắt và miệng, SVG tự vẽ, có vài nét mặt (chào, vui, ngủ, buồn). Chỉ xuất hiện ở trang giới thiệu, đăng nhập, thẻ chính của trang chủ, màn trống, màn hoàn thành.
+- Nhân vật: chính cái bình đó có mắt và miệng, SVG tự vẽ, có vài nét mặt (chào, vui, ngủ, buồn). Chỉ xuất hiện ở trang giới thiệu, đăng nhập, thẻ chính của trang chủ, màn trống, màn hoàn thành, lời gợi ý đầu trang Luyện tập và Luyện đề.
+
+## Phòng thí nghiệm (điểm nhấn)
+
+Mỗi trang chỉ có nhiều nhất một khối "phòng thí nghiệm": nền xanh đêm, ánh cam dưới bình, chữ cái và chữ Hán nổi lên như bọt (`Bubbles`). Dùng ở đầu trang giới thiệu, thẻ chính của trang chủ và màn hoàn thành buổi học (thêm tia lửa bay ra một lần). Không dùng ở chỗ khác; phần còn lại của trang giữ yên.
+
+- Lớp `night lab`: `.night` ép bộ token nền tối cho mọi thứ bên trong ở cả hai nền, nên chữ, nút, nhãn vẫn dùng token và giữ tương phản đã kiểm; `.lab` là nền, góc 28px.
+- Bọt chỉ đổi `transform` và `opacity`; tắt chuyển động thì bọt đứng yên, tia lửa không hiện.
+
+## Tranh bộ từ
+
+Mỗi bộ từ có sẵn có một tranh SVG riêng, tự vẽ trong `src/components/decks/DeckArt.tsx`, chọn theo `slug`. Bộ mới trong `content/decks` thì thêm một tranh ở đó. Bộ tự tạo dùng tranh quyển sổ và bút chì, bộ chưa có tranh dùng tranh xấp thẻ; nền của hai loại này chọn theo id.
+
+- Tranh nằm trong hộp 120 x 96, hình khối phẳng, không viền đen. Màu cố định như nhân vật, thêm tím #7C5CE0. Chi tiết tối luôn nằm trên mảng sáng để đọc được ở cả hai nền.
+- Nền tranh là một trong sáu dải `.art-band` (xanh trời, bạc hà, đào, nắng, tím nhạt, hồng), có bản nền tối. Hai bộ liền nhau theo thứ tự tên file trong `content/decks` không dùng chung một dải.
+- Tranh chỉ để trang trí (`aria-hidden`); ngôn ngữ, trình độ, chủ đề luôn viết bằng chữ.
 
 ## Màu
 
@@ -48,6 +63,9 @@ Màu của logo và nhân vật cố định, không đổi theo nền: cam #FF7
 - Nút chính: cam, có **mép dưới đậm hơn 4px** như phím bấm. Hover: sáng lên một chút và nhấc 1px. Bấm: lún xuống, mép dưới biến mất. Nút phụ cùng hình dạng, nền `surface`, viền `line`. Nút chữ: không nền, hover có nền `raised`.
 - Không bao giờ đảo thành đen trắng khi hover. Chuyển động 120 đến 180ms, chỉ `transform`, màu, độ mờ. Tôn trọng `prefers-reduced-motion`.
 - Focus: vòng 3px màu `en`, cách 2px, thấy rõ ở cả hai nền. Vùng chạm tối thiểu 44px.
+- Ô biểu tượng: nền `-soft` là mặc định; nền đặc (`IconTile solid`) chỉ dùng ở trang Luyện tập, mỗi nhóm kỹ năng một màu.
+- Số cần so sánh giữa các thẻ (số câu, số phút của một đề) viết to, đậm, màu của ngôn ngữ; đơn vị viết nhỏ bên cạnh.
+- Liên kết ra ngoài mở tab mới và luôn ghi rõ bằng chữ "Trang ngoài, mở tab mới".
 - Biểu tượng: `lucide-react`, nét 2px, luôn có chữ hoặc nhãn cho trình đọc màn hình.
 
 ## Bố cục

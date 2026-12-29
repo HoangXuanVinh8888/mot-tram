@@ -3,6 +3,7 @@ import { Camera, ClipboardList, Gamepad2, Grid2x2, Headphones, Layers, type Luci
 import Link from '@/components/ui/Link'
 import { LogoLockup } from '@/components/brand/Logo'
 import { Mascot } from '@/components/brand/Mascot'
+import { DeckArt, deckBand } from '@/components/decks/DeckArt'
 import { PageShell } from '@/components/ui/PageShell'
 import { APP_LICENSE, SOURCE_URL } from '@/config/app'
 import { landingText as t } from '@/i18n/landing'
@@ -33,22 +34,24 @@ export function Landing() {
       }
     >
       <main className="flex flex-1 flex-col gap-20 pb-20 sm:gap-24 sm:pb-24">
-        <div className={`${SECTION} grid items-center gap-x-10 gap-y-6 pt-6 lg:min-h-[min(calc(100dvh-9rem),44rem)] lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:pt-0`}>
-          <div className="flex flex-col items-start gap-5">
-            <h1 className="text-[clamp(2rem,10.5vw,2.5rem)] leading-[1.08] font-extrabold tracking-[-0.03em] sm:text-[3.125rem]">{t.title}</h1>
-            <p className="max-w-[34rem] text-lg text-muted sm:text-xl">{t.lead}</p>
-            <div className="mt-2 flex w-full flex-col items-start gap-x-6 gap-y-2 sm:flex-row sm:items-center">
-              <Link href="/dang-ky" className="btn btn-main min-h-[60px] px-8 sm:w-auto">
-                {t.signUp}
-              </Link>
-              <Link href="/dang-nhap" className="link max-sm:self-center">
-                {t.haveAccount}
-              </Link>
+        <div className={`${SECTION} pt-2`}>
+          <div className="night lab grid items-center gap-x-10 gap-y-8 px-5 py-8 sm:px-10 sm:py-12 lg:min-h-[min(calc(100dvh-7rem),42rem)] lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:px-14">
+            <div className="flex flex-col items-start gap-5">
+              <h1 className="text-[clamp(2rem,10vw,2.5rem)] leading-[1.06] font-extrabold tracking-[-0.03em] sm:text-[3.5rem]">{t.title}</h1>
+              <p className="max-w-[34rem] text-lg text-muted sm:text-xl">{t.lead}</p>
+              <div className="mt-2 flex w-full flex-col items-start gap-x-6 gap-y-2 sm:flex-row sm:items-center">
+                <Link href="/dang-ky" className="btn btn-main min-h-[60px] px-8 sm:w-auto">
+                  {t.signUp}
+                </Link>
+                <Link href="/dang-nhap" className="link max-sm:self-center">
+                  {t.haveAccount}
+                </Link>
+              </div>
             </div>
-          </div>
-          <div className="flex flex-col items-center gap-2 max-lg:mt-4">
-            <Reaction />
-            <p className="max-w-[22rem] text-center text-sm text-muted">{t.reaction.caption}</p>
+            <div className="flex flex-col items-center gap-2">
+              <Reaction />
+              <p className="max-w-[22rem] text-center text-sm text-muted">{t.reaction.caption}</p>
+            </div>
           </div>
         </div>
 
@@ -83,6 +86,23 @@ export function Landing() {
                   <h3 className="font-semibold">{t.inside[key].title}</h3>
                   <p className="text-[0.9375rem] text-muted">{t.inside[key].body}</p>
                 </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section aria-labelledby="topics" className={SECTION}>
+          <h2 id="topics" className={TITLE}>
+            {t.topicsTitle}
+          </h2>
+          <p className="mt-2 text-lg text-muted">{t.topicsLead}</p>
+          <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+            {t.topics.map(({ slug, name }) => (
+              <li key={slug} className="overflow-hidden rounded-card border border-line bg-surface">
+                <span className={`flex h-28 items-center justify-center ${deckBand({ id: slug, slug, owned: false })}`}>
+                  <DeckArt deck={{ id: slug, slug, owned: false }} className="relative h-24 w-auto" />
+                </span>
+                <span className="block px-4 py-3 font-semibold">{name}</span>
               </li>
             ))}
           </ul>

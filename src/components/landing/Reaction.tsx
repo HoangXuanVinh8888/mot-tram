@@ -2,6 +2,7 @@
 
 import { Apple, BookOpen, Cat, Coffee, Droplet, Moon, Plus, RefreshCw, type LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { Bubbles } from '@/components/brand/Bubbles'
 import { Mascot } from '@/components/brand/Mascot'
 import { REACTIONS, landingText } from '@/i18n/landing'
 
@@ -47,7 +48,8 @@ export function Reaction() {
   const drop = phase === 'idle' ? '' : 'pointer-events-none scale-[0.2] opacity-0'
   return (
     <section aria-label={t.label} className="relative mx-auto flex w-full max-w-[28rem] flex-col items-center">
-      <span aria-hidden="true" className="absolute bottom-10 left-1/2 size-[19rem] -translate-x-1/2 rounded-full bg-brand-soft" />
+      <span aria-hidden="true" className="lab-glow absolute bottom-4 left-1/2 size-[22rem] max-w-[120%] -translate-x-1/2" />
+      <Bubbles className="inset-x-0 bottom-14 h-[17rem] text-[13px] sm:-inset-x-6 sm:text-base" />
       <div className="relative z-10 flex h-[150px] w-full items-center justify-center">
         <div className={`flex items-center gap-3 ${phase === 'done' ? 'invisible' : ''}`} aria-hidden={phase === 'done'}>
           <div className={`reaction-word border-en/30 bg-en-soft transition duration-500 ease-in ${drop} ${phase === 'idle' ? '' : 'translate-x-[76px] translate-y-[170px]'}`}>
@@ -89,6 +91,11 @@ export function Reaction() {
         aria-label={phase === 'done' ? t.next : t.mix(pair.english, pair.chinese)}
         className={`relative cursor-pointer rounded-[40px] px-6 pt-2 transition-transform duration-150 hover:scale-[1.03] active:scale-95 ${phase === 'mixing' ? 'reaction-shake' : ''}`}
       >
+        {phase === 'done' && (
+          <span aria-hidden="true" className="pointer-events-none absolute top-0 left-1/2 size-44 -translate-x-1/2 -translate-y-1/3">
+            <span className="lab-ring block size-full" />
+          </span>
+        )}
         {phase !== 'idle' && (
           <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-6 flex justify-center gap-5">
             <span className="reaction-bubble size-3.5 bg-en" />

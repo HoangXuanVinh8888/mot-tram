@@ -21,6 +21,7 @@ import type { Metadata } from 'next'
 import Link from '@/components/ui/Link'
 import { redirect } from 'next/navigation'
 import { Suspense, type CSSProperties } from 'react'
+import { Bubbles } from '@/components/brand/Bubbles'
 import { Mascot } from '@/components/brand/Mascot'
 import { DeckShelf } from '@/components/home/DeckShelf'
 import { LevelButtons } from '@/components/home/LevelButtons'
@@ -78,7 +79,7 @@ function Waiting() {
   return (
     <div role="status" aria-label={t.loading} className="flex flex-col gap-6">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-        <div className="skeleton h-72 !rounded-card" />
+        <div className="skeleton h-72 !rounded-[28px]" />
         <div className="skeleton h-72 !rounded-card max-lg:h-40" />
       </div>
       <div className="skeleton h-8 w-48" />
@@ -116,7 +117,7 @@ const ACTIVITIES: Activity[] = [
 
 function Pill({ icon: Icon, tone, children }: { icon: LucideIcon; tone: string; children: string }) {
   return (
-    <li className="chip min-h-9 border border-line bg-surface px-3.5">
+    <li className="chip min-h-9 border border-line bg-surface/80 px-3.5">
       <Icon aria-hidden="true" size={16} className={tone} />
       {children}
     </li>
@@ -148,14 +149,14 @@ async function Today({ user, languages }: { user: CurrentUser; languages: UserLa
   return (
     <>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-        <section aria-labelledby="hello" className="card relative flex flex-col gap-5 overflow-hidden bg-linear-to-br from-brand-soft to-surface to-70% !p-6 sm:!p-8">
+        <section aria-labelledby="hello" className="night lab flex flex-col gap-5 p-5 sm:p-8">
           <div className="flex items-start gap-4">
             <div className="flex min-w-0 grow flex-col gap-3">
-              <p className="chip self-start border border-line bg-surface">
+              <p className="chip self-start border border-line bg-surface/80">
                 <LanguageMark language={language} />
                 {sessionText.languages[language]}
               </p>
-              <h1 id="hello" className="text-[1.75rem] sm:text-[2rem]">
+              <h1 id="hello" className="text-[1.75rem] font-extrabold tracking-[-0.02em] sm:text-[2.25rem]">
                 {newcomer ? t.helloNew(name) : studiedToday ? t.helloDone(name) : t.hello(name)}
               </h1>
               <p className="max-w-[34rem] text-lg text-muted">
@@ -168,8 +169,12 @@ async function Today({ user, languages }: { user: CurrentUser; languages: UserLa
                 )}
               </p>
             </div>
-            <Mascot mood={studiedToday ? 'happy' : 'hello'} size={132} className="shrink-0 max-sm:hidden" />
-            <Mascot mood={studiedToday ? 'happy' : 'hello'} size={76} still className="shrink-0 sm:hidden" />
+            <span className="relative shrink-0">
+              <span aria-hidden="true" className="lab-glow absolute top-1/2 left-1/2 size-[170%] -translate-x-1/2 -translate-y-1/2" />
+              <Bubbles className="-inset-x-3 -top-2 bottom-0 text-[9px] sm:-inset-x-16 sm:-top-6 sm:-bottom-10 sm:text-[15px]" />
+              <Mascot mood={studiedToday ? 'happy' : 'hello'} size={150} className="relative max-sm:hidden" />
+              <Mascot mood={studiedToday ? 'happy' : 'hello'} size={84} still className="relative sm:hidden" />
+            </span>
           </div>
 
           {today ? (

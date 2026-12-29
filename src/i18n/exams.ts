@@ -7,7 +7,7 @@ const band = (value: number | null) => (value === null ? 'dưới 4.0' : value.t
 
 export const examText = {
   title: 'Luyện đề',
-  lead: 'Đề mô phỏng ngắn theo dạng TOEIC, IELTS và HSK. Thi thử có đồng hồ, hoặc luyện thoải mái.',
+  lead: 'Đề mô phỏng theo dạng TOEIC, IELTS và HSK. Thi thử có đồng hồ, hoặc luyện thoải mái.',
   kinds: KINDS,
   kindLeads: {
     toeic: 'Tiếng Anh công việc, nghe và đọc',
@@ -15,7 +15,7 @@ export const examText = {
     hsk: 'Tiếng Trung, nghe và đọc',
   } satisfies Record<ExamKind, string>,
   unreviewed: 'Đề mô phỏng do AI soạn, chưa có người duyệt',
-  notOfficial: 'Đây không phải điểm chính thức. Trang này không liên kết với ETS, IELTS hay HSK. Đề ngắn nên con số chỉ để tham khảo.',
+  notOfficial: 'Đây không phải điểm chính thức. Trang này không liên kết với ETS, IELTS hay HSK. Con số chỉ để tham khảo.',
   emptyTitle: 'Chưa có đề nào',
   emptyBody: 'Đề thi không đi kèm mã nguồn công khai. Đặt file đề vào content/private/exams rồi chạy npm run db:seed. Trong lúc chờ, bạn có thể luyện từ vựng.',
   emptyLink: 'Đi tới phần luyện tập',
@@ -45,6 +45,14 @@ export const examText = {
     return { label: 'Cả bài', value: `${one.percent}%`, unit: `Mốc đạt ${one.passMark}%: ${one.passed ? 'đạt' : 'chưa đạt'}` }
   },
   skill: (name: string) => SKILLS[name] ?? name,
+  filterLabel: 'Lọc theo kỳ thi',
+  filterAll: (count: number) => `Tất cả (${count})`,
+  filterKind: (kind: ExamKind, count: number) => `${KINDS[kind]} (${count})`,
+  questionUnit: 'câu',
+  minuteUnit: 'phút',
+  officialTitle: 'Đề mẫu chính thức',
+  officialLead: 'Đề do chính đơn vị tổ chức thi công bố, để bạn so với đề mô phỏng ở trên. Các liên kết này dẫn ra ngoài Chemistry.',
+  officialOpens: 'Trang ngoài, mở tab mới',
   notebookTitle: 'Sổ lỗi',
   notebookBody: 'Câu sai trong đề tự vào sổ để bạn làm lại.',
 

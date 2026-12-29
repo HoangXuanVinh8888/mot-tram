@@ -4,7 +4,7 @@ import Link from '@/components/ui/Link'
 import { notFound } from 'next/navigation'
 import type { CSSProperties } from 'react'
 import { AddWord } from '@/components/decks/AddWord'
-import { TopicIcon } from '@/components/decks/DeckCard'
+import { DeckArt, deckBand } from '@/components/decks/DeckArt'
 import { LearnToggle } from '@/components/decks/LearnToggle'
 import { OfflineNote } from '@/components/decks/OfflineNote'
 import { OwnDeck } from '@/components/decks/OwnDeck'
@@ -44,11 +44,8 @@ export default async function DeckDetailPage({ params, searchParams }: Props) {
       </Link>
 
       <header className="card overflow-hidden !p-0">
-        <div className={`relative flex items-center gap-4 overflow-hidden p-5 sm:p-6 ${zh ? 'bg-zh-soft' : 'bg-en-soft'}`}>
-          <TopicIcon deck={deck} size={180} strokeWidth={1.25} className={`absolute -top-6 -right-6 rotate-12 opacity-15 ${zh ? 'text-zh' : 'text-en'}`} />
-          <span aria-hidden="true" className={`relative flex size-14 shrink-0 items-center justify-center rounded-2xl bg-surface shadow-sm ${zh ? 'text-zh' : 'text-en'}`}>
-            <TopicIcon deck={deck} size={30} />
-          </span>
+        <div className={`flex flex-col gap-2 p-5 sm:min-h-44 sm:flex-row-reverse sm:items-center sm:justify-between sm:gap-6 sm:p-6 ${deckBand(deck)}`}>
+          <DeckArt deck={deck} className="relative h-28 w-auto shrink-0 self-start sm:h-36 sm:self-center" />
           <div className="relative min-w-0 [overflow-wrap:anywhere]">
             <h1>{deck.title}</h1>
             <p className="mt-2 flex flex-wrap gap-1.5">

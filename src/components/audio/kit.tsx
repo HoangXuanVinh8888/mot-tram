@@ -13,9 +13,17 @@ export const TONE: Record<Tone, string> = {
   gold: 'bg-gold-soft text-gold-ink',
 }
 
-export function IconTile({ icon: Icon, tone = 'brand', size = 'md' }: { icon: LucideIcon; tone?: Tone; size?: 'md' | 'lg' }) {
+/** The same tones as full fills, for the few tiles that should stand out. */
+export const SOLID: Record<Tone, string> = {
+  brand: 'bg-brand text-on-brand',
+  en: 'bg-en text-on-solid',
+  zh: 'bg-zh text-on-solid',
+  gold: 'bg-gold text-on-brand',
+}
+
+export function IconTile({ icon: Icon, tone = 'brand', size = 'md', solid = false }: { icon: LucideIcon; tone?: Tone; size?: 'md' | 'lg'; solid?: boolean }) {
   return (
-    <span aria-hidden="true" className={`grid shrink-0 place-items-center rounded-2xl ${size === 'lg' ? 'size-14' : 'size-12'} ${TONE[tone]}`}>
+    <span aria-hidden="true" className={`grid shrink-0 place-items-center rounded-2xl ${size === 'lg' ? 'size-14' : 'size-12'} ${(solid ? SOLID : TONE)[tone]}`}>
       <Icon size={size === 'lg' ? 28 : 24} />
     </span>
   )

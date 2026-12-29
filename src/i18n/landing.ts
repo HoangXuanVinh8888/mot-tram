@@ -37,6 +37,20 @@ export const landingText = {
     community: { title: 'Cộng đồng', body: 'Kết bạn, đấu từ, xem bảng xếp hạng.' },
   },
 
+  topicsTitle: 'Bộ từ theo chủ đề bạn cần',
+  topicsLead: 'Từ nhà cửa, ăn uống đến công việc IT. Chọn bộ nào, từ của bộ đó vào phiên học của bạn.',
+  /** `slug` is a deck in content/decks; it picks the picture. */
+  topics: [
+    { slug: 'en-a2-travel', name: 'Du lịch' },
+    { slug: 'zh-hsk1-an-uong', name: 'Ăn uống' },
+    { slug: 'en-it-code', name: 'Viết code' },
+    { slug: 'zh-hsk1-chao-hoi', name: 'Chào hỏi' },
+    { slug: 'en-b1-feelings', name: 'Cảm xúc' },
+    { slug: 'zh-hsk1-so-thoi-gian', name: 'Số và thời gian' },
+    { slug: 'en-it-meetings', name: 'Họp nhóm IT' },
+    { slug: 'zh-hsk1-gia-dinh-nha', name: 'Gia đình và nhà ở' },
+  ],
+
   languagesTitle: 'Hai ngôn ngữ, một chỗ học',
   languagesLead: 'Học một hoặc cả hai. Bạn tự chia thời gian cho mỗi tiếng.',
   english: { name: 'Tiếng Anh', levels: 'Từ A1 đến B2', body: 'Từ vựng, nghe, nói, viết và đề mô phỏng TOEIC, IELTS.', sample: 'Good morning' },
