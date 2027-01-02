@@ -36,7 +36,7 @@ export async function createDuel(other: string, language: string): Promise<Actio
   // Shared words only, which both can see. The challenger's level first, any level if that is too few.
   const plan = must(await db.from('user_languages').select('level').eq('user_id', user.id).eq('language_code', language).maybeSingle())
   const level = (plan?.level as string | undefined) ?? LEVELS[language as LanguageCode][0]!
-  const shared = () => db.from('words').select('id, term, reading, meaning_vi').is('owner_id', null).eq('language_code', language).limit(1000)
+  const shared = () => db.from('words').select('id, term, reading, meaning_vi').is('owner_id', null).is('hidden_at', null).eq('language_code', language).limit(1000)
   let state: DuelState | null = null
   for (const query of [shared().eq('level', level), shared()]) {
     const words = (must(await query) ?? []).map((w) => ({ id: w.id, term: w.term, reading: w.reading, meaning: w.meaning_vi }))

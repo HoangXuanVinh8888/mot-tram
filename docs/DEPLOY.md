@@ -42,7 +42,22 @@ Không gửi mật khẩu ứng dụng cho ai, kể cả dán vào chat với AI
 
 Sao lưu dữ liệu người dùng thật, trong PowerShell: `$env:STACK='public'; npm.cmd run db:backup; Remove-Item Env:STACK`. File nằm ở `backups/cong-khai/`. Nên chép một bản sang ổ khác.
 
-Thêm người kiểm duyệt: `$env:STACK='public'; npm.cmd run db:moderator -- add email@cua.ban; Remove-Item Env:STACK`.
+## Trang quản trị
+
+Nằm ở `/quan-tri`, chỉ người có quyền mới thấy. Quyền quản trị viên chỉ cấp được bằng lệnh trên máy chủ, với email đã đăng ký trên web:
+
+```powershell
+$env:STACK='public'; npm.cmd run db:admin -- add email@cua.ban; Remove-Item Env:STACK
+```
+
+Đổi `add` thành `remove` để gỡ quyền.
+
+- **Quản trị viên** dùng được mọi mục. Khóa hoặc xóa tài khoản phải nhập lại mật khẩu.
+- **Kiểm duyệt viên** chỉ xử lý báo cáo, không thấy email. Cấp bằng `db:moderator` thay cho `db:admin`.
+- Mọi thay đổi được ghi vào Nhật ký, trang quản trị không sửa hay xóa được.
+- Nội dung đã sửa trên trang quản trị được giữ nguyên khi cập nhật web.
+
+Người kiểm duyệt: `$env:STACK='public'; npm.cmd run db:moderator -- add email@cua.ban; Remove-Item Env:STACK`.
 
 ## Web có sống mãi không?
 
@@ -55,4 +70,4 @@ Thêm người kiểm duyệt: `$env:STACK='public'; npm.cmd run db:moderator --
 
 - Đẩy mã mới nhất lên GitHub: giấy phép AGPL yêu cầu người dùng web lấy được đúng mã đang chạy.
 - Đề và từ vựng do AI soạn, chưa có người duyệt; web có ghi rõ điều đó.
-- Thêm chính bạn làm người kiểm duyệt cộng đồng để xử lý báo cáo.
+- Cấp quyền quản trị viên cho chính bạn để xử lý báo cáo và khóa tài khoản xấu.

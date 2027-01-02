@@ -10,6 +10,7 @@ const CODES: Record<string, FormErrorCode> = {
   invalid_credentials: 'invalid_credentials',
   otp_expired: 'link_invalid',
   same_password: 'same_password',
+  user_banned: 'banned',
   over_request_rate_limit: 'too_many_requests',
   over_email_send_rate_limit: 'too_many_requests',
   session_not_found: 'session_expired',

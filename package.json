@@ -24,6 +24,7 @@
     "db:status": "node scripts/db.mjs status",
     "db:seed": "node scripts/seed.mjs",
     "db:moderator": "node scripts/moderator.mjs",
+    "db:admin": "node scripts/moderator.mjs --admin",
     "db:backup": "node scripts/backup.mjs",
     "db:restore": "node scripts/restore.mjs",
     "web:up": "node scripts/web.mjs up",

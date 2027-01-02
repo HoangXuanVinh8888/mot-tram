@@ -41,9 +41,3 @@ export async function requireMember() {
   if (!me) redirect('/cong-dong')
   return { user, db, me }
 }
-
-export async function isModerator(): Promise<boolean> {
-  const user = await requireUser()
-  const db = await getSupabase()
-  return must(await db.from('moderators').select('user_id').eq('user_id', user.id).maybeSingle()) !== null
-}

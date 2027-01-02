@@ -88,8 +88,9 @@ export async function withProgress(userId: string, decks: DeckInfo[]): Promise<D
   const db = await getSupabase()
   const words = new Map<string, string[]>(decks.map((deck) => [deck.id, []]))
   for (const ids of chunks(decks.map((deck) => deck.id))) {
+    // The join leaves out hidden words, as the deck's own page does.
     const links = await fetchAll<{ deck_id: string; word_id: string }>((from, to) =>
-      db.from('deck_words').select('deck_id, word_id').in('deck_id', ids).order('deck_id').order('word_id').range(from, to),
+      db.from('deck_words').select('deck_id, word_id, words!inner(id)').in('deck_id', ids).order('deck_id').order('word_id').range(from, to),
     )
     for (const link of links) words.get(link.deck_id)?.push(link.word_id)
   }

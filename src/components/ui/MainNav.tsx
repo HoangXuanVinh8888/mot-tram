@@ -22,6 +22,7 @@ import {
   PanelLeftOpen,
   PenLine,
   Search,
+  ShieldCheck,
   StickyNote,
   Swords,
   Trophy,
@@ -78,6 +79,9 @@ const ITEMS = [HOME, WORDS, PRACTICE, EXAMS, COMMUNITY, PROGRESS, NOTES]
 /** Phones: four tabs and "more", which holds the rest. */
 const TABS = [HOME, WORDS, PRACTICE, COMMUNITY]
 const MORE: Leaf[] = [EXAMS, MISTAKES, PROGRESS, NOTES, LOOKUP]
+/** Only for people with a role. A moderator can open one page of the area, so the link goes straight there. */
+const adminItem = (role: 'admin' | 'moderator'): Item => ({ href: role === 'admin' ? '/quan-tri' : '/quan-tri/kiem-duyet', label: t.admin, icon: ShieldCheck })
+const ADMIN_ROOT = '/quan-tri'
 
 const TAB = 'flex min-h-16 flex-col items-center justify-center gap-0.5 px-0.5 text-center text-[0.6875rem] leading-tight font-medium whitespace-nowrap text-muted min-[360px]:text-xs'
 const TAB_ON = '!text-brand-ink font-semibold'
@@ -115,17 +119,21 @@ function Avatar({ name }: { name: string }) {
 type Props = {
   /** `undefined` while the page is still loading: a placeholder is drawn instead of a name. */
   userName?: string | null
+  role?: 'admin' | 'moderator' | null
 }
 
 /** Sidebar from 1024px; below that a top bar and five tabs at the bottom. */
-export function MainNav({ userName }: Props) {
+export function MainNav({ userName, role }: Props) {
   const path = usePathname()
+  const items = role ? [...ITEMS, adminItem(role)] : ITEMS
+  const moreItems = role ? [...MORE, adminItem(role)] : MORE
+  const at = (leaf: Leaf) => under(path, leaf.href.startsWith(ADMIN_ROOT) ? ADMIN_ROOT : leaf.href)
   /** Groups the person opened or closed by hand; the rest follow the current page. */
   const [groups, setGroups] = useState<Record<string, boolean>>({})
   /** The path on which "more" was opened, so it closes by itself after navigating. */
   const [moreAt, setMoreAt] = useState<string | null>(null)
   const more = moreAt === path
-  const moreCurrent = more || MORE.some((leaf) => under(path, leaf.href))
+  const moreCurrent = more || moreItems.some(at)
   const accountCurrent = under(path, '/tai-khoan')
 
   return (
@@ -144,8 +152,8 @@ export function MainNav({ userName }: Props) {
 
         <nav aria-label={t.label} className="min-h-0 flex-1 overflow-y-auto px-3 pb-3">
           <ul className="flex flex-col gap-1">
-            {ITEMS.map((item) => {
-              const active = inside(item, path)
+            {items.map((item) => {
+              const active = inside(item, path) || at(item)
               const child = childOf(item, path)
               const open = groups[item.href] ?? active
               const listId = `nav${item.href.replaceAll('/', '-')}`
@@ -262,12 +270,12 @@ export function MainNav({ userName }: Props) {
               </button>
             </div>
             <ul className="grid grid-cols-2 gap-2">
-              {MORE.map((leaf) => (
+              {moreItems.map((leaf) => (
                 <li key={leaf.href}>
                   <Link
                     href={leaf.href}
-                    aria-current={under(path, leaf.href) ? 'page' : undefined}
-                    className={`flex min-h-14 items-center gap-3 rounded-xl border border-line px-3 font-medium ${under(path, leaf.href) ? ROW_ON : ''}`}
+                    aria-current={at(leaf) ? 'page' : undefined}
+                    className={`flex min-h-14 items-center gap-3 rounded-xl border border-line px-3 font-medium ${at(leaf) ? ROW_ON : ''}`}
                   >
                     <leaf.icon aria-hidden="true" size={20} className="shrink-0" />
                     {leaf.label}

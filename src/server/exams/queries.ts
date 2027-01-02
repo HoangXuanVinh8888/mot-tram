@@ -42,7 +42,8 @@ function best(attempts: PastAttempt[]): PastAttempt | null {
 export async function listExams() {
   const db = await getSupabase()
   const [exams, attempts] = await Promise.all([
-    db.from('exams').select(EXAM_COLUMNS).order('position').order('title'),
+    // Someone who has taken a hidden paper may still open it, but it is no longer offered.
+    db.from('exams').select(EXAM_COLUMNS).is('hidden_at', null).order('position').order('title'),
     db.from('exam_attempts').select('id, exam_id, result, submitted_at').order('started_at', { ascending: false }).limit(500),
   ])
   if (exams.error) throw exams.error

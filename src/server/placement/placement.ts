@@ -27,6 +27,7 @@ async function pool(language: LanguageCode): Promise<Word[]> {
         .from('words')
         .select('id, term, reading, meaning_vi, level')
         .is('owner_id', null)
+        .is('hidden_at', null)
         .eq('language_code', language)
         .eq('level', level)
         .order('id')

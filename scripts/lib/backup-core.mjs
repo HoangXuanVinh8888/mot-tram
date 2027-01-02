@@ -180,6 +180,12 @@ export async function backup({ protect } = {}) {
   }
   console.log(`Đã sao lưu: ${isPublic ? 'backups/cong-khai' : 'backups'}/${name} (${statSync(file).size} byte)`)
   console.log('CẢNH BÁO: file này chứa mã băm mật khẩu và email của người dùng. Giữ kín, không gửi hay đưa lên git.')
+  // Shown on the admin page. Written after the snapshot, so it is not part of this backup.
+  try {
+    if (sql("select to_regclass('public.backup_log') is not null;") === 't') sql(`insert into public.backup_log (bytes) values (${Number(statSync(file).size)});`)
+  } catch (error) {
+    console.warn(`Bản sao lưu đã xong, nhưng chưa ghi được ngày sao lưu cho trang quản trị: ${error.message}`)
+  }
   prune(protect)
   return file
 }

@@ -38,6 +38,7 @@ const formErrors = {
   link_invalid: 'Liên kết đã hết hạn hoặc đã dùng rồi.',
   session_expired: 'Phiên đã hết hạn. Đăng nhập lại để tiếp tục.',
   same_password: 'Mật khẩu mới trùng mật khẩu cũ. Chọn mật khẩu khác.',
+  banned: 'Tài khoản này đã bị khóa. Nếu bạn nghĩ có nhầm lẫn, hãy liên hệ người quản trị.',
   too_many_requests: 'Bạn thử hơi nhiều lần. Đợi vài phút rồi thử lại.',
   unavailable: 'Chưa kết nối được máy chủ. Nội dung bạn gõ vẫn còn, đợi một chút rồi gửi lại.',
 } satisfies Record<FormErrorCode, string>

@@ -6,7 +6,7 @@ import { Problem } from '@/components/plan/Problem'
 import { useAction } from '@/components/plan/useAction'
 import { deckText as t } from '@/i18n/decks'
 import { parseImport, type ImportProblem, type ImportResult } from '@/modules/decks/table'
-import { importWords, type DeckError } from '@/server/decks/actions'
+import { importWords } from '@/server/decks/actions'
 
 const SHOWN = 50
 
@@ -16,11 +16,20 @@ function describe(problem: ImportProblem): string {
   return t.importProblems[problem.code]
 }
 
-export function ImportForm({ deckId, existing }: { deckId: string; existing: string[] }) {
+type Props = {
+  deckId: string
+  existing: string[]
+  /** The admin area saves into a shared deck through its own action. */
+  save?: (text: string) => Promise<object>
+  errors?: Partial<Record<string, string>>
+  backHref?: string
+}
+
+export function ImportForm({ deckId, existing, save: saveWith, errors, backHref = `/tu-vung/${deckId}` }: Props) {
   const [text, setText] = useState('')
   const [preview, setPreview] = useState<ImportResult | null>(null)
   const [saved, setSaved] = useState<number | null>(null)
-  const { run, pending, error, setError, online, ready } = useAction<DeckError>()
+  const { run, pending, error, setError, online, ready } = useAction<string>()
 
   const look = (event: FormEvent) => {
     event.preventDefault()
@@ -31,7 +40,7 @@ export function ImportForm({ deckId, existing }: { deckId: string; existing: str
 
   const save = () =>
     run(
-      () => importWords(deckId, text),
+      () => (saveWith ? saveWith(text) : importWords(deckId, text)),
       (result) => {
         setSaved('saved' in result ? (result.saved as number) : 0)
         setText('')
@@ -62,11 +71,11 @@ export function ImportForm({ deckId, existing }: { deckId: string; existing: str
           </button>
         )}
       </form>
-      <Problem online={online} message={error ? t.errors[error] : null} />
+      <Problem online={online} message={error ? (errors?.[error] ?? (t.errors as Record<string, string>)[error] ?? t.errors.unavailable) : null} />
       {saved !== null && (
         <div role="status" className="rounded-btn border border-ok/40 bg-ok-soft px-4 py-2">
           <p className="font-semibold">{t.imported(saved)}</p>
-          <Link href={`/tu-vung/${deckId}`} className="link">
+          <Link href={backHref} className="link">
             {t.backDeck}
           </Link>
         </div>

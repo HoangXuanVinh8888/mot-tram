@@ -155,6 +155,7 @@ Lưu ý: gói Claude dùng để **làm** web, không dùng làm AI **bên trong
 | **2. Chụp, nói, viết** | YOLO, nghe chép, nói nhại, kịch bản nói, luyện viết, luyện viết chữ Hán trong **ô ly** (ô điền tự có nét mờ để viết theo, rồi mờ dần) | Chụp bàn làm việc và tạo được thẻ học hai ngôn ngữ |
 | **3. Luyện đề** | TOEIC Nghe–Đọc, IELTS Nghe–Đọc, HSK; sổ lỗi | Có ít nhất một đề đã duyệt cho mỗi loại |
 | **4. Cộng đồng** | Bạn bè, feed, ghi chú, chat, thông báo, bảng xếp hạng, đấu từ, báo cáo/chặn/kiểm duyệt | Có 10–20 người dùng thật |
+| **Quản trị** (duyệt 02/01/2027) | Tổng quan, người dùng, kiểm duyệt, bộ từ, đề thi, thông báo, hệ thống, nhật ký tại `/quan-tri` | Tự xử lý người dùng và nội dung mà không cần sửa database bằng tay |
 | **5. AI trả phí (tùy chọn)** | Hội thoại, chatbot, sửa kịch bản, chấm phát âm, chấm Viết/Nói | Bạn đồng ý mức chi, và có trần chi tiêu |
 | **6. Mở rộng** | Thêm ngôn ngữ; thu phí dịch vụ nếu muốn | Có người dùng muốn trả tiền |
 

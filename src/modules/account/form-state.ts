@@ -6,6 +6,7 @@ export type FormErrorCode =
   | 'session_expired'
   | 'same_password'
   | 'too_many_requests'
+  | 'banned'
   | 'unavailable'
 
 export type FormState = {

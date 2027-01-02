@@ -5,7 +5,7 @@ import { Problem } from '@/components/plan/Problem'
 import { useAction } from '@/components/plan/useAction'
 import { deckText as t } from '@/i18n/decks'
 import { checkWord, EMPTY_WORD, WORD_FIELDS, WORD_LIMITS, type WordDraft } from '@/modules/decks/word'
-import { addWord, updateWord, type DeckError } from '@/server/decks/actions'
+import { addWord, updateWord } from '@/server/decks/actions'
 import { Input } from './Input'
 
 type Props = {
@@ -14,13 +14,17 @@ type Props = {
   /** Editing this word; a new one when absent. */
   word?: WordDraft & { id: string }
   onClose: () => void
+  /** The admin area saves shared words through its own actions and has its own words for what went wrong. */
+  save?: (draft: WordDraft) => Promise<object>
+  errors?: Partial<Record<string, string>>
+  note?: string
 }
 
 /** Adding keeps the form open for the next word; editing closes it. */
-export function WordForm({ deckId, language, word, onClose }: Props) {
+export function WordForm({ deckId, language, word, onClose, save, errors, note }: Props) {
   const [draft, setDraft] = useState<WordDraft>(word ?? EMPTY_WORD)
   const [problems, setProblems] = useState<ReturnType<typeof checkWord>['problems']>({})
-  const { run, pending, error, online, ready } = useAction<DeckError>()
+  const { run, pending, error, online, ready } = useAction<string>()
   const prefix = word?.id ?? 'new'
   const foreign = language === 'zh' ? 'zh-Hans' : 'en'
 
@@ -31,7 +35,7 @@ export function WordForm({ deckId, language, word, onClose }: Props) {
     setProblems(checked.problems)
     if (Object.keys(checked.problems).length) return
     run(
-      () => (word ? updateWord(deckId, word.id, draft) : addWord(deckId, draft)),
+      () => (save ? save(draft) : word ? updateWord(deckId, word.id, draft) : addWord(deckId, draft)),
       () => {
         if (word) return onClose()
         setDraft(EMPTY_WORD)
@@ -56,7 +60,8 @@ export function WordForm({ deckId, language, word, onClose }: Props) {
         />
       ))}
       <div className="flex flex-col gap-3 sm:col-span-2">
-        <Problem online={online} message={error ? t.errors[error] : null} />
+        {note && <p className="text-sm text-muted">{note}</p>}
+        <Problem online={online} message={error ? (errors?.[error] ?? (t.errors as Record<string, string>)[error] ?? t.errors.unavailable) : null} />
         <div className="flex flex-wrap gap-2">
           <button type="submit" className="btn btn-sm btn-auto grow" disabled={!ready}>
             {pending ? t.saving : t.save}

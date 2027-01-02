@@ -16,6 +16,7 @@ Web học tiếng Anh và tiếng Trung cho người lười, cần lộ trình 
 | `npm run db:migrate` | Chạy migration mới |
 | `npm run db:seed` | Nạp từ vựng, tên đồ vật, đề thi từ `content/` |
 | `node scripts/check-exams.mjs` | Kiểm khuôn đề thi trước khi nạp |
+| `npm run db:admin -- add <email>` | Cấp quyền quản trị viên (trang `/quan-tri`) |
 | `npm run db:moderator -- add <email>` | Thêm người kiểm duyệt cộng đồng |
 | `npm run db:backup` / `db:restore -- <file>` | Sao lưu, khôi phục |
 | `npm run web:up` / `web:open` / `web:close` / `web:down` | Web công khai: chạy riêng, mở ra Internet, đóng, tắt |
@@ -40,7 +41,7 @@ Email thử (xác nhận, quên mật khẩu) hiện ở http://localhost:54324.
 - **Giấy phép AGPL-3.0:** thư viện, model, ảnh, dữ liệu mới phải tương thích và ghi vào `docs/LICENSES.md`.
 - **Bảng mới** phải bật RLS, cấp quyền theo cột và có kiểm thử người A không đọc, không sửa được của người B.
 - **Máy chủ** tính điểm và kiểm tra dữ liệu, không tin số liệu trình duyệt gửi lên.
-- **`getAdmin()`** bỏ qua RLS: luôn lọc theo `user.id`. Đáp án chỉ đọc qua nó và không gửi xuống trình duyệt trước khi trả lời.
+- **`getAdmin()`** bỏ qua RLS: luôn lọc theo `user.id`. Ngoại lệ duy nhất là `src/server/quan-tri/`: mọi hàm ở đó gọi `requireAdmin()` hoặc `requireStaff()` trước, mọi thay đổi chạy trong `logged()`. Đáp án chỉ đọc qua nó và không gửi xuống trình duyệt trước khi trả lời.
 - **Mỗi trang riêng tư** tự gọi `requireUser()`. `src/proxy.ts` chỉ làm mới phiên, không phải lớp bảo vệ.
 - **Database** chỉ mở ở 127.0.0.1. Không dùng `supabase start`: lệnh đó mở cổng ra cả mạng.
 - **Mỗi màn hình** có trạng thái đang tải, trống, lỗi, mất mạng và dùng được bằng bàn phím.
@@ -48,6 +49,8 @@ Email thử (xác nhận, quên mật khẩu) hiện ở http://localhost:54324.
 
 ## Dễ vấp
 
+- Nội dung sửa trên trang quản trị có `edited_at`; `db:seed` bỏ qua các hàng đó. Muốn file trong `content/` thắng thì đặt `edited_at` về null.
+- Dưới `src/app/quan-tri/` không có `loading.tsx`: có nó thì người lạ nhận mã 200 thay vì 404.
 - Chạy kiểm thử đơn vị bằng `npm test`, không gọi thẳng `npx vitest`: từ đường dẫn `d:\` viết thường nó báo "no tests".
 - Đăng ký không hỏi mật khẩu. Mật khẩu chọn khi mở thư xác nhận, để người lạ không giữ trước được email của người khác.
 - TypeScript 6 và ESLint 9 là cố ý: bản lớn hơn chưa chạy với bộ lint của Next.

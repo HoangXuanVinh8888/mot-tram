@@ -1,8 +1,8 @@
 import 'server-only'
-import { notFound } from 'next/navigation'
 import { getAdmin } from '@/server/admin'
 import { getSupabase } from '@/server/auth/session'
-import { isModerator, must } from './common'
+import { requireStaff } from '@/server/quan-tri/role'
+import { must } from './common'
 
 export type Report = {
   id: string
@@ -12,13 +12,15 @@ export type Report = {
   createdAt: string
   reporter: string
   author: string
+  /** Set for admins only, who can open and ban the account. */
+  authorId: string | null
   content: string | null
   hidden: boolean
 }
 
-/** Open reports with what was reported. Anyone who is not a moderator gets "not found". */
+/** Open reports with what was reported. Anyone who is not a moderator or admin gets "not found". */
 export async function openReports(): Promise<Report[]> {
-  if (!(await isModerator())) notFound()
+  const { role } = await requireStaff()
   const db = await getSupabase()
   const admin = getAdmin()
   const reports =
@@ -54,6 +56,7 @@ export async function openReports(): Promise<Report[]> {
       createdAt: r.created_at,
       reporter: names.get(r.reporter_id as string) ?? '',
       author: (target && names.get(target.author_id)) ?? '',
+      authorId: role === 'admin' ? (target?.author_id ?? null) : null,
       content: target?.body ?? null,
       hidden: Boolean(target?.hidden_at),
     }

@@ -99,3 +99,10 @@ Chữ Hán trên flashcard và khi luyện viết luôn nằm trong ô tập vi�
 
 - Nghe chép thì tắt phụ đề của YouTube, vì đó là đáp án. Không được che trình phát (YouTube cấm); video có chữ in sẵn trong hình thì gỡ hẳn trình phát ra và để máy đọc.
 - Lệnh tắt phụ đề không có trong tài liệu YouTube nên có thể ngừng chạy. Kiểm thử tự động dùng trình phát giả: sửa phần này thì thử lại với video thật.
+
+## Trang quản trị
+
+- Cùng ngôn ngữ hình ảnh với phần người học nhưng đặc và lặng hơn: bảng, số, chip; không có linh vật hay hiệu ứng.
+- Việc khó hoàn tác không bao giờ xong trong một lần bấm: hỏi lại tại chỗ, khóa và xóa tài khoản phải nhập mật khẩu.
+- Mỗi lúc chỉ mở một biểu mẫu sửa trên trang bộ từ và trang đề thi.
+- Chữ nằm trong `src/i18n/admin.ts`. Thêm một loại việc vào nhật ký thì thêm câu mô tả ở đó.

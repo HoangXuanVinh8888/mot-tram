@@ -33,6 +33,7 @@ Thư xác nhận khi thử nằm ở http://localhost:54324, không gửi ra ngo
 | `npm run check:all` | Chạy toàn bộ kiểm thử (dùng trình duyệt Microsoft Edge) |
 | `npm run start:phone` | Mở trên điện thoại cùng Wi-Fi |
 | `npm run db:backup` | Sao lưu database |
+| `npm run db:admin -- add <email>` | Cho một tài khoản quyền quản trị viên |
 | `npm run db:moderator -- add <email>` | Cho một tài khoản quyền kiểm duyệt cộng đồng |
 
 Đưa lên mạng: [docs/DEPLOY.md](docs/DEPLOY.md).

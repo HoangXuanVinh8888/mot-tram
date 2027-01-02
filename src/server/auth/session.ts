@@ -34,6 +34,8 @@ export const getUser = cache(async (): Promise<CurrentUser | null> => {
   const { data, error } = await supabase.auth.getUser()
   if (error && isUnavailable(error)) throw error
   if (!data.user?.email) return null
+  // Banning also ends open sessions; this covers one that was being opened at that moment.
+  if (data.user.banned_until && new Date(data.user.banned_until) > new Date()) return null
 
   const profile = await supabase.from('profiles').select('display_name, timezone').eq('id', data.user.id).single()
   if (profile.error) throw profile.error

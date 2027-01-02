@@ -22,6 +22,7 @@ export const navText = {
   progress: 'Tiến độ',
   notes: 'Ghi chú',
   lookup: 'Tra từ',
+  admin: 'Quản trị',
   account: 'Tài khoản',
   more: 'Thêm',
   moreTitle: 'Các mục khác',

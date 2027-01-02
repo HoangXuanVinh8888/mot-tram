@@ -105,11 +105,10 @@ export async function signIn(_previous: FormState, data: FormData): Promise<Form
   const supabase = await getSupabase()
   const account = result.value.email.toLowerCase()
   if (wrongPasswords.blocked(account, Date.now())) return failed(values, 'too_many_requests')
+  // Counted before asking, so many guesses sent at once cannot all slip through.
+  wrongPasswords.add(account, Date.now())
   const { error } = await supabase.auth.signInWithPassword(result.value)
-  if (error) {
-    if (error.code === 'invalid_credentials') wrongPasswords.add(account, Date.now())
-    return failed(values, toFormError(error))
-  }
+  if (error) return failed(values, toFormError(error))
   wrongPasswords.clear(account)
   redirect('/')
 }

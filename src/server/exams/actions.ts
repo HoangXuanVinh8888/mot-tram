@@ -71,7 +71,7 @@ export async function startExam(slug: string, mode: Mode): Promise<Reply> {
   if (typeof slug !== 'string' || !SLUG.test(slug) || (mode !== 'exam' && mode !== 'practice')) return fail('gone')
   return guarded(async () => {
     const db = getAdmin()
-    const exam = await db.from('exams').select('id').eq('slug', slug).maybeSingle()
+    const exam = await db.from('exams').select('id, hidden_at').eq('slug', slug).maybeSingle()
     if (exam.error) throw exam.error
     if (!exam.data) return fail('gone')
 
@@ -83,6 +83,7 @@ export async function startExam(slug: string, mode: Mode): Promise<Reply> {
       .is('submitted_at', null)
     if (open.error) throw open.error
     if (open.count) return { ok: true }
+    if (exam.data.hidden_at) return fail('gone')
 
     const recent = await db
       .from('exam_attempts')

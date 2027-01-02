@@ -23,6 +23,7 @@ import { redirect } from 'next/navigation'
 import { Suspense, type CSSProperties } from 'react'
 import { Bubbles } from '@/components/brand/Bubbles'
 import { Mascot } from '@/components/brand/Mascot'
+import { Announcements } from '@/components/home/Announcements'
 import { DeckShelf } from '@/components/home/DeckShelf'
 import { LevelButtons } from '@/components/home/LevelButtons'
 import { WeekLine } from '@/components/home/WeekLine'
@@ -39,6 +40,7 @@ import { weekRhythm } from '@/modules/learning/week'
 import { getUser, type CurrentUser } from '@/server/auth/session'
 import { homeNumbers, suggestedDecks } from '@/server/home/data'
 import { localDay } from '@/server/learning/record'
+import { openAnnouncements, type Announcement } from '@/server/quan-tri/announcements'
 import { loadGoal, loadLanguages, type UserLanguage } from '@/server/sessions/data'
 import { levelSuggestion } from '@/server/sessions/level'
 import { finishedThisWeek, planToday, reasonOf, studiedThisWeek, weakRows } from '@/server/sessions/session'
@@ -67,12 +69,26 @@ export default async function HomePage() {
             {t.searchButton}
           </button>
         </form>
+        <Suspense fallback={null}>
+          <Notices user={user} />
+        </Suspense>
         <Suspense fallback={<Waiting />}>
           <Today user={user} languages={languages} />
         </Suspense>
       </div>
     </AppShell>
   )
+}
+
+/** Word from the people who run the site. If it cannot be read, the page goes on without it. */
+async function Notices({ user }: { user: CurrentUser }) {
+  let items: Announcement[] = []
+  try {
+    items = await openAnnouncements(user)
+  } catch (error) {
+    console.error('announcements not read:', (error as { code?: string }).code ?? error)
+  }
+  return items.length ? <Announcements items={items.map(({ id, title, body }) => ({ id, title, body }))} /> : null
 }
 
 function Waiting() {
